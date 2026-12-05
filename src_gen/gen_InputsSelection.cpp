@@ -63,7 +63,7 @@ void reg_InputsSelection(Module &m) {
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_trials_number(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.InputsSelection.set_trials_number");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.InputsSelection.set_trials_number", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::InputsSelection, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.InputsSelection.set_display");
@@ -317,12 +317,12 @@ void reg_InputsSelection(Module &m) {
 		if (n == 0) {  self->print();  return Value::None(); }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.print");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.print", e); } });
-		C.method("save", {{"text", "str"}}, "None", "Save.", [=](Args &a) -> Value { try {
+		C.method("save", {{"text", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GeneticAlgorithm, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->save(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.save");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.save", e); } });
-		C.method("load", {{"text", "str"}}, "None", "Load.", [=](Args &a) -> Value { try {
+		C.method("load", {{"text", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GeneticAlgorithm, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->load(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.load");
@@ -391,12 +391,12 @@ void reg_InputsSelection(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->to_string_matrix());  return r; }
 		throw noMatch(a, "OpenNN.GrowingInputs.to_string_matrix");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingInputs.to_string_matrix", e); } });
-		C.method("save", {{"text", "str"}}, "None", "Save.", [=](Args &a) -> Value { try {
+		C.method("save", {{"text", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GrowingInputs, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->save(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GrowingInputs.save");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingInputs.save", e); } });
-		C.method("load", {{"text", "str"}}, "None", "Load.", [=](Args &a) -> Value { try {
+		C.method("load", {{"text", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GrowingInputs, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->load(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GrowingInputs.load");

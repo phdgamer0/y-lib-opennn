@@ -10,16 +10,8 @@ FUNCTION: OpenNN.minimum(matrix: list[list[float]] | list[float], indices?: list
     Minimum.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.column_minimums(matrix: list[list[float]], indices?: list[int], indices2?: list[int]) -> list[float]
-    Column minimums.
-
-----------------------------------------------------------------------------
 FUNCTION: OpenNN.maximum(matrix: list[list[float]] | list[float], indices?: list[int]) -> float
     Maximum.
-
-----------------------------------------------------------------------------
-FUNCTION: OpenNN.column_maximums(matrix: list[list[float]], indices?: list[int], indices2?: list[int]) -> list[float]
-    Column maximums.
 
 ----------------------------------------------------------------------------
 FUNCTION: OpenNN.range(values: list[float]) -> float
@@ -38,16 +30,8 @@ FUNCTION: OpenNN.variance(values: list[float], indices?: list[int]) -> float
     Variance.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.standard_deviation(values: list[float], n?: int) -> float | list[float]
+FUNCTION: OpenNN.standard_deviation(values: list[float]) -> float
     Standard deviation.
-
-----------------------------------------------------------------------------
-FUNCTION: OpenNN.asymmetry(values: list[float]) -> float
-    Asymmetry.
-
-----------------------------------------------------------------------------
-FUNCTION: OpenNN.kurtosis(values: list[float]) -> float
-    Kurtosis.
 
 ----------------------------------------------------------------------------
 FUNCTION: OpenNN.quartiles(values: list[float], indices?: list[int]) -> list[float]
@@ -66,7 +50,7 @@ FUNCTION: OpenNN.descriptives(matrix: list[list[float]], indices?: list[int], in
     Descriptives.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.histogram(values: list[float] | list[bool] | list[int], n?: int) -> dict
+FUNCTION: OpenNN.histogram(values: list[float] | list[bool], n?: int) -> dict
     Histogram.
 
 ----------------------------------------------------------------------------
@@ -76,10 +60,6 @@ FUNCTION: OpenNN.histogram_centered(values: list[float], value?: float, n?: int)
 ----------------------------------------------------------------------------
 FUNCTION: OpenNN.histograms(matrix: list[list[float]], n?: int) -> list
     Histograms.
-
-----------------------------------------------------------------------------
-FUNCTION: OpenNN.total_frequencies(data: list) -> list[int]
-    Total frequencies.
 
 ----------------------------------------------------------------------------
 FUNCTION: OpenNN.minimal_index(values: list[float]) -> int
@@ -315,7 +295,7 @@ FUNCTION: OpenNN.get_random_element(indices: list[int]) -> int
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.Dataset
-    An OpenNN opennn::Dataset. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A table of samples (rows) and variables (columns), with a role for each: "Input", "Target", "Time" or "None" for variables, "Training", "Validation", "Testing" or "None" for samples. Read from a CSV file or filled with set_data. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.Dataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) -> Dataset
@@ -635,7 +615,7 @@ METHOD: Dataset.set_shape(text: str, indices: list[int]) -> None
 
 
 METHOD: Dataset.set_data(matrix: list[list[float]]) -> None
-    Set the data.
+    Replace all the data with a matrix (a list of rows).
 
 
 METHOD: Dataset.set_data_path(text: str) -> None
@@ -679,7 +659,7 @@ METHOD: Dataset.set_gmt(n: int) -> None
 
 
 METHOD: Dataset.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: Dataset.is_sample_used(n: int) -> bool
@@ -711,11 +691,11 @@ METHOD: Dataset.has_missing_values(names: list[str]) -> bool
 
 
 METHOD: Dataset.split_samples_sequential(training_ratio?: float, selection_ratio?: float, testing_ratio?: float) -> None
-    Split samples sequential.
+    Give the samples the roles Training, Validation and Testing in order, in these proportions.
 
 
 METHOD: Dataset.split_samples_random(training_ratio?: float, selection_ratio?: float, testing_ratio?: float) -> None
-    Split samples random.
+    Give the samples the roles Training, Validation and Testing at random, in these proportions.
 
 
 METHOD: Dataset.unuse_uncorrelated_variables(value?: float) -> list[str]
@@ -863,11 +843,11 @@ METHOD: Dataset.print() -> None
 
 
 METHOD: Dataset.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: Dataset.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 
 METHOD: Dataset.print_variables() -> None
@@ -967,7 +947,7 @@ METHOD: Dataset.read_csv() -> None
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.ImageDataset
-    An OpenNN opennn::ImageDataset. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A Dataset of images: one folder per class, read from BMP files. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.ImageDataset(n?: int | str, indices?: list[int], indices2?: list[int]) -> ImageDataset
@@ -1107,7 +1087,7 @@ METHOD: ImageDataset.print() -> None
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.LanguageDataset
-    An OpenNN opennn::LanguageDataset. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A Dataset of text: sequences of words with input and target vocabularies. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.LanguageDataset(text?: str | int, n?: int, n2?: int) -> LanguageDataset
@@ -1175,7 +1155,7 @@ METHOD: LanguageDataset.print() -> None
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.TimeSeriesDataset
-    An OpenNN opennn::TimeSeriesDataset. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.TimeSeriesDataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) -> TimeSeriesDataset
@@ -1255,7 +1235,7 @@ METHOD: TimeSeriesDataset.impute_missing_values_interpolate() -> None
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.NeuralNetwork
-    An OpenNN opennn::NeuralNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A network of layers. Build it with add_layer, or use one of the ready-made networks (ApproximationNetwork, ClassificationNetwork, ...). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.NeuralNetwork(text?: str) -> NeuralNetwork
@@ -1271,7 +1251,7 @@ METHOD: NeuralNetwork.closed() -> bool
 
 
 METHOD: NeuralNetwork.add_layer(layer: Layer, indices?: list[int]) -> None
-    Add layer.
+    Add a layer at the end; with a list of layer indices, the new layer takes its inputs from those layers. The layer then belongs to this network.
 
 
 METHOD: NeuralNetwork.compile() -> None
@@ -1379,7 +1359,7 @@ METHOD: NeuralNetwork.set_default() -> None
 
 
 METHOD: NeuralNetwork.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: NeuralNetwork.get_layers_number(text?: str) -> int
@@ -1431,7 +1411,7 @@ METHOD: NeuralNetwork.set_parameters_glorot() -> None
 
 
 METHOD: NeuralNetwork.calculate_outputs(data: list | list[list[float]], data2?: list) -> list | list[list[float]]
-    Calculate the outputs.
+    The outputs for a list of input samples; each sample has the network's input shape.
 
 
 METHOD: NeuralNetwork.calculate_directional_inputs(n: int, values: list[float], value: float, value2: float, n2?: int) -> list[list[float]]
@@ -1463,7 +1443,7 @@ METHOD: NeuralNetwork.print() -> None
 
 
 METHOD: NeuralNetwork.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: NeuralNetwork.save_parameters(text: str) -> None
@@ -1475,7 +1455,7 @@ METHOD: NeuralNetwork.save_parameters_binary(text: str) -> None
 
 
 METHOD: NeuralNetwork.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 
 METHOD: NeuralNetwork.load_parameters_binary(text: str) -> None
@@ -1499,7 +1479,7 @@ METHOD: NeuralNetwork.get_expression() -> str
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.ApproximationNetwork
-    An OpenNN opennn::ApproximationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A network for regression: scaling, dense layers, unscaling and bounding. Arguments: input shape, list of hidden layer sizes, output shape. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.ApproximationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) -> ApproximationNetwork
@@ -1507,7 +1487,7 @@ CONSTRUCTOR: OpenNN.ApproximationNetwork(input_shape: list[int], complexity_dime
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.ClassificationNetwork
-    An OpenNN opennn::ClassificationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A network for classification: scaling and dense layers ending in a probability for each class. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.ClassificationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) -> ClassificationNetwork
@@ -1515,7 +1495,7 @@ CONSTRUCTOR: OpenNN.ClassificationNetwork(input_shape: list[int], complexity_dim
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.ForecastingNetwork
-    An OpenNN opennn::ForecastingNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A network for time series: a recurrent layer reading past time steps. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.ForecastingNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) -> ForecastingNetwork
@@ -1523,7 +1503,7 @@ CONSTRUCTOR: OpenNN.ForecastingNetwork(input_shape: list[int], complexity_dimens
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.AutoAssociationNetwork
-    An OpenNN opennn::AutoAssociationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A network that learns to reproduce its inputs through a narrow middle layer (for anomaly detection). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.AutoAssociationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) -> AutoAssociationNetwork
@@ -1531,7 +1511,7 @@ CONSTRUCTOR: OpenNN.AutoAssociationNetwork(input_shape: list[int], complexity_di
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.ImageClassificationNetwork
-    An OpenNN opennn::ImageClassificationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A convolutional network for images: convolution, pooling, flattening and dense layers. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.ImageClassificationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) -> ImageClassificationNetwork
@@ -1539,7 +1519,7 @@ CONSTRUCTOR: OpenNN.ImageClassificationNetwork(input_shape: list[int], complexit
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.SimpleResNet
-    An OpenNN opennn::SimpleResNet. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A small residual convolutional network for images. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.SimpleResNet(input_shape: list[int], blocks_per_stage: list[int], initial_filters: list[int], output_shape: list[int]) -> SimpleResNet
@@ -1547,7 +1527,7 @@ CONSTRUCTOR: OpenNN.SimpleResNet(input_shape: list[int], blocks_per_stage: list[
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.VGG16
-    An OpenNN opennn::VGG16. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    The VGG16 convolutional network for images. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.VGG16(input_shape: list[int] | str, target_shape?: list[int]) -> VGG16
@@ -1559,7 +1539,7 @@ METHOD: VGG16.set(input_shape: list[int], target_shape: list[int]) -> None
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.TextClassificationNetwork
-    An OpenNN opennn::TextClassificationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A network for text classification: embedding, attention and dense layers. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.TextClassificationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) -> TextClassificationNetwork
@@ -1567,7 +1547,7 @@ CONSTRUCTOR: OpenNN.TextClassificationNetwork(input_shape: list[int], complexity
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.Transformer
-    An OpenNN opennn::Transformer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    An encoder-decoder transformer for sequence to sequence tasks such as translation. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.Transformer(n?: int, n2?: int, n3?: int, n4?: int, n5?: int, n6?: int, n7?: int, n8?: int) -> Transformer
@@ -1611,7 +1591,7 @@ METHOD: Transformer.calculate_outputs(text: str) -> str
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.Layer
-    An OpenNN opennn::Layer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    One layer of a network. A layer made in y-- belongs to the network after add_layer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 METHOD: Layer.close() -> None
@@ -1647,7 +1627,7 @@ METHOD: Layer.set_label(text: str) -> None
 
 
 METHOD: Layer.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: Layer.set_parameters_random() -> None
@@ -1848,6 +1828,10 @@ METHOD: Convolutional.get_output_shape() -> list[int]
 
 METHOD: Convolutional.get_padding() -> list
     The padding.
+
+
+METHOD: Convolutional.get_paddings() -> list
+    The paddings.
 
 
 METHOD: Convolutional.get_output_height() -> int
@@ -2895,7 +2879,7 @@ METHOD: Unscaling.get_expression(names?: list[str], names2?: list[str]) -> str
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.Loss
-    An OpenNN opennn::Loss. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    The error a training minimises, with an optional regularization term. Get it from TrainingStrategy.get_loss, or make one. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 METHOD: Loss.close() -> None
@@ -2955,7 +2939,7 @@ METHOD: Loss.set_regularization_weight(value: float) -> None
 
 
 METHOD: Loss.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: Loss.set_normalization_coefficient() -> None
@@ -3131,7 +3115,7 @@ METHOD: WeightedSquaredError.set_dataset(dataset: Dataset) -> None
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.Optimizer
-    An OpenNN opennn::Optimizer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    The algorithm that adjusts the network's parameters. Get it from TrainingStrategy.get_optimization_algorithm, or make one. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 METHOD: Optimizer.close() -> None
@@ -3183,7 +3167,7 @@ METHOD: Optimizer.set_loss(loss: Loss) -> None
 
 
 METHOD: Optimizer.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: Optimizer.set_display_period(n: int) -> None
@@ -3219,11 +3203,11 @@ METHOD: Optimizer.to_string_matrix() -> list
 
 
 METHOD: Optimizer.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: Optimizer.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 
 METHOD: Optimizer.get_elapsed_time(beginning_time: int) -> float
@@ -3275,7 +3259,7 @@ METHOD: AdaptiveMomentEstimation.set_default() -> None
 
 
 METHOD: AdaptiveMomentEstimation.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: AdaptiveMomentEstimation.get_samples_number() -> int
@@ -3435,7 +3419,7 @@ METHOD: QuasiNewtonMethod.set_loss(loss: Loss) -> None
 
 
 METHOD: QuasiNewtonMethod.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: QuasiNewtonMethod.set_default() -> None
@@ -3555,7 +3539,7 @@ METHOD: StochasticGradientDescent.to_string_matrix() -> list
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.InputsSelection
-    An OpenNN opennn::InputsSelection. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    Finds which input variables help: GrowingInputs or GeneticAlgorithm. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 METHOD: InputsSelection.close() -> None
@@ -3611,7 +3595,7 @@ METHOD: InputsSelection.set_trials_number(n: int) -> None
 
 
 METHOD: InputsSelection.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: InputsSelection.set_validation_error_goal(value: float) -> None
@@ -3811,11 +3795,11 @@ METHOD: GeneticAlgorithm.print() -> None
 
 
 METHOD: GeneticAlgorithm.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: GeneticAlgorithm.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.GrowingInputs
@@ -3871,15 +3855,15 @@ METHOD: GrowingInputs.to_string_matrix() -> list
 
 
 METHOD: GrowingInputs.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: GrowingInputs.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.NeuronSelection
-    An OpenNN opennn::NeuronSelection. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    Finds the best size of the hidden layer: GrowingNeurons. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 METHOD: NeuronSelection.close() -> None
@@ -3951,7 +3935,7 @@ METHOD: NeuronSelection.set_trials_number(n: int) -> None
 
 
 METHOD: NeuronSelection.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: NeuronSelection.set_validation_error_goal(value: float) -> None
@@ -4035,15 +4019,15 @@ METHOD: GrowingNeurons.to_string_matrix() -> list
 
 
 METHOD: GrowingNeurons.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: GrowingNeurons.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.TrainingStrategy
-    An OpenNN opennn::TrainingStrategy. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A network, a dataset, a loss and an optimizer together: train() returns the training results as a dict. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.TrainingStrategy(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> TrainingStrategy
@@ -4107,7 +4091,7 @@ METHOD: TrainingStrategy.set_optimization_algorithm(text: str) -> None
 
 
 METHOD: TrainingStrategy.train() -> dict
-    Train.
+    Train the network on the dataset. Returns {"loss", "training_error_history", "validation_error_history", "stopping_condition", "elapsed_time", ...}.
 
 
 METHOD: TrainingStrategy.fix_forecasting() -> None
@@ -4119,15 +4103,15 @@ METHOD: TrainingStrategy.print() -> None
 
 
 METHOD: TrainingStrategy.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: TrainingStrategy.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.TestingAnalysis
-    An OpenNN opennn::TestingAnalysis. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    Measures a trained network on the testing samples of its dataset: errors, goodness of fit, confusion matrix, ROC curve, lift and gain charts. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.TestingAnalysis(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> TestingAnalysis
@@ -4167,7 +4151,7 @@ METHOD: TestingAnalysis.set_dataset(dataset: Dataset) -> None
 
 
 METHOD: TestingAnalysis.set_display(flag: bool) -> None
-    Set the display.
+    Print progress on the console (true) or not.
 
 
 METHOD: TestingAnalysis.set_batch_size(n: int) -> None
@@ -4435,15 +4419,15 @@ METHOD: TestingAnalysis.calculate_inputs_errors_cross_correlation(n?: int) -> li
 
 
 METHOD: TestingAnalysis.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: TestingAnalysis.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.ModelSelection
-    An OpenNN opennn::ModelSelection. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    Searches for the best number of neurons (neurons selection) and the best inputs (inputs selection). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.ModelSelection(trainingstrategy?: TrainingStrategy) -> ModelSelection
@@ -4507,15 +4491,15 @@ METHOD: ModelSelection.print() -> None
 
 
 METHOD: ModelSelection.save(text: str) -> None
-    Save.
+    Save to an XML file.
 
 
 METHOD: ModelSelection.load(text: str) -> None
-    Load.
+    Load from an XML file.
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.ResponseOptimization
-    An OpenNN opennn::ResponseOptimization. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    Searches the inputs of a trained network that best satisfy conditions on inputs and outputs (minimize, maximize, keep between bounds). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.ResponseOptimization(neuralnetwork?: NeuralNetwork) -> ResponseOptimization
@@ -4546,7 +4530,7 @@ METHOD: ResponseOptimization.set_condition(name: str, condition?: str, low?: flo
     Set the condition.
 
 
-METHOD: ResponseOptimization.set_formula_constraint(expression: str, op: str, low?: float, up?: float) -> None
+METHOD: ResponseOptimization.set_formula_constraint(expression: str | function, op: str, low?: float, up?: float) -> None
     Set the formula constraint.
 
 
@@ -4614,10 +4598,6 @@ METHOD: ResponseOptimization.calculate_outputs(input: list[list[float]]) -> list
     Calculate the outputs.
 
 
-METHOD: ResponseOptimization.assemble_results(inputs: list[list[float]], outputs: list[list[float]]) -> list[list[float]]
-    Assemble results.
-
-
 METHOD: ResponseOptimization.calculate_pareto(inputs: list[list[float]], outputs: list[list[float]], objective_matrix: list[list[float]]) -> list
     Calculate the pareto.
 
@@ -4639,7 +4619,7 @@ METHOD: ResponseOptimization.get_objectives_number() -> int
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.ModelExpression
-    An OpenNN opennn::ModelExpression. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    Writes a trained network as source code in C, Python or JavaScript. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.ModelExpression(neuralnetwork: NeuralNetwork) -> ModelExpression
@@ -4775,7 +4755,7 @@ METHOD: ModelExpression.save_api(text: str, data: list) -> None
 
 ----------------------------------------------------------------------------
 CLASS: OpenNN.KMeans
-    An OpenNN opennn::KMeans. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    K-means clustering of the rows of a matrix. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
 CONSTRUCTOR: OpenNN.KMeans(clusters?: int, n?: int) -> KMeans

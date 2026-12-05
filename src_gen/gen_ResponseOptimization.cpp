@@ -38,11 +38,14 @@ void reg_ResponseOptimization(Module &m) {
 		if (n == 4 && fits(a.v(0), T2) && fits(a.v(1), T2) && fits(a.v(2), T7) && fits(a.v(3), T7)) {  self->set_condition(fromV<string>(a.v(0), a), fromV<opennn::ResponseOptimization::ConditionType>(a.v(1), a), fromV<type>(a.v(2), a), fromV<type>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.ResponseOptimization.set_condition");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ResponseOptimization.set_condition", e); } });
-		C.method("set_formula_constraint", {{"expression", "str"}, {"op", "str"}, {"low?", "float"}, {"up?", "float"}}, "None", "Set the formula constraint.", [=](Args &a) -> Value { try {
+		C.method("set_formula_constraint", {{"expression", "str | function"}, {"op", "str"}, {"low?", "float"}, {"up?", "float"}}, "None", "Set the formula constraint.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ResponseOptimization, opennn::ResponseOptimization>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T2) && fits(a.v(1), T2)) {  self->set_formula_constraint(fromV<string>(a.v(0), a), fromV<opennn::ResponseOptimization::ConditionType>(a.v(1), a));  return Value::None(); }
 		if (n == 3 && fits(a.v(0), T2) && fits(a.v(1), T2) && fits(a.v(2), T7)) {  self->set_formula_constraint(fromV<string>(a.v(0), a), fromV<opennn::ResponseOptimization::ConditionType>(a.v(1), a), fromV<type>(a.v(2), a));  return Value::None(); }
 		if (n == 4 && fits(a.v(0), T2) && fits(a.v(1), T2) && fits(a.v(2), T7) && fits(a.v(3), T7)) {  self->set_formula_constraint(fromV<string>(a.v(0), a), fromV<opennn::ResponseOptimization::ConditionType>(a.v(1), a), fromV<type>(a.v(2), a), fromV<type>(a.v(3), a));  return Value::None(); }
+		if (n == 2 && fits(a.v(0), T19) && fits(a.v(1), T2)) {  self->set_formula_constraint(fromV<function<type(const VectorR&,const VectorR&)>>(a.v(0), a), fromV<opennn::ResponseOptimization::ConditionType>(a.v(1), a));  return Value::None(); }
+		if (n == 3 && fits(a.v(0), T19) && fits(a.v(1), T2) && fits(a.v(2), T7)) {  self->set_formula_constraint(fromV<function<type(const VectorR&,const VectorR&)>>(a.v(0), a), fromV<opennn::ResponseOptimization::ConditionType>(a.v(1), a), fromV<type>(a.v(2), a));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T19) && fits(a.v(1), T2) && fits(a.v(2), T7) && fits(a.v(3), T7)) {  self->set_formula_constraint(fromV<function<type(const VectorR&,const VectorR&)>>(a.v(0), a), fromV<opennn::ResponseOptimization::ConditionType>(a.v(1), a), fromV<type>(a.v(2), a), fromV<type>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.ResponseOptimization.set_formula_constraint");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ResponseOptimization.set_formula_constraint", e); } });
 		C.method("clear_formula_constraints", {}, "None", "Clear formula constraints.", [=](Args &a) -> Value { try {
@@ -126,11 +129,6 @@ void reg_ResponseOptimization(Module &m) {
 		if (n == 1 && fits(a.v(0), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_outputs(fromV<MatrixR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.ResponseOptimization.calculate_outputs");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ResponseOptimization.calculate_outputs", e); } });
-		C.method("assemble_results", {{"inputs", "list[list[float]]"}, {"outputs", "list[list[float]]"}}, "list[list[float]]", "Assemble results.", [=](Args &a) -> Value { try {
-		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ResponseOptimization, opennn::ResponseOptimization>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->assemble_results(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
-		throw noMatch(a, "OpenNN.ResponseOptimization.assemble_results");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ResponseOptimization.assemble_results", e); } });
 		C.method("calculate_pareto", {{"inputs", "list[list[float]]"}, {"outputs", "list[list[float]]"}, {"objective_matrix", "list[list[float]]"}}, "list", "Calculate the pareto.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ResponseOptimization, opennn::ResponseOptimization>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_pareto(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<MatrixR>(a.v(2), a)));  return r; }

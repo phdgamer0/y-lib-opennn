@@ -1,42 +1,39 @@
-OpenNN 8.0.1 public declarations: 1205 bound, 478 skipped
+OpenNN 8.0.1 public declarations: 1108 bound, 434 skipped (one row per declaration; an overload is a declaration)
 
 skipped, by reason:
     97  helper of the library's own code
-    90  XML plumbing: use save and load
-    67  internal training step
-    52  internal: training loop state
+    78  XML plumbing: use save and load
+    55  internal training step
+    44  internal: training loop state
     26  parameter 1: internal training state
-    22  internal
-    16  travels as list[int]
+    21  internal
+    12  travels as list[int]
     11  parameter 1: raw buffer views
-    10  internal: optimizer state
-     9  internal: raw buffers
-     8  internal: one batch of the training loop
+    10  declared in OpenNN's header but never defined in the library
+     8  internal: raw buffers
      7  parameter 1: XML plumbing
+     7  internal: one batch of the training loop
+     6  internal: optimizer state
      5  same call as another form that takes the name as text
      5  internal step
-     5  internal: line search of QuasiNewtonMethod
      4  internal step of read_csv
      4  parameter 1: type not mapped: ifstream
-     4  internal helper
-     4  internal: views into raw buffers
-     4  internal: thread pool
-     4  internal: search domain
-     4  internal: objective bookkeeping
+     4  internal: line search of QuasiNewtonMethod
      3  internal formatting
+     3  internal helper
+     3  internal: views into raw buffers
+     3  internal: thread pool
+     3  internal: search domain
+     3  internal: objective bookkeeping
      2  XML plumbing
      2  parameter 1: internal search domain
      2  parameter 3: internal objectives
-     2  internal: optimizer state between epochs
      1  internal: batches of the training loop
      1  parameter 1: raw buffer
      1  parameter 2: C++ initializer list
-     1  result: type not mapped: array<pair<Index,Index>,4>
-     1  parameter 1: C++ callback
      1  result: internal search domain
      1  parameter 3: internal search domain
-     1  enum, travels as str
-     1  internal: set through set_formula_constraint
+     1  internal: optimizer state between epochs
 
 every skipped declaration:
   Dataset.get_batches: internal: batches of the training loop
@@ -89,15 +86,10 @@ every skipped declaration:
   Addition3d.back_propagate: internal training step
   Addition3d.from_XML: XML plumbing: use save and load
   Addition3d.to_XML: XML plumbing: use save and load
-  Addition4d.forward_propagate: internal training step
-  Addition4d.back_propagate: internal training step
-  Addition4d.from_XML: XML plumbing: use save and load
-  Addition4d.to_XML: XML plumbing: use save and load
   Bounding.set_bounding_method: same call as another form that takes the name as text
   Bounding.forward_propagate: internal training step
   Bounding.from_XML: XML plumbing: use save and load
   Bounding.to_XML: XML plumbing: use save and load
-  Convolutional.get_paddings: result: type not mapped: array<pair<Index,Index>,4>
   Convolutional.get_parameter_views: internal: raw buffers
   Convolutional.use_convolutions: internal
   Convolutional.preprocess_inputs: internal
@@ -114,14 +106,6 @@ every skipped declaration:
   Dense2d.insert_squared_errors_Jacobian_lm: internal training step
   Dense2d.from_XML: XML plumbing: use save and load
   Dense2d.to_XML: XML plumbing: use save and load
-  Dense3d.get_parameter_views: internal: raw buffers
-  Dense3d.normalization: internal
-  Dense3d.forward_propagate: internal training step
-  Dense3d.back_propagate: internal training step
-  Dense3d.back_propagate: internal training step
-  Dense3d.insert_squared_errors_Jacobian_lm: internal training step
-  Dense3d.from_XML: XML plumbing: use save and load
-  Dense3d.to_XML: XML plumbing: use save and load
   Embedding.get_parameter_views: internal: raw buffers
   Embedding.forward_propagate: internal training step
   Embedding.back_propagate: internal training step
@@ -131,14 +115,6 @@ every skipped declaration:
   Flatten2d.back_propagate: internal training step
   Flatten2d.from_XML: XML plumbing: use save and load
   Flatten2d.to_XML: XML plumbing: use save and load
-  Flatten3d.forward_propagate: internal training step
-  Flatten3d.back_propagate: internal training step
-  Flatten3d.from_XML: XML plumbing: use save and load
-  Flatten3d.to_XML: XML plumbing: use save and load
-  Flatten4d.forward_propagate: internal training step
-  Flatten4d.back_propagate: internal training step
-  Flatten4d.from_XML: XML plumbing: use save and load
-  Flatten4d.to_XML: XML plumbing: use save and load
   MultiHeadAttention.get_parameter_views: internal: raw buffers
   MultiHeadAttention.apply_causal_mask: internal
   MultiHeadAttention.forward_propagate: internal training step
@@ -176,12 +152,6 @@ every skipped declaration:
   Scaling2d.forward_propagate: internal training step
   Scaling2d.from_XML: XML plumbing: use save and load
   Scaling2d.to_XML: XML plumbing: use save and load
-  Scaling3d.forward_propagate: internal training step
-  Scaling3d.from_XML: XML plumbing: use save and load
-  Scaling3d.to_XML: XML plumbing: use save and load
-  Scaling4d.forward_propagate: internal training step
-  Scaling4d.from_XML: XML plumbing: use save and load
-  Scaling4d.to_XML: XML plumbing: use save and load
   Unscaling.forward_propagate: internal training step
   Unscaling.from_XML: XML plumbing: use save and load
   Unscaling.to_XML: XML plumbing: use save and load
@@ -283,13 +253,22 @@ every skipped declaration:
   TestingAnalysis.to_XML: XML plumbing: use save and load
   ModelSelection.from_XML: XML plumbing: use save and load
   ModelSelection.to_XML: XML plumbing: use save and load
-  ResponseOptimization.set_formula_constraint: parameter 1: C++ callback (function<type( VectorR&, VectorR&)>)
   ResponseOptimization.get_original_domain: result: internal search domain (Domain)
   ResponseOptimization.calculate_random_inputs: parameter 1: internal search domain (Domain)
   ResponseOptimization.filter_feasible_points: parameter 3: internal search domain (Domain)
   ResponseOptimization.sample_feasible_points: parameter 1: internal search domain (Domain)
   ResponseOptimization.calculate_optimal_points: parameter 3: internal objectives (Objectives)
+  ResponseOptimization.assemble_results: declared in OpenNN's header but never defined in the library
   ResponseOptimization.calculate_quality_metrics: parameter 3: internal objectives (Objectives)
+  statistics.h.column_minimums: declared in OpenNN's header but never defined in the library
+  statistics.h.column_maximums: declared in OpenNN's header but never defined in the library
+  statistics.h.mean: declared in OpenNN's header but never defined in the library
+  statistics.h.median: declared in OpenNN's header but never defined in the library
+  statistics.h.standard_deviation: declared in OpenNN's header but never defined in the library
+  statistics.h.asymmetry: declared in OpenNN's header but never defined in the library
+  statistics.h.kurtosis: declared in OpenNN's header but never defined in the library
+  statistics.h.histogram: declared in OpenNN's header but never defined in the library
+  statistics.h.total_frequencies: declared in OpenNN's header but never defined in the library
   scaling.h.scale_mean_standard_deviation: parameter 1: raw buffer views (MatrixMap)
   scaling.h.scale_standard_deviation: parameter 1: raw buffer views (MatrixMap)
   scaling.h.scale_minimum_maximum: parameter 1: raw buffer views (MatrixMap)
@@ -402,7 +381,6 @@ every skipped declaration:
   variable.h.get_features_number: helper of the library's own code (tensor, string, layer registration)
   variable.h.get_feature_dimensions: helper of the library's own code (tensor, string, layer registration)
   variable.h.get_variable_types: helper of the library's own code (tensor, string, layer registration)
-  Batch.(class): internal: one batch of the training loop
   Batch.set: internal: one batch of the training loop
   Batch.fill: internal: one batch of the training loop
   Batch.get_inputs: internal: one batch of the training loop
@@ -410,86 +388,67 @@ every skipped declaration:
   Batch.get_samples_number: internal: one batch of the training loop
   Batch.print: internal: one batch of the training loop
   Batch.is_empty: internal: one batch of the training loop
-  ForwardPropagation.(class): internal: training loop state
   ForwardPropagation.set: internal: training loop state
   ForwardPropagation.get_layer_workspace_views: internal: training loop state
   ForwardPropagation.get_last_trainable_layer_outputs: internal: training loop state
   ForwardPropagation.get_layer_input_views: internal: training loop state
   ForwardPropagation.get_outputs: internal: training loop state
   ForwardPropagation.print: internal: training loop state
-  NeuralNetworkBackPropagation.(class): internal: training loop state
   NeuralNetworkBackPropagation.set: internal: training loop state
   NeuralNetworkBackPropagation.get_layers: internal: training loop state
   NeuralNetworkBackPropagation.get_layer_gradient_views: internal: training loop state
   NeuralNetworkBackPropagation.get_layer_workspace_views: internal: training loop state
   NeuralNetworkBackPropagation.print: internal: training loop state
   NeuralNetworkBackPropagation.get_neural_network: internal: training loop state
-  NeuralNetworkBackPropagationLM.(class): internal: training loop state
   NeuralNetworkBackPropagationLM.set: internal: training loop state
   NeuralNetworkBackPropagationLM.get_layers: internal: training loop state
   NeuralNetworkBackPropagationLM.get_neural_network: internal: training loop state
   NeuralNetworkBackPropagationLM.get_layer_gradient_views: internal: training loop state
   NeuralNetworkBackPropagationLM.get_layer_workspace_views: internal: training loop state
   NeuralNetworkBackPropagationLM.print: internal: training loop state
-  BackPropagation.(class): internal: training loop state
   BackPropagation.set: internal: training loop state
   BackPropagation.get_layer_gradients: internal: training loop state
   BackPropagation.get_output_gradients: internal: training loop state
   BackPropagation.print: internal: training loop state
-  BackPropagationLM.(class): internal: training loop state
   BackPropagationLM.set: internal: training loop state
   BackPropagationLM.print: internal: training loop state
   BackPropagationLM.get_output_gradients: internal: training loop state
   BackPropagationLM.get_layer_gradients: internal: training loop state
-  LayerForwardPropagation.(class): internal: training loop state
   LayerForwardPropagation.set: internal: training loop state
   LayerForwardPropagation.initialize: internal: training loop state
   LayerForwardPropagation.get_workspace_views: internal: training loop state
   LayerForwardPropagation.get_inputs: internal: training loop state
   LayerForwardPropagation.get_outputs: internal: training loop state
   LayerForwardPropagation.print: internal: training loop state
-  LayerBackPropagation.(class): internal: training loop state
   LayerBackPropagation.set: internal: training loop state
   LayerBackPropagation.initialize: internal: training loop state
   LayerBackPropagation.get_gradient_views: internal: training loop state
   LayerBackPropagation.get_workspace_views: internal: training loop state
   LayerBackPropagation.get_input_gradients: internal: training loop state
   LayerBackPropagation.print: internal: training loop state
-  LayerBackPropagationLM.(class): internal: training loop state
   LayerBackPropagationLM.set: internal: training loop state
   LayerBackPropagationLM.initialize: internal: training loop state
   LayerBackPropagationLM.get_gradient_views: internal: training loop state
   LayerBackPropagationLM.get_workspace_views: internal: training loop state
   LayerBackPropagationLM.get_input_gradients: internal: training loop state
   LayerBackPropagationLM.print: internal: training loop state
-  OptimizerData.(class): internal: optimizer state between epochs
   OptimizerData.print: internal: optimizer state between epochs
-  AdaptiveMomentEstimationData.(class): internal: optimizer state
   AdaptiveMomentEstimationData.set: internal: optimizer state
   AdaptiveMomentEstimationData.print: internal: optimizer state
-  LevenbergMarquardtAlgorithmData.(class): internal: optimizer state
   LevenbergMarquardtAlgorithmData.set: internal: optimizer state
-  QuasiNewtonMethodData.(class): internal: optimizer state
   QuasiNewtonMethodData.set: internal: optimizer state
   QuasiNewtonMethodData.print: internal: optimizer state
-  StochasticGradientDescentData.(class): internal: optimizer state
   StochasticGradientDescentData.set: internal: optimizer state
-  Triplet.(class): internal: line search of QuasiNewtonMethod
   Triplet.get_length: internal: line search of QuasiNewtonMethod
   Triplet.struct_to_string: internal: line search of QuasiNewtonMethod
   Triplet.print: internal: line search of QuasiNewtonMethod
   Triplet.check: internal: line search of QuasiNewtonMethod
-  ThreadSafeQueue.(class): internal helper
   ThreadSafeQueue.push: internal helper
   ThreadSafeQueue.pop: internal helper
   ThreadSafeQueue.empty: internal helper
-  Shape.(class): travels as list[int]
-  Shape.back: travels as list[int]
   Shape.back: travels as list[int]
   Shape.size: travels as list[int]
   Shape.empty: travels as list[int]
-  Shape.begin: travels as list[int]
-  Shape.end: travels as list[int]
   Shape.begin: travels as list[int]
   Shape.end: travels as list[int]
   Shape.push_back: travels as list[int]
@@ -499,21 +458,15 @@ every skipped declaration:
   Shape.resize: travels as list[int]
   Shape.resize: travels as list[int]
   Shape.append: travels as list[int]
-  TensorView.(class): internal: views into raw buffers
   TensorView.rank: internal: views into raw buffers
   TensorView.size: internal: views into raw buffers
   TensorView.print: internal: views into raw buffers
-  Device.(class): internal: thread pool
   Device.instance: internal: thread pool
   Device.get_thread_pool_device: internal: thread pool
   Device.set_threads_number: internal: thread pool
-  VariableType.(class): enum, travels as str
-  ResponseOptimization::FormulaConstraint.(class): internal: set through set_formula_constraint
-  ResponseOptimization::Domain.(class): internal: search domain
   ResponseOptimization::Domain.set: internal: search domain
   ResponseOptimization::Domain.bound: internal: search domain
   ResponseOptimization::Domain.reshape: internal: search domain
-  ResponseOptimization::Objectives.(class): internal: objective bookkeeping
   ResponseOptimization::Objectives.extract: internal: objective bookkeeping
   ResponseOptimization::Objectives.normalize: internal: objective bookkeeping
   ResponseOptimization::Objectives.update_utopian_from_points: internal: objective bookkeeping

@@ -454,7 +454,7 @@ void reg_Dataset(Module &m) {
 		if (n == 2 && fits(a.v(0), T2) && fits(a.v(1), T1)) {  self->set_shape(fromV<string>(a.v(0), a), fromV<Shape>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dataset.set_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dataset.set_shape", e); } });
-		C.method("set_data", {{"matrix", "list[list[float]]"}}, "None", "Set the data.", [=](Args &a) -> Value { try {
+		C.method("set_data", {{"matrix", "list[list[float]]"}}, "None", "Replace all the data with a matrix (a list of rows).", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dataset, opennn::Dataset>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T6)) {  self->set_data(fromV<MatrixR>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dataset.set_data");
@@ -509,7 +509,7 @@ void reg_Dataset(Module &m) {
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_gmt(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dataset.set_gmt");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dataset.set_gmt", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dataset, opennn::Dataset>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dataset.set_display");
@@ -550,7 +550,7 @@ void reg_Dataset(Module &m) {
 		if (n == 1 && fits(a.v(0), T4)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->has_missing_values(fromV<vector<string>>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.Dataset.has_missing_values");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dataset.has_missing_values", e); } });
-		C.method("split_samples_sequential", {{"training_ratio?", "float"}, {"selection_ratio?", "float"}, {"testing_ratio?", "float"}}, "None", "Split samples sequential.", [=](Args &a) -> Value { try {
+		C.method("split_samples_sequential", {{"training_ratio?", "float"}, {"selection_ratio?", "float"}, {"testing_ratio?", "float"}}, "None", "Give the samples the roles Training, Validation and Testing in order, in these proportions.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dataset, opennn::Dataset>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->split_samples_sequential();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T7)) {  self->split_samples_sequential(fromV<type>(a.v(0), a));  return Value::None(); }
@@ -558,7 +558,7 @@ void reg_Dataset(Module &m) {
 		if (n == 3 && fits(a.v(0), T7) && fits(a.v(1), T7) && fits(a.v(2), T7)) {  self->split_samples_sequential(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a), fromV<type>(a.v(2), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dataset.split_samples_sequential");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dataset.split_samples_sequential", e); } });
-		C.method("split_samples_random", {{"training_ratio?", "float"}, {"selection_ratio?", "float"}, {"testing_ratio?", "float"}}, "None", "Split samples random.", [=](Args &a) -> Value { try {
+		C.method("split_samples_random", {{"training_ratio?", "float"}, {"selection_ratio?", "float"}, {"testing_ratio?", "float"}}, "None", "Give the samples the roles Training, Validation and Testing at random, in these proportions.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dataset, opennn::Dataset>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->split_samples_random();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T7)) {  self->split_samples_random(fromV<type>(a.v(0), a));  return Value::None(); }
@@ -758,12 +758,12 @@ void reg_Dataset(Module &m) {
 		if (n == 0) {  self->print();  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dataset.print");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dataset.print", e); } });
-		C.method("save", {{"text", "str"}}, "None", "Save.", [=](Args &a) -> Value { try {
+		C.method("save", {{"text", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dataset, opennn::Dataset>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->save(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dataset.save");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dataset.save", e); } });
-		C.method("load", {{"text", "str"}}, "None", "Load.", [=](Args &a) -> Value { try {
+		C.method("load", {{"text", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dataset, opennn::Dataset>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->load(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dataset.load");

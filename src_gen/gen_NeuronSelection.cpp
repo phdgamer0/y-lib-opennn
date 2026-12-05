@@ -83,7 +83,7 @@ void reg_NeuronSelection(Module &m) {
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_trials_number(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuronSelection.set_trials_number");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuronSelection.set_trials_number", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuronSelection, opennn::NeuronSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuronSelection.set_display");
@@ -187,12 +187,12 @@ void reg_NeuronSelection(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->to_string_matrix());  return r; }
 		throw noMatch(a, "OpenNN.GrowingNeurons.to_string_matrix");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingNeurons.to_string_matrix", e); } });
-		C.method("save", {{"text", "str"}}, "None", "Save.", [=](Args &a) -> Value { try {
+		C.method("save", {{"text", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GrowingNeurons, opennn::NeuronSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->save(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GrowingNeurons.save");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingNeurons.save", e); } });
-		C.method("load", {{"text", "str"}}, "None", "Load.", [=](Args &a) -> Value { try {
+		C.method("load", {{"text", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GrowingNeurons, opennn::NeuronSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->load(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GrowingNeurons.load");

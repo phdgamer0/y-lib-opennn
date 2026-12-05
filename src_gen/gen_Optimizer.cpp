@@ -58,7 +58,7 @@ void reg_Optimizer(Module &m) {
 		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T14))) {  self->set_loss(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss"));  keep(a, 0, "set_loss"); return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set_loss");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.set_loss", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set_display");
@@ -103,12 +103,12 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->to_string_matrix());  return r; }
 		throw noMatch(a, "OpenNN.Optimizer.to_string_matrix");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.to_string_matrix", e); } });
-		C.method("save", {{"text", "str"}}, "None", "Save.", [=](Args &a) -> Value { try {
+		C.method("save", {{"text", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->save(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.save");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.save", e); } });
-		C.method("load", {{"text", "str"}}, "None", "Load.", [=](Args &a) -> Value { try {
+		C.method("load", {{"text", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->load(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.load");
@@ -172,7 +172,7 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  self->set_default();  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_default");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_default", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_display");
@@ -370,7 +370,7 @@ void reg_Optimizer(Module &m) {
 		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T14))) {  self->set_loss(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss"));  keep(a, 0, "set_loss"); return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_loss");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.set_loss", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_display");

@@ -120,6 +120,7 @@ inline Value toV(const Ctx &, const Shape &s) {
 template <class T> Value toV(const Ctx &cx, const std::unique_ptr<T> &p) { return toV(cx, p.get()); }
 template <class T> Value toV(const Ctx &cx, const std::vector<T> &v);
 template <class A, class B> Value toV(const Ctx &cx, const std::pair<A, B> &p);
+template <class T, size_t N> Value toV(const Ctx &cx, const std::array<T, N> &v);
 template <class T> Value toV(const Ctx &cx, const std::optional<T> &v);
 template <class V> Value toV(const Ctx &cx, const std::map<std::string, V> &m);
 template <class V> Value toV(const Ctx &cx, const std::unordered_map<std::string, V> &m);
@@ -144,6 +145,12 @@ inline Value toV(const Ctx &, const std::vector<bool> &v) {
 	return Value::List(out);
 }
 template <class A, class B> Value toV(const Ctx &cx, const std::pair<A, B> &p) { return Value::List({toV(cx, p.first), toV(cx, p.second)}); }
+template <class T, size_t N> Value toV(const Ctx &cx, const std::array<T, N> &v) {
+	std::vector<Value> out;
+	for (const auto &e : v)
+		out.push_back(toV(cx, e));
+	return Value::List(out);
+}
 template <class T> Value toV(const Ctx &cx, const std::optional<T> &v) { return v ? toV(cx, *v) : Value::None(); }
 template <class V> Value toV(const Ctx &cx, const std::map<std::string, V> &m) {
 	std::unordered_map<Value, Value, ValueHash, ValueEqual> out;
@@ -300,6 +307,29 @@ template <class R, class P> const void *rawRoot(P *p) { return static_cast<const
 template <class R, class P> const void *rawRoot(const std::unique_ptr<P> &p) { return static_cast<const R *>(p.get()); }
 }
 #include "gen.hpp" // the generated definitions
+namespace yopennn {
+// a y-- function where OpenNN takes a std::function: OpenNN calls it on the program's thread (checked for every
+// such parameter in OpenNN 8.0.1), so the call goes straight to the VM. An error in it comes out of the OpenNN call.
+ymmlib::Caller &caller();
+void setCaller(const ymmlib::Caller &c);
+template <class R, class... A> struct From<std::function<R(A...)>> {
+	static std::function<R(A...)> get(const Value &v, Args &a) {
+		int line = a.line, col = a.col;
+		return [v, line, col](A... args) -> R {
+			Args *none = nullptr;
+			(void)none;
+			std::vector<Value> in;
+			std::vector<Value> dummy;
+			Args ctxArgs{dummy, 0, line, col};
+			Ctx cx{ctxArgs, nullptr, nullptr};
+			(in.push_back(toV(cx, args)), ...);
+			Value r = caller()(v, in, line, col);
+			if constexpr (!std::is_void<R>::value)
+				return fromV<R>(r, ctxArgs);
+		};
+	}
+};
+}
 namespace yopennn {
 // preconditions the binding adds where OpenNN does not check (see CHECKS in gen/generate.py)
 void checkIndex(Args &a, size_t i, Index limit, const char *what);

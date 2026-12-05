@@ -69,7 +69,7 @@ void reg_Loss(Module &m) {
 		if (n == 1 && fits(a.v(0), T7)) {  self->set_regularization_weight(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Loss.set_regularization_weight");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.set_regularization_weight", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Loss.set_display");

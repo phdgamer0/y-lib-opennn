@@ -1,39 +1,97 @@
-# OpenNN Machine Learning for y-- (Ymm)
+# OpenNN for y--
 
-OpenNN deep learning and neural network library bindings for y--.
+Neural networks for y--, on [OpenNN](https://www.opennn.net) 8.0.1. The binding is generated from OpenNN's own
+headers, so it follows OpenNN's API: the same classes, the same method names (`get_samples_number`,
+`split_samples_random`, `calculate_outputs`), and OpenNN's documentation applies.
 
-## Installation
+**Coverage:** 1,108 of OpenNN's 1,542 public declarations are bound; `src_gen/coverage.txt` lists every one of the
+other 434 with its reason. They are internal training-loop state, XML plumbing (use `save` and `load`), raw buffer
+views, CUDA, the library's own string and tensor helpers, and 10 functions OpenNN declares but never defines.
 
-This library is an official external module for the **y--** (**Ymm**) programming language. You can install it effortlessly via **`yenv`**:
-
-```bash
-yenv install opennn
-```
-
-This will automatically clone the repository, build the shared library (`liby-opennn.so` / `y-opennn.dll`), and register it in `~/.yenv/lib/`.
-
-## Usage
+- **Data:** `Dataset` (CSV files, roles, variable types, missing values, scaling, statistics, correlations, outliers),
+  `TimeSeriesDataset`, `ImageDataset`, `LanguageDataset`.
+- **Networks:** `NeuralNetwork` built from layers, and the ready-made `ApproximationNetwork`, `ClassificationNetwork`,
+  `ForecastingNetwork`, `AutoAssociationNetwork`, `ImageClassificationNetwork`, `SimpleResNet`, `VGG16`,
+  `TextClassificationNetwork`, `Transformer`.
+- **Layers (19):** `Dense2d`, `Dense3d`, `Scaling2d/3d/4d`, `Unscaling`, `Bounding`, `Convolutional`, `Pooling`,
+  `Pooling3d`, `Flatten2d/3d/4d`, `Recurrent`, `Embedding`, `MultiHeadAttention`, `Normalization3d`, `Addition3d/4d`.
+- **Training:** `TrainingStrategy` with the losses `MeanSquaredError`, `NormalizedSquaredError`, `WeightedSquaredError`,
+  `MinkowskiError`, `CrossEntropyError2d/3d` (L1, L2, elastic net regularization) and the optimizers
+  `AdaptiveMomentEstimation`, `StochasticGradientDescent`, `QuasiNewtonMethod`, `LevenbergMarquardtAlgorithm`.
+- **Testing:** `TestingAnalysis`: errors, goodness of fit, confusion matrices, ROC, lift and gain charts, binary and
+  multiple classification tests.
+- **Model selection:** `GrowingNeurons`, `GrowingInputs`, `GeneticAlgorithm`, `ModelSelection`.
+- **More:** `ResponseOptimization` (constraints may be y-- functions), `ModelExpression` (a trained network as C,
+  Python or JavaScript), `KMeans`, and functions for statistics, correlations, scaling, random numbers and images.
 
 ```ymm
 import OpenNN
 
 define function main(): {
-    # Neural network modeling and machine learning
-    print("OpenNN module loaded")
+    let data = OpenNN.Dataset("houses.csv", ",", true, false)
+    data.set_variable_role("price", "Target")
+    data.split_samples_random(0.6, 0.2, 0.2)
+
+    let net = OpenNN.ApproximationNetwork([data.get_features_number("Input")], [10], [1])
+    let training = OpenNN.TrainingStrategy(net, data)
+    training.set_loss("NormalizedSquaredError")
+    training.set_optimization_algorithm("QuasiNewtonMethod")
+    let results = training.train()
+    println(results["loss"], results["stopping_condition"])
+
+    let test = OpenNN.TestingAnalysis(net, data)
+    println(test.perform_goodness_of_fit_analysis()[0]["determination"])
+    println(net.calculate_outputs([[120.0, 3, 1990]]))
+    net.save("houses_model.xml")
 }
 ```
 
-## Documentation
+## How values travel
 
-Full documentation, including manual pages and reference texts, are available in the [`docs/`](docs/) directory:
-- `opennn.man`: UNIX troff man page
-- `opennn.txt`: Plaintext documentation reference
+| OpenNN | y-- |
+|---|---|
+| `Index`, `type` (float), `bool`, `string`, path | `int`, `float`, `bool`, `str` |
+| `VectorR`, `MatrixR`, `Tensor3/4`, `Shape`, `vector<...>` | lists, nested lists |
+| enums (`Separator`, `ConditionType`, ...) | `str`: the enum's name, such as `"Comma"` or `"Minimize"` |
+| result structs (`TrainingResults`, `Descriptives`, `Correlation`, `Histogram`, `RocAnalysis`, ...) | dict of their fields |
+| an argument OpenNN changes in place (`scale_minimum_maximum(MatrixR&, ...)`) | a list, changed in place |
+| a `std::function` (a constraint) | a y-- function, called on the program's thread |
 
-You can view the documentation using:
-```bash
-man -l docs/opennn.man
-```
+## Objects and lifetime
 
-## License
+- An object made in y-- is owned by y-- until it is given away: a layer passed to `add_layer` then belongs to the
+  network, and passing it to a second network raises an error.
+- An object taken from another (`training.get_loss()`, `net.get_layers()`) stays valid while its owner holds it. If
+  the owner replaces it (`set_optimization_algorithm`, `set_inputs_selection`), the old object raises
+  "was replaced or removed" instead of touching freed memory.
+- An object given to another by reference (a dataset to a `TrainingStrategy`) is kept alive by the receiver.
 
-This project is licensed under the same license as the **y--** programming language. See the [LICENSE](LICENSE) file for details.
+## Checks the binding adds
+
+OpenNN does not check most indexes and shapes; a bad one would read or write outside its memory. The binding checks
+sample, variable, column, layer and bound indexes, counts that must be positive, list lengths that must match
+(`set_variable_names`, `set_input_names`, `set_parameters`), and the input shape of `calculate_outputs`
+(`CHECKS` in `gen/generate.py`). OpenNN's own exceptions become y-- errors (`ValueError`, `IndexError`,
+`RuntimeError`). The five test programs run clean under AddressSanitizer.
+
+## Changed from the first version
+
+The old module had a small hand-written API (`NeuralNetwork(inputs, outputs, hidden, mode)`, `Dataset`, `Optimizer`
+with `set_columns`, `get_weights`). It is replaced by OpenNN's own API; programs written for it must be rewritten.
+
+## Building and testing
+
+With `y---lang` and `y-lib-kit` next to this folder: `bash ../y-lib-kit/libtest.sh . ../y---lang` builds the library,
+runs `tests/` on the VM, from `.ymc` and as a native executable, and writes `docs/` from the library's declarations.
+
+To regenerate the binding after changing the generator or OpenNN's version:
+`python3 gen/parse.py <opennn source>/opennn gen/api.json` and
+`python3 gen/generate.py gen/api.json gen/docs.txt src_gen`. The build refuses a binding that calls an OpenNN
+function declared without a definition.
+
+## Known upstream behaviour
+
+- OpenNN 8.0.1's `GrowingInputs` prints `[GI-DIAG]` debug lines, and the optimizers and `ResponseOptimization` print
+  progress unless `set_display(false)` is called.
+- Some setters accept an unknown name silently (`set_regularization_method("L7")`).
+- Method doc lines are short and partly made from the method's name; OpenNN's documentation has the detail.

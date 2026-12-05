@@ -31,3 +31,7 @@ if(APPLE)
 endif()
 target_include_directories(y-opennn PRIVATE ${YLANG_DIR}/include ${YLANG_DIR}/include/ylang ${YLANG_DIR}/src ${YLIB_KIT_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/src_gen ${opennn_SOURCE_DIR} ${eigen_SOURCE_DIR})
 target_link_libraries(y-opennn PRIVATE opennn)
+# a binding of a function OpenNN declares but never defines would end the program when called: refuse the build
+add_custom_command(TARGET y-opennn POST_BUILD
+    COMMAND sh -c "missing=$(nm -D --undefined-only $<TARGET_FILE:y-opennn> | grep -c opennn); if [ $missing -ne 0 ]; then nm -D --undefined-only $<TARGET_FILE:y-opennn> | grep opennn | c++filt; echo 'error: the binding uses OpenNN functions that are declared but not defined; add them to UNDEFINED in gen/generate.py'; exit 1; fi"
+    VERBATIM)

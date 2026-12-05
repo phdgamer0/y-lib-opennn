@@ -733,7 +733,7 @@ inline Value toV(const Ctx &cx, const opennn::KMeans *p) {
 	if (!p) return Value::None();
 	return wrapObj(cx, p, classByName("KMeans"), "KMeans");
 }
-extern const ymmlib::Type T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18;
+extern const ymmlib::Type T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19;
 void createClasses(ymmlib::Module &m);
 void reg_Dataset(ymmlib::Module &m);
 void reg_NeuralNetwork(ymmlib::Module &m);

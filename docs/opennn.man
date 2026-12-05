@@ -8,17 +8,9 @@ import OpenNN
 .PP
 Minimum.
 .SH FUNCTION
-.B OpenNN.column_minimums(matrix: list[list[float]], indices?: list[int], indices2?: list[int]) \-> list[float]
-.PP
-Column minimums.
-.SH FUNCTION
 .B OpenNN.maximum(matrix: list[list[float]] | list[float], indices?: list[int]) \-> float
 .PP
 Maximum.
-.SH FUNCTION
-.B OpenNN.column_maximums(matrix: list[list[float]], indices?: list[int], indices2?: list[int]) \-> list[float]
-.PP
-Column maximums.
 .SH FUNCTION
 .B OpenNN.range(values: list[float]) \-> float
 .PP
@@ -36,17 +28,9 @@ Median.
 .PP
 Variance.
 .SH FUNCTION
-.B OpenNN.standard_deviation(values: list[float], n?: int) \-> float | list[float]
+.B OpenNN.standard_deviation(values: list[float]) \-> float
 .PP
 Standard deviation.
-.SH FUNCTION
-.B OpenNN.asymmetry(values: list[float]) \-> float
-.PP
-Asymmetry.
-.SH FUNCTION
-.B OpenNN.kurtosis(values: list[float]) \-> float
-.PP
-Kurtosis.
 .SH FUNCTION
 .B OpenNN.quartiles(values: list[float], indices?: list[int]) \-> list[float]
 .PP
@@ -64,7 +48,7 @@ Vector descriptives.
 .PP
 Descriptives.
 .SH FUNCTION
-.B OpenNN.histogram(values: list[float] | list[bool] | list[int], n?: int) \-> dict
+.B OpenNN.histogram(values: list[float] | list[bool], n?: int) \-> dict
 .PP
 Histogram.
 .SH FUNCTION
@@ -75,10 +59,6 @@ Histogram centered.
 .B OpenNN.histograms(matrix: list[list[float]], n?: int) \-> list
 .PP
 Histograms.
-.SH FUNCTION
-.B OpenNN.total_frequencies(data: list) \-> list[int]
-.PP
-Total frequencies.
 .SH FUNCTION
 .B OpenNN.minimal_index(values: list[float]) \-> int
 .PP
@@ -314,7 +294,7 @@ The random element.
 .SH CLASS
 .B OpenNN.Dataset
 .PP
-An OpenNN opennn::Dataset. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A table of samples (rows) and variables (columns), with a role for each: "Input", "Target", "Time" or "None" for variables, "Training", "Validation", "Testing" or "None" for samples. Read from a CSV file or filled with set_data. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.Dataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) \-> Dataset
 .PP
@@ -634,7 +614,7 @@ Set the shape.
 .SH METHOD
 .B Dataset.set_data(matrix: list[list[float]]) \-> None
 .PP
-Set the data.
+Replace all the data with a matrix (a list of rows).
 .SH METHOD
 .B Dataset.set_data_path(text: str) \-> None
 .PP
@@ -678,7 +658,7 @@ Set the gmt.
 .SH METHOD
 .B Dataset.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B Dataset.is_sample_used(n: int) \-> bool
 .PP
@@ -710,11 +690,11 @@ True when it has missing values.
 .SH METHOD
 .B Dataset.split_samples_sequential(training_ratio?: float, selection_ratio?: float, testing_ratio?: float) \-> None
 .PP
-Split samples sequential.
+Give the samples the roles Training, Validation and Testing in order, in these proportions.
 .SH METHOD
 .B Dataset.split_samples_random(training_ratio?: float, selection_ratio?: float, testing_ratio?: float) \-> None
 .PP
-Split samples random.
+Give the samples the roles Training, Validation and Testing at random, in these proportions.
 .SH METHOD
 .B Dataset.unuse_uncorrelated_variables(value?: float) \-> list[str]
 .PP
@@ -862,11 +842,11 @@ Print.
 .SH METHOD
 .B Dataset.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B Dataset.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH METHOD
 .B Dataset.print_variables() \-> None
 .PP
@@ -966,7 +946,7 @@ Read csv.
 .SH CLASS
 .B OpenNN.ImageDataset
 .PP
-An OpenNN opennn::ImageDataset. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A Dataset of images: one folder per class, read from BMP files. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.ImageDataset(n?: int | str, indices?: list[int], indices2?: list[int]) \-> ImageDataset
 .PP
@@ -1106,7 +1086,7 @@ Print.
 .SH CLASS
 .B OpenNN.LanguageDataset
 .PP
-An OpenNN opennn::LanguageDataset. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A Dataset of text: sequences of words with input and target vocabularies. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.LanguageDataset(text?: str | int, n?: int, n2?: int) \-> LanguageDataset
 .PP
@@ -1174,7 +1154,7 @@ Print.
 .SH CLASS
 .B OpenNN.TimeSeriesDataset
 .PP
-An OpenNN opennn::TimeSeriesDataset. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.TimeSeriesDataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) \-> TimeSeriesDataset
 .PP
@@ -1254,7 +1234,7 @@ Fill in missing values: missing values interpolate.
 .SH CLASS
 .B OpenNN.NeuralNetwork
 .PP
-An OpenNN opennn::NeuralNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A network of layers. Build it with add_layer, or use one of the ready\-made networks (ApproximationNetwork, ClassificationNetwork, ...). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.NeuralNetwork(text?: str) \-> NeuralNetwork
 .PP
@@ -1270,7 +1250,7 @@ True once the resource was released.
 .SH METHOD
 .B NeuralNetwork.add_layer(layer: Layer, indices?: list[int]) \-> None
 .PP
-Add layer.
+Add a layer at the end; with a list of layer indices, the new layer takes its inputs from those layers. The layer then belongs to this network.
 .SH METHOD
 .B NeuralNetwork.compile() \-> None
 .PP
@@ -1378,7 +1358,7 @@ Set the default.
 .SH METHOD
 .B NeuralNetwork.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B NeuralNetwork.get_layers_number(text?: str) \-> int
 .PP
@@ -1430,7 +1410,7 @@ Set the parameters glorot.
 .SH METHOD
 .B NeuralNetwork.calculate_outputs(data: list | list[list[float]], data2?: list) \-> list | list[list[float]]
 .PP
-Calculate the outputs.
+The outputs for a list of input samples; each sample has the network's input shape.
 .SH METHOD
 .B NeuralNetwork.calculate_directional_inputs(n: int, values: list[float], value: float, value2: float, n2?: int) \-> list[list[float]]
 .PP
@@ -1462,7 +1442,7 @@ Print.
 .SH METHOD
 .B NeuralNetwork.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B NeuralNetwork.save_parameters(text: str) \-> None
 .PP
@@ -1474,7 +1454,7 @@ Save the parameters binary.
 .SH METHOD
 .B NeuralNetwork.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH METHOD
 .B NeuralNetwork.load_parameters_binary(text: str) \-> None
 .PP
@@ -1498,7 +1478,7 @@ The expression.
 .SH CLASS
 .B OpenNN.ApproximationNetwork
 .PP
-An OpenNN opennn::ApproximationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A network for regression: scaling, dense layers, unscaling and bounding. Arguments: input shape, list of hidden layer sizes, output shape. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.ApproximationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) \-> ApproximationNetwork
 .PP
@@ -1506,7 +1486,7 @@ A new ApproximationNetwork.
 .SH CLASS
 .B OpenNN.ClassificationNetwork
 .PP
-An OpenNN opennn::ClassificationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A network for classification: scaling and dense layers ending in a probability for each class. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.ClassificationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) \-> ClassificationNetwork
 .PP
@@ -1514,7 +1494,7 @@ A new ClassificationNetwork.
 .SH CLASS
 .B OpenNN.ForecastingNetwork
 .PP
-An OpenNN opennn::ForecastingNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A network for time series: a recurrent layer reading past time steps. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.ForecastingNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) \-> ForecastingNetwork
 .PP
@@ -1522,7 +1502,7 @@ A new ForecastingNetwork.
 .SH CLASS
 .B OpenNN.AutoAssociationNetwork
 .PP
-An OpenNN opennn::AutoAssociationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A network that learns to reproduce its inputs through a narrow middle layer (for anomaly detection). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.AutoAssociationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) \-> AutoAssociationNetwork
 .PP
@@ -1530,7 +1510,7 @@ A new AutoAssociationNetwork.
 .SH CLASS
 .B OpenNN.ImageClassificationNetwork
 .PP
-An OpenNN opennn::ImageClassificationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A convolutional network for images: convolution, pooling, flattening and dense layers. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.ImageClassificationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) \-> ImageClassificationNetwork
 .PP
@@ -1538,7 +1518,7 @@ A new ImageClassificationNetwork.
 .SH CLASS
 .B OpenNN.SimpleResNet
 .PP
-An OpenNN opennn::SimpleResNet. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A small residual convolutional network for images. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.SimpleResNet(input_shape: list[int], blocks_per_stage: list[int], initial_filters: list[int], output_shape: list[int]) \-> SimpleResNet
 .PP
@@ -1546,7 +1526,7 @@ A new SimpleResNet.
 .SH CLASS
 .B OpenNN.VGG16
 .PP
-An OpenNN opennn::VGG16. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+The VGG16 convolutional network for images. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.VGG16(input_shape: list[int] | str, target_shape?: list[int]) \-> VGG16
 .PP
@@ -1558,7 +1538,7 @@ Set.
 .SH CLASS
 .B OpenNN.TextClassificationNetwork
 .PP
-An OpenNN opennn::TextClassificationNetwork. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A network for text classification: embedding, attention and dense layers. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.TextClassificationNetwork(input_shape: list[int], complexity_dimensions: list[int], output_shape: list[int]) \-> TextClassificationNetwork
 .PP
@@ -1566,7 +1546,7 @@ A new TextClassificationNetwork.
 .SH CLASS
 .B OpenNN.Transformer
 .PP
-An OpenNN opennn::Transformer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+An encoder\-decoder transformer for sequence to sequence tasks such as translation. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.Transformer(n?: int, n2?: int, n3?: int, n4?: int, n5?: int, n6?: int, n7?: int, n8?: int) \-> Transformer
 .PP
@@ -1610,7 +1590,7 @@ Calculate the outputs.
 .SH CLASS
 .B OpenNN.Layer
 .PP
-An OpenNN opennn::Layer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+One layer of a network. A layer made in y\-\- belongs to the network after add_layer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH METHOD
 .B Layer.close() \-> None
 .PP
@@ -1646,7 +1626,7 @@ Set the label.
 .SH METHOD
 .B Layer.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B Layer.set_parameters_random() \-> None
 .PP
@@ -1847,6 +1827,10 @@ The output shape.
 .B Convolutional.get_padding() \-> list
 .PP
 The padding.
+.SH METHOD
+.B Convolutional.get_paddings() \-> list
+.PP
+The paddings.
 .SH METHOD
 .B Convolutional.get_output_height() \-> int
 .PP
@@ -2894,7 +2878,7 @@ The expression.
 .SH CLASS
 .B OpenNN.Loss
 .PP
-An OpenNN opennn::Loss. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+The error a training minimises, with an optional regularization term. Get it from TrainingStrategy.get_loss, or make one. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH METHOD
 .B Loss.close() \-> None
 .PP
@@ -2954,7 +2938,7 @@ Set the regularization weight.
 .SH METHOD
 .B Loss.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B Loss.set_normalization_coefficient() \-> None
 .PP
@@ -3130,7 +3114,7 @@ Set the dataset.
 .SH CLASS
 .B OpenNN.Optimizer
 .PP
-An OpenNN opennn::Optimizer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+The algorithm that adjusts the network's parameters. Get it from TrainingStrategy.get_optimization_algorithm, or make one. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH METHOD
 .B Optimizer.close() \-> None
 .PP
@@ -3182,7 +3166,7 @@ Set the loss.
 .SH METHOD
 .B Optimizer.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B Optimizer.set_display_period(n: int) \-> None
 .PP
@@ -3218,11 +3202,11 @@ To string matrix.
 .SH METHOD
 .B Optimizer.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B Optimizer.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH METHOD
 .B Optimizer.get_elapsed_time(beginning_time: int) \-> float
 .PP
@@ -3274,7 +3258,7 @@ Set the default.
 .SH METHOD
 .B AdaptiveMomentEstimation.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B AdaptiveMomentEstimation.get_samples_number() \-> int
 .PP
@@ -3434,7 +3418,7 @@ Set the loss.
 .SH METHOD
 .B QuasiNewtonMethod.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B QuasiNewtonMethod.set_default() \-> None
 .PP
@@ -3554,7 +3538,7 @@ To string matrix.
 .SH CLASS
 .B OpenNN.InputsSelection
 .PP
-An OpenNN opennn::InputsSelection. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+Finds which input variables help: GrowingInputs or GeneticAlgorithm. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH METHOD
 .B InputsSelection.close() \-> None
 .PP
@@ -3610,7 +3594,7 @@ Set the trials number.
 .SH METHOD
 .B InputsSelection.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B InputsSelection.set_validation_error_goal(value: float) \-> None
 .PP
@@ -3810,11 +3794,11 @@ Print.
 .SH METHOD
 .B GeneticAlgorithm.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B GeneticAlgorithm.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH CLASS
 .B OpenNN.GrowingInputs
 .PP
@@ -3870,15 +3854,15 @@ To string matrix.
 .SH METHOD
 .B GrowingInputs.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B GrowingInputs.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH CLASS
 .B OpenNN.NeuronSelection
 .PP
-An OpenNN opennn::NeuronSelection. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+Finds the best size of the hidden layer: GrowingNeurons. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH METHOD
 .B NeuronSelection.close() \-> None
 .PP
@@ -3950,7 +3934,7 @@ Set the trials number.
 .SH METHOD
 .B NeuronSelection.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B NeuronSelection.set_validation_error_goal(value: float) \-> None
 .PP
@@ -4034,15 +4018,15 @@ To string matrix.
 .SH METHOD
 .B GrowingNeurons.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B GrowingNeurons.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH CLASS
 .B OpenNN.TrainingStrategy
 .PP
-An OpenNN opennn::TrainingStrategy. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A network, a dataset, a loss and an optimizer together: train() returns the training results as a dict. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.TrainingStrategy(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> TrainingStrategy
 .PP
@@ -4106,7 +4090,7 @@ Set the optimization algorithm.
 .SH METHOD
 .B TrainingStrategy.train() \-> dict
 .PP
-Train.
+Train the network on the dataset. Returns {"loss", "training_error_history", "validation_error_history", "stopping_condition", "elapsed_time", ...}.
 .SH METHOD
 .B TrainingStrategy.fix_forecasting() \-> None
 .PP
@@ -4118,15 +4102,15 @@ Print.
 .SH METHOD
 .B TrainingStrategy.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B TrainingStrategy.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH CLASS
 .B OpenNN.TestingAnalysis
 .PP
-An OpenNN opennn::TestingAnalysis. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+Measures a trained network on the testing samples of its dataset: errors, goodness of fit, confusion matrix, ROC curve, lift and gain charts. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.TestingAnalysis(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> TestingAnalysis
 .PP
@@ -4166,7 +4150,7 @@ Set the dataset.
 .SH METHOD
 .B TestingAnalysis.set_display(flag: bool) \-> None
 .PP
-Set the display.
+Print progress on the console (true) or not.
 .SH METHOD
 .B TestingAnalysis.set_batch_size(n: int) \-> None
 .PP
@@ -4434,15 +4418,15 @@ Calculate the inputs errors cross correlation.
 .SH METHOD
 .B TestingAnalysis.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B TestingAnalysis.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH CLASS
 .B OpenNN.ModelSelection
 .PP
-An OpenNN opennn::ModelSelection. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+Searches for the best number of neurons (neurons selection) and the best inputs (inputs selection). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.ModelSelection(trainingstrategy?: TrainingStrategy) \-> ModelSelection
 .PP
@@ -4506,15 +4490,15 @@ Print.
 .SH METHOD
 .B ModelSelection.save(text: str) \-> None
 .PP
-Save.
+Save to an XML file.
 .SH METHOD
 .B ModelSelection.load(text: str) \-> None
 .PP
-Load.
+Load from an XML file.
 .SH CLASS
 .B OpenNN.ResponseOptimization
 .PP
-An OpenNN opennn::ResponseOptimization. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+Searches the inputs of a trained network that best satisfy conditions on inputs and outputs (minimize, maximize, keep between bounds). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.ResponseOptimization(neuralnetwork?: NeuralNetwork) \-> ResponseOptimization
 .PP
@@ -4544,7 +4528,7 @@ The condition.
 .PP
 Set the condition.
 .SH METHOD
-.B ResponseOptimization.set_formula_constraint(expression: str, op: str, low?: float, up?: float) \-> None
+.B ResponseOptimization.set_formula_constraint(expression: str | function, op: str, low?: float, up?: float) \-> None
 .PP
 Set the formula constraint.
 .SH METHOD
@@ -4612,10 +4596,6 @@ Combine input.
 .PP
 Calculate the outputs.
 .SH METHOD
-.B ResponseOptimization.assemble_results(inputs: list[list[float]], outputs: list[list[float]]) \-> list[list[float]]
-.PP
-Assemble results.
-.SH METHOD
 .B ResponseOptimization.calculate_pareto(inputs: list[list[float]], outputs: list[list[float]], objective_matrix: list[list[float]]) \-> list
 .PP
 Calculate the pareto.
@@ -4638,7 +4618,7 @@ The objectives number.
 .SH CLASS
 .B OpenNN.ModelExpression
 .PP
-An OpenNN opennn::ModelExpression. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+Writes a trained network as source code in C, Python or JavaScript. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.ModelExpression(neuralnetwork: NeuralNetwork) \-> ModelExpression
 .PP
@@ -4774,7 +4754,7 @@ Save the api.
 .SH CLASS
 .B OpenNN.KMeans
 .PP
-An OpenNN opennn::KMeans. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+K\-means clustering of the rows of a matrix. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
 .B OpenNN.KMeans(clusters?: int, n?: int) \-> KMeans
 .PP

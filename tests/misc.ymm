@@ -1,0 +1,116 @@
+import OpenNN
+
+define function close(a, b): {
+    return (a - b) < 0.001 and (a - b) > -0.001
+}
+
+define function sumConstraint(inputs, _outputs): {
+    return inputs[0] + inputs[1]
+}
+
+define function main(): {
+    OpenNN.set_seed(9)
+    println(OpenNN.get_seed())
+
+    ~ statistics
+    let v = [1.0, 2.0, 3.0, 4.0, 10.0]
+    println(OpenNN.minimum(v), OpenNN.maximum(v), OpenNN.mean(v), OpenNN.median(v), close(OpenNN.variance(v), 12.5), close(OpenNN.standard_deviation(v), 3.5355))
+    println(OpenNN.quartiles(v), OpenNN.box_plot(v)["median"], OpenNN.vector_descriptives(v)["maximum"], OpenNN.range(v))
+    let h = OpenNN.histogram(v, 3)
+    println(h["frequencies"], length(h["centers"]))
+    println(OpenNN.minimal_index(v), OpenNN.maximal_index(v), OpenNN.maximal_indices(v, 2), length(OpenNN.percentiles(v)))
+    let m = [[1.0, 5.0], [2.0, 6.0], [3.0, 9.0]]
+    println(length(OpenNN.descriptives(m)), OpenNN.mean(m, 1), OpenNN.median(m, 0))
+
+    ~ correlations
+    let x = [1.0, 2.0, 3.0, 4.0, 5.0]
+    let y = [2.1, 3.9, 6.2, 8.1, 9.8]
+    let c = OpenNN.linear_correlation(x, y)
+    println(typeof(c), c["r"] > 0.99, c["form"], c["method"])
+    println(OpenNN.linear_correlation_spearman(x, y)["r"] > 0.99, OpenNN.calculate_spearman_ranks(y))
+    println(close(OpenNN.z_correlation_to_r_correlation(OpenNN.r_correlation_to_z_correlation(0.5)), 0.5))
+
+    ~ scaling: the matrix argument is changed in place
+    let s = [[0.0, 10.0], [5.0, 20.0], [10.0, 30.0]]
+    let d0 = OpenNN.vector_descriptives([0.0, 5.0, 10.0])
+    OpenNN.scale_minimum_maximum(s, 0, d0, -1.0, 1.0)
+    println(s)
+    OpenNN.unscale_minimum_maximum(s, 0, d0, -1.0, 1.0)
+    println(s)
+
+    ~ random
+    let r = OpenNN.random_uniform(2.0, 3.0)
+    println(r >= 2.0 and r <= 3.0, OpenNN.random_integer(5, 5), typeof(OpenNN.random_bool(0.5)), typeof(OpenNN.random_normal(0.0, 1.0)))
+    let fill = [0.0, 0.0, 0.0]
+    OpenNN.set_random_uniform(fill, 7.0, 8.0)
+    println(fill[0] >= 7.0 and fill[2] <= 8.0)
+    println(OpenNN.get_random_element([4, 4, 4]))
+
+    ~ images (BMP)
+    let img = OpenNN.load_image("tiny.bmp")
+    println(length(img), length(img[0]), length(img[0][0]))
+    let big = OpenNN.resize_image(img, 6, 8)
+    println(length(big), length(big[0]))
+    OpenNN.reflect_image_x(img)
+    println(length(img))
+
+    ~ k-means
+    let pts = [[0.0, 0.1], [0.1, 0.0], [0.2, 0.1], [5.0, 5.1], [5.1, 5.0], [4.9, 5.2]]
+    let km = OpenNN.KMeans(2, 50)
+    km.fit(pts)
+    let labels = km.get_cluster_labels()
+    println(km.get_clusters_number(), labels[0] === labels[1] and labels[1] === labels[2], labels[3] === labels[4], labels[0] === labels[3])
+    println(length(km.get_cluster_centers()), km.calculate_outputs([[0.05, 0.05]])[0] === labels[0])
+    println(length(km.elbow_method(pts, 3)))
+
+    ~ response optimization on a trained network: y = a + b, minimize y with a and b in [0, 1]
+    let rows = []
+    for i in range(30) do: {
+        let a = OpenNN.random_uniform(0.0, 1.0)
+        let b = OpenNN.random_uniform(0.0, 1.0)
+        rows.append([a, b, a + b])
+    }
+    let data = OpenNN.Dataset(30, [2], [1])
+    data.set_display(false)
+    data.set_data(rows)
+    data.set_variable_names(["a", "b", "y"])
+    let net = OpenNN.ApproximationNetwork([2], [3], [1])
+    net.set_display(false)
+    let ts = OpenNN.TrainingStrategy(net, data)
+    ts.get_optimization_algorithm().set_display(false)
+    ts.get_optimization_algorithm().set_maximum_epochs(100)
+    ts.train()
+    let ro = OpenNN.ResponseOptimization(net)
+    ro.set_condition("y", "Minimize", 0.0, 0.0)
+    ro.set_evaluations_number(200)
+    ro.set_iterations(3)
+    ro.set_formula_constraint(sumConstraint, "LessEqualTo", 0.0, 1.5)
+    let best = ro.perform_response_optimization()
+    println(length(best) >= 1, length(best[0]), ro.get_condition("y")["condition"], ro.get_objectives_number())
+    ro.clear_formula_constraints()
+    ro.clear_conditions()
+
+    ~ special datasets
+    let series = []
+    for i in range(30) do: {
+        series.append([i * 1.0, (i * 1.0) * 2])
+    }
+    let tsd = OpenNN.TimeSeriesDataset(30, [1], [1])
+    tsd.set_display(false)
+    tsd.set_data(series)
+    tsd.set_past_time_steps(3)
+    tsd.set_future_time_steps(1)
+    println(tsd.get_past_time_steps(), tsd.get_future_time_steps(), length(tsd.calculate_autocorrelations(5)) >= 1)
+    let lang = OpenNN.LanguageDataset(4, 5, 6)
+    println(typeof(lang.get_input_vocabulary()), lang.get_maximum_input_sequence_length() >= 0)
+    let imgset = OpenNN.ImageDataset(5, [4, 4, 1], [2])
+    imgset.set_display(false)
+    println(imgset.get_image_width(), imgset.get_image_height(), imgset.get_channels_number())
+    let tr = OpenNN.Transformer(4, 4, 10, 10, 8, 2, 16, 1)
+    tr.set_display(false)
+    println(tr.get_embedding_dimension(), tr.get_heads_number())
+
+    try: { OpenNN.load_image("missing.bmp") } catch Error as e do: { println(e.message.startswith("OpenNN.load_image: Cannot open BMP file")) }
+    try: { km.set_cluster_number(0) } catch Error as e do: { println(e.message) }
+    try: { ro.set_condition("y", "Sideways", 0.0, 0.0) } catch Error as e do: { println(e.message) }
+}

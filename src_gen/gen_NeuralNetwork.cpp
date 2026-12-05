@@ -13,7 +13,7 @@ void reg_NeuralNetwork(Module &m) {
 		if (n == 1 && fits(a.v(0), T2)) { void *made = own<opennn::NeuralNetwork, opennn::NeuralNetwork>(new opennn::NeuralNetwork(fromV<filesystem::path>(a.v(0), a)), "NeuralNetwork");  return made; }
 		throw noMatch(a, "OpenNN.NeuralNetwork");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuralNetwork", e); } });
-		C.method("add_layer", {{"layer", "Layer"}, {"indices?", "list[int]"}}, "None", "Add layer.", [=](Args &a) -> Value { try {
+		C.method("add_layer", {{"layer", "Layer"}, {"indices?", "list[int]"}}, "None", "Add a layer at the end; with a list of layer indices, the new layer takes its inputs from those layers. The layer then belongs to this network.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(1)) { checkIndices(a, 1, self->get_layers_number(), "layer"); }
 		if (n == 1 && fits(a.v(0), T10)) {  self->add_layer(transfer<opennn::Layer>(a, 0, "Layer"));  adoptTransfers(a); return Value::None(); }
@@ -160,7 +160,7 @@ void reg_NeuralNetwork(Module &m) {
 		if (n == 0) {  self->set_default();  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuralNetwork.set_default");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuralNetwork.set_default", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuralNetwork.set_display");
@@ -227,7 +227,7 @@ void reg_NeuralNetwork(Module &m) {
 		if (n == 0) {  self->set_parameters_glorot();  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuralNetwork.set_parameters_glorot");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuralNetwork.set_parameters_glorot", e); } });
-		C.method("calculate_outputs", {{"data", "list | list[list[float]]"}, {"data2?", "list"}}, "list | list[list[float]]", "Calculate the outputs.", [=](Args &a) -> Value { try {
+		C.method("calculate_outputs", {{"data", "list | list[list[float]]"}, {"data2?", "list"}}, "list | list[list[float]]", "The outputs for a list of input samples; each sample has the network's input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkInputs(a, 0, self->get_input_shape()); }
 		if (n == 1 && fits(a.v(0), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_outputs(fromV<MatrixR>(a.v(0), a)));  return r; }
@@ -274,7 +274,7 @@ void reg_NeuralNetwork(Module &m) {
 		if (n == 0) {  self->print();  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuralNetwork.print");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuralNetwork.print", e); } });
-		C.method("save", {{"text", "str"}}, "None", "Save.", [=](Args &a) -> Value { try {
+		C.method("save", {{"text", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->save(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuralNetwork.save");
@@ -289,7 +289,7 @@ void reg_NeuralNetwork(Module &m) {
 		if (n == 1 && fits(a.v(0), T2)) {  self->save_parameters_binary(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuralNetwork.save_parameters_binary");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuralNetwork.save_parameters_binary", e); } });
-		C.method("load", {{"text", "str"}}, "None", "Load.", [=](Args &a) -> Value { try {
+		C.method("load", {{"text", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->load(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuralNetwork.load");

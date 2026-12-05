@@ -20,79 +20,80 @@ const ymmlib::Type T15 = ymmlib::parseType("TrainingStrategy");
 const ymmlib::Type T16 = ymmlib::parseType("dict");
 const ymmlib::Type T17 = ymmlib::parseType("list[list[bool]]");
 const ymmlib::Type T18 = ymmlib::parseType("list[bool]");
+const ymmlib::Type T19 = ymmlib::parseType("function");
 void createClasses(ymmlib::Module &m) {
 	{
-		Class &c = m.cls("Dataset", "An OpenNN opennn::Dataset.");
+		Class &c = m.cls("Dataset", "A table of samples (rows) and variables (columns), with a role for each: \"Input\", \"Target\", \"Time\" or \"None\" for variables, \"Training\", \"Validation\", \"Testing\" or \"None\" for samples. Read from a CSV file or filled with set_data.");
 		c.resource(releaseObj);
 		setClass("Dataset", &c);
 	}
 	{
-		Class &c = m.cls("ImageDataset", "An OpenNN opennn::ImageDataset.");
+		Class &c = m.cls("ImageDataset", "A Dataset of images: one folder per class, read from BMP files.");
 		c.inherits(classByName("Dataset"));
 		setClass("ImageDataset", &c);
 	}
 	{
-		Class &c = m.cls("LanguageDataset", "An OpenNN opennn::LanguageDataset.");
+		Class &c = m.cls("LanguageDataset", "A Dataset of text: sequences of words with input and target vocabularies.");
 		c.inherits(classByName("Dataset"));
 		setClass("LanguageDataset", &c);
 	}
 	{
-		Class &c = m.cls("TimeSeriesDataset", "An OpenNN opennn::TimeSeriesDataset.");
+		Class &c = m.cls("TimeSeriesDataset", "A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones.");
 		c.inherits(classByName("Dataset"));
 		setClass("TimeSeriesDataset", &c);
 	}
 	{
-		Class &c = m.cls("NeuralNetwork", "An OpenNN opennn::NeuralNetwork.");
+		Class &c = m.cls("NeuralNetwork", "A network of layers. Build it with add_layer, or use one of the ready-made networks (ApproximationNetwork, ClassificationNetwork, ...).");
 		c.resource(releaseObj);
 		setClass("NeuralNetwork", &c);
 	}
 	{
-		Class &c = m.cls("ApproximationNetwork", "An OpenNN opennn::ApproximationNetwork.");
+		Class &c = m.cls("ApproximationNetwork", "A network for regression: scaling, dense layers, unscaling and bounding. Arguments: input shape, list of hidden layer sizes, output shape.");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("ApproximationNetwork", &c);
 	}
 	{
-		Class &c = m.cls("ClassificationNetwork", "An OpenNN opennn::ClassificationNetwork.");
+		Class &c = m.cls("ClassificationNetwork", "A network for classification: scaling and dense layers ending in a probability for each class.");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("ClassificationNetwork", &c);
 	}
 	{
-		Class &c = m.cls("ForecastingNetwork", "An OpenNN opennn::ForecastingNetwork.");
+		Class &c = m.cls("ForecastingNetwork", "A network for time series: a recurrent layer reading past time steps.");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("ForecastingNetwork", &c);
 	}
 	{
-		Class &c = m.cls("AutoAssociationNetwork", "An OpenNN opennn::AutoAssociationNetwork.");
+		Class &c = m.cls("AutoAssociationNetwork", "A network that learns to reproduce its inputs through a narrow middle layer (for anomaly detection).");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("AutoAssociationNetwork", &c);
 	}
 	{
-		Class &c = m.cls("ImageClassificationNetwork", "An OpenNN opennn::ImageClassificationNetwork.");
+		Class &c = m.cls("ImageClassificationNetwork", "A convolutional network for images: convolution, pooling, flattening and dense layers.");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("ImageClassificationNetwork", &c);
 	}
 	{
-		Class &c = m.cls("SimpleResNet", "An OpenNN opennn::SimpleResNet.");
+		Class &c = m.cls("SimpleResNet", "A small residual convolutional network for images.");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("SimpleResNet", &c);
 	}
 	{
-		Class &c = m.cls("VGG16", "An OpenNN opennn::VGG16.");
+		Class &c = m.cls("VGG16", "The VGG16 convolutional network for images.");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("VGG16", &c);
 	}
 	{
-		Class &c = m.cls("TextClassificationNetwork", "An OpenNN opennn::TextClassificationNetwork.");
+		Class &c = m.cls("TextClassificationNetwork", "A network for text classification: embedding, attention and dense layers.");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("TextClassificationNetwork", &c);
 	}
 	{
-		Class &c = m.cls("Transformer", "An OpenNN opennn::Transformer.");
+		Class &c = m.cls("Transformer", "An encoder-decoder transformer for sequence to sequence tasks such as translation.");
 		c.inherits(classByName("NeuralNetwork"));
 		setClass("Transformer", &c);
 	}
 	{
-		Class &c = m.cls("Layer", "An OpenNN opennn::Layer.");
+		Class &c = m.cls("Layer", "One layer of a network. A layer made in y-- belongs to the network after add_layer.");
 		c.resource(releaseObj);
 		setClass("Layer", &c);
 	}
@@ -192,7 +193,7 @@ void createClasses(ymmlib::Module &m) {
 		setClass("Unscaling", &c);
 	}
 	{
-		Class &c = m.cls("Loss", "An OpenNN opennn::Loss.");
+		Class &c = m.cls("Loss", "The error a training minimises, with an optional regularization term. Get it from TrainingStrategy.get_loss, or make one.");
 		c.resource(releaseObj);
 		setClass("Loss", &c);
 	}
@@ -227,7 +228,7 @@ void createClasses(ymmlib::Module &m) {
 		setClass("WeightedSquaredError", &c);
 	}
 	{
-		Class &c = m.cls("Optimizer", "An OpenNN opennn::Optimizer.");
+		Class &c = m.cls("Optimizer", "The algorithm that adjusts the network's parameters. Get it from TrainingStrategy.get_optimization_algorithm, or make one.");
 		c.resource(releaseObj);
 		setClass("Optimizer", &c);
 	}
@@ -252,7 +253,7 @@ void createClasses(ymmlib::Module &m) {
 		setClass("StochasticGradientDescent", &c);
 	}
 	{
-		Class &c = m.cls("InputsSelection", "An OpenNN opennn::InputsSelection.");
+		Class &c = m.cls("InputsSelection", "Finds which input variables help: GrowingInputs or GeneticAlgorithm.");
 		c.resource(releaseObj);
 		setClass("InputsSelection", &c);
 	}
@@ -267,7 +268,7 @@ void createClasses(ymmlib::Module &m) {
 		setClass("GrowingInputs", &c);
 	}
 	{
-		Class &c = m.cls("NeuronSelection", "An OpenNN opennn::NeuronSelection.");
+		Class &c = m.cls("NeuronSelection", "Finds the best size of the hidden layer: GrowingNeurons.");
 		c.resource(releaseObj);
 		setClass("NeuronSelection", &c);
 	}
@@ -277,32 +278,32 @@ void createClasses(ymmlib::Module &m) {
 		setClass("GrowingNeurons", &c);
 	}
 	{
-		Class &c = m.cls("TrainingStrategy", "An OpenNN opennn::TrainingStrategy.");
+		Class &c = m.cls("TrainingStrategy", "A network, a dataset, a loss and an optimizer together: train() returns the training results as a dict.");
 		c.resource(releaseObj);
 		setClass("TrainingStrategy", &c);
 	}
 	{
-		Class &c = m.cls("TestingAnalysis", "An OpenNN opennn::TestingAnalysis.");
+		Class &c = m.cls("TestingAnalysis", "Measures a trained network on the testing samples of its dataset: errors, goodness of fit, confusion matrix, ROC curve, lift and gain charts.");
 		c.resource(releaseObj);
 		setClass("TestingAnalysis", &c);
 	}
 	{
-		Class &c = m.cls("ModelSelection", "An OpenNN opennn::ModelSelection.");
+		Class &c = m.cls("ModelSelection", "Searches for the best number of neurons (neurons selection) and the best inputs (inputs selection).");
 		c.resource(releaseObj);
 		setClass("ModelSelection", &c);
 	}
 	{
-		Class &c = m.cls("ResponseOptimization", "An OpenNN opennn::ResponseOptimization.");
+		Class &c = m.cls("ResponseOptimization", "Searches the inputs of a trained network that best satisfy conditions on inputs and outputs (minimize, maximize, keep between bounds).");
 		c.resource(releaseObj);
 		setClass("ResponseOptimization", &c);
 	}
 	{
-		Class &c = m.cls("ModelExpression", "An OpenNN opennn::ModelExpression.");
+		Class &c = m.cls("ModelExpression", "Writes a trained network as source code in C, Python or JavaScript.");
 		c.resource(releaseObj);
 		setClass("ModelExpression", &c);
 	}
 	{
-		Class &c = m.cls("KMeans", "An OpenNN opennn::KMeans.");
+		Class &c = m.cls("KMeans", "K-means clustering of the rows of a matrix.");
 		c.resource(releaseObj);
 		setClass("KMeans", &c);
 	}

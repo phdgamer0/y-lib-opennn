@@ -76,7 +76,7 @@ void reg_TrainingStrategy(Module &m) {
 		if (n == 1 && fits(a.v(0), T2)) {  self->set_optimization_algorithm(fromV<string>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.set_optimization_algorithm");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.set_optimization_algorithm", e); } });
-		C.method("train", {}, "dict", "Train.", [=](Args &a) -> Value { try {
+		C.method("train", {}, "dict", "Train the network on the dataset. Returns {\"loss\", \"training_error_history\", \"validation_error_history\", \"stopping_condition\", \"elapsed_time\", ...}.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->train());  return r; }
 		throw noMatch(a, "OpenNN.TrainingStrategy.train");
@@ -91,12 +91,12 @@ void reg_TrainingStrategy(Module &m) {
 		if (n == 0) {  self->print();  return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.print");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.print", e); } });
-		C.method("save", {{"text", "str"}}, "None", "Save.", [=](Args &a) -> Value { try {
+		C.method("save", {{"text", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->save(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.save");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.save", e); } });
-		C.method("load", {{"text", "str"}}, "None", "Load.", [=](Args &a) -> Value { try {
+		C.method("load", {{"text", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->load(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.load");

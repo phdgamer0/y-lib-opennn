@@ -1,0 +1,36 @@
+# Doc lines for the OpenNN binding. "Class#class" documents a class, "Class.method" a method, "*.method" a method
+# of every class, "function" a module function. Everything else gets a line made from its name.
+Dataset#class | A table of samples (rows) and variables (columns), with a role for each: "Input", "Target", "Time" or "None" for variables, "Training", "Validation", "Testing" or "None" for samples. Read from a CSV file or filled with set_data.
+ImageDataset#class | A Dataset of images: one folder per class, read from BMP files.
+LanguageDataset#class | A Dataset of text: sequences of words with input and target vocabularies.
+TimeSeriesDataset#class | A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones.
+NeuralNetwork#class | A network of layers. Build it with add_layer, or use one of the ready-made networks (ApproximationNetwork, ClassificationNetwork, ...).
+ApproximationNetwork#class | A network for regression: scaling, dense layers, unscaling and bounding. Arguments: input shape, list of hidden layer sizes, output shape.
+ClassificationNetwork#class | A network for classification: scaling and dense layers ending in a probability for each class.
+ForecastingNetwork#class | A network for time series: a recurrent layer reading past time steps.
+AutoAssociationNetwork#class | A network that learns to reproduce its inputs through a narrow middle layer (for anomaly detection).
+ImageClassificationNetwork#class | A convolutional network for images: convolution, pooling, flattening and dense layers.
+SimpleResNet#class | A small residual convolutional network for images.
+VGG16#class | The VGG16 convolutional network for images.
+TextClassificationNetwork#class | A network for text classification: embedding, attention and dense layers.
+Transformer#class | An encoder-decoder transformer for sequence to sequence tasks such as translation.
+Layer#class | One layer of a network. A layer made in y-- belongs to the network after add_layer.
+Loss#class | The error a training minimises, with an optional regularization term. Get it from TrainingStrategy.get_loss, or make one.
+Optimizer#class | The algorithm that adjusts the network's parameters. Get it from TrainingStrategy.get_optimization_algorithm, or make one.
+TrainingStrategy#class | A network, a dataset, a loss and an optimizer together: train() returns the training results as a dict.
+TestingAnalysis#class | Measures a trained network on the testing samples of its dataset: errors, goodness of fit, confusion matrix, ROC curve, lift and gain charts.
+ModelSelection#class | Searches for the best number of neurons (neurons selection) and the best inputs (inputs selection).
+InputsSelection#class | Finds which input variables help: GrowingInputs or GeneticAlgorithm.
+NeuronSelection#class | Finds the best size of the hidden layer: GrowingNeurons.
+ResponseOptimization#class | Searches the inputs of a trained network that best satisfy conditions on inputs and outputs (minimize, maximize, keep between bounds).
+ModelExpression#class | Writes a trained network as source code in C, Python or JavaScript.
+KMeans#class | K-means clustering of the rows of a matrix.
+TrainingStrategy.train | Train the network on the dataset. Returns {"loss", "training_error_history", "validation_error_history", "stopping_condition", "elapsed_time", ...}.
+NeuralNetwork.calculate_outputs | The outputs for a list of input samples; each sample has the network's input shape.
+NeuralNetwork.add_layer | Add a layer at the end; with a list of layer indices, the new layer takes its inputs from those layers. The layer then belongs to this network.
+Dataset.set_data | Replace all the data with a matrix (a list of rows).
+Dataset.split_samples_random | Give the samples the roles Training, Validation and Testing at random, in these proportions.
+Dataset.split_samples_sequential | Give the samples the roles Training, Validation and Testing in order, in these proportions.
+*.save | Save to an XML file.
+*.load | Load from an XML file.
+*.set_display | Print progress on the console (true) or not.

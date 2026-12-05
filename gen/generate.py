@@ -106,6 +106,12 @@ CHECKS = {
     "Scaling.get_descriptives": [(0, "descriptives")], "Unscaling.set": [(0, "nonneg")], "Bounding.get_lower_bound": [(0, "bound")], "Bounding.get_upper_bound": [(0, "bound")],
     "Bounding.set_lower_bound": [(0, "bound")], "Bounding.set_upper_bound": [(0, "bound")], "Dense.get_total_rows": [(0, "nonneg")],
 }
+# declared in OpenNN 8.0.1's headers but defined nowhere in the library (found by the post-build symbol check)
+UNDEFINED = {("asymmetry", ("VectorR",)), ("kurtosis", ("VectorR",)), ("standard_deviation", ("VectorR", "Index")), ("histogram", ("VectorI", "Index")),
+             ("mean", ("MatrixR", "vector<Index>")), ("median", ("MatrixR", "vector<Index>")), ("total_frequencies", ("vector<Histogram>",)),
+             ("column_maximums", ("Tensor2", "vector<Index>", "vector<Index>")), ("column_minimums", ("Tensor2", "vector<Index>", "vector<Index>")),
+             ("ResponseOptimization.assemble_results", ("MatrixR", "MatrixR"))}
+
 CHECK_CODE = {  # kind -> C++ (a: Args, self, i: the argument)
     "sample": "checkIndex(a, %d, self->get_samples_number(), \"sample\");", "samples": "checkIndices(a, %d, self->get_samples_number(), \"sample\");",
     "variable": "checkIndex(a, %d, self->get_variables_number(), \"variable\");", "variables": "checkIndices(a, %d, self->get_variables_number(), \"variable\");",
@@ -121,10 +127,28 @@ CHECK_CODE = {  # kind -> C++ (a: Args, self, i: the argument)
 }
 
 # --------------------------------------------------------------------------------------------- types
+def split_top_types(s):
+    parts, depth, cur = [], 0, ""
+    for ch in s:
+        if ch in "<(": depth += 1
+        elif ch in ">)": depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur); cur = ""
+        else:
+            cur += ch
+    if cur.strip(): parts.append(cur)
+    return parts
+
 def strip_cv(t):
-    t = re.sub(r"\bconst\b", "", t).strip()
-    while t.endswith("&"): t = t[:-1].strip()
-    return t.strip()
+    """outer const and & only: a callback type keeps the const of its own parameters"""
+    t = t.strip()
+    while True:
+        old = t
+        t = re.sub(r"^const\s+", "", t).strip()
+        t = re.sub(r"\s*\bconst$", "", t).strip()
+        while t.endswith("&"): t = t[:-1].strip()
+        if t == old: break
+    return t
 def enum_key(t, cls):
     if t in ENUMS: return t
     if cls and (cls + "::" + t) in ENUMS: return cls + "::" + t
@@ -181,6 +205,10 @@ def ytype(cpp, cls, ret=False):
     if m:
         inner, why = ytype(m.group(1), cls, ret)
         return ("list", None) if inner else (None, why)
+    m = re.match(r"^array<(.+),(\d+)>$", t)
+    if m:
+        inner, why = ytype(m.group(1), cls, ret)
+        return ("list", None) if inner else (None, why)
     m = re.match(r"^pair<(.+)>$", t)
     if m:
         parts = re.split(r",(?![^<]*>)", m.group(1))
@@ -188,6 +216,12 @@ def ytype(cpp, cls, ret=False):
             yt, why = ytype(p, cls, ret)
             if not yt: return None, why
         return "list", None
+    m = re.match(r"^function<(.+?)\((.*)\)>$", t)
+    if m:  # a y-- function called back by OpenNN on the program's thread
+        for part in [m.group(1)] + ([x for x in split_top_types(m.group(2))] if m.group(2) else []):
+            yt, why = ytype(part, cls, ret)
+            if not yt: return None, "callback with " + why
+        return "function", None
     if re.match(r"^(map|unordered_map)<string,", t):
         return "dict", None
     if re.match(r"^optional<", t):
@@ -251,6 +285,10 @@ def group(owner, decls, skip, ctor=False):
             s.append((d, skip[name])); continue
         if not ctor and (name.endswith("_cuda") or name.endswith("_device") or "Cuda" in name):
             s.append((d, "CUDA")); continue
+        key = ((api_name(owner) + "." if owner and api_name(owner) == "ResponseOptimization" else "") + name,
+               tuple(strip_cv(p["type"]).replace("Tensor<type,2>", "Tensor2") for p in d["params"]))
+        if key in UNDEFINED:
+            s.append((d, "declared in OpenNN's header but never defined in the library")); continue
         ov = Overload(owner, d, ctor)
         if ov.ok:
             # the same call for y-- (an enum and its name are both a str): keep the form that takes the text
@@ -392,7 +430,7 @@ def main():
             cg = group(y, a["ctors"], {}, ctor=True)
             for nm, (b, s) in cg.items():
                 for d, why in s:
-                    cov.append((y, "constructor", "skipped", why))
+                    cov.append((y, "constructor", "skipped", why, sig_of(d)))
                 if b:
                     ctors = b
         if ctors:
@@ -403,10 +441,10 @@ def main():
             code += emit_dispatch(em, y, y, ctors, "ctor", cls_ctx)
             code.append("\t\tthrow noMatch(a, \"OpenNN.%s\");" % y)
             code.append("\t\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s\", e); } });" % y)
-            for o in ctors: cov.append((y, "constructor", "bound", ""))
+            for o in ctors: cov.append((y, "constructor", "bound", "", sig_of(o.decl)))
         for nm, (b, s) in groups.items():
             for d, why in s:
-                cov.append((y, nm, "skipped", why))
+                cov.append((y, nm, "skipped", why, sig_of(d)))
             if not b: continue
             ps = merged_params(b)
             rets = []
@@ -421,7 +459,7 @@ def main():
             code += emit_dispatch(em, y, nm, b, "method", cls_ctx)
             code.append("\t\tthrow noMatch(a, \"OpenNN.%s.%s\");" % (y, nm))
             code.append("\t\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s.%s\", e); } });" % (y, nm))
-            for o in b: cov.append((y, nm, "bound", ""))
+            for o in b: cov.append((y, nm, "bound", "", sig_of(o.decl)))
         code.append("\t}")
         families[root].append("\n".join(code))
     # ---- free functions
@@ -429,7 +467,7 @@ def main():
         groups = group(None, api["functions"].get(hdr, []), {})
         code = []
         for nm, (b, s) in groups.items():
-            for d, why in s: cov.append((hdr, nm, "skipped", why))
+            for d, why in s: cov.append((hdr, nm, "skipped", why, sig_of(d)))
             if not b: continue
             ps = merged_params(b)
             rets = []
@@ -441,21 +479,26 @@ def main():
             code += emit_dispatch(em, None, nm, b, "function", None)
             code.append("\t\tthrow noMatch(a, \"OpenNN.%s\");" % nm)
             code.append("\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s\", e); } });" % nm)
-            for o in b: cov.append((hdr, nm, "bound", ""))
+            for o in b: cov.append((hdr, nm, "bound", "", sig_of(o.decl)))
         families["functions_" + short].append("\n".join(code))
     for hdr, fns in api["functions"].items():
         if hdr not in FREE_HEADERS:
-            for f in fns: cov.append((hdr, f["name"], "skipped", "helper of the library's own code (tensor, string, layer registration)"))
+            for f in fns: cov.append((hdr, f["name"], "skipped", "helper of the library's own code (tensor, string, layer registration)", sig_of(f)))
     for c, why in SKIP_CLASSES.items():
         if c in CLASSES:
-            cov.append((c, "(class)", "skipped", why))
-            for mtd in CLASSES[c]["methods"]: cov.append((c, mtd["name"], "skipped", why))
+            for mtd in CLASSES[c]["methods"]: cov.append((c, mtd["name"], "skipped", why, sig_of(mtd)))
     emit_files(families, em, cov)
-    # coverage
+    # coverage: one row per OpenNN declaration (a template layer bound as Dense2d and Dense3d counts once)
+    seen, rows = set(), []
+    for c in cov:
+        key = (api_name(c[0]) if c[0] in OBJ else c[0], c[1], c[4])
+        if key in seen: continue
+        seen.add(key); rows.append(c)
+    cov = rows
     bound = sum(1 for c in cov if c[2] == "bound")
     skipped = [c for c in cov if c[2] == "skipped"]
     with open(os.path.join(OUT, "coverage.txt"), "w") as f:
-        f.write("OpenNN 8.0.1 public declarations: %d bound, %d skipped\n\n" % (bound, len(skipped)))
+        f.write("OpenNN 8.0.1 public declarations: %d bound, %d skipped (one row per declaration; an overload is a declaration)\n\n" % (bound, len(skipped)))
         by = defaultdict(int)
         for c in skipped: by[c[3].split(" (")[0]] += 1
         f.write("skipped, by reason:\n")
@@ -463,6 +506,9 @@ def main():
         f.write("\nevery skipped declaration:\n")
         for c in skipped: f.write("  %s.%s: %s\n" % (c[0], c[1], c[3]))
     print("bound %d, skipped %d" % (bound, len(skipped)))
+
+def sig_of(d):
+    return "(" + ", ".join(p["type"] for p in d.get("params", [])) + ")"
 
 def field_ok(f, outer):
     yt, _ = ytype(f["type"], outer)

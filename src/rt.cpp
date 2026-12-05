@@ -1,6 +1,9 @@
 #include "rt.hpp"
 
 namespace yopennn {
+static std::unique_ptr<ymmlib::Caller> theCaller;
+ymmlib::Caller &caller() { return *theCaller; }
+void setCaller(const ymmlib::Caller &c) { theCaller.reset(new ymmlib::Caller(c)); }
 static std::unordered_map<std::string, Class *> &classes() {
 	static std::unordered_map<std::string, Class *> c;
 	return c;

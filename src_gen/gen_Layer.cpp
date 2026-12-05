@@ -37,7 +37,7 @@ void reg_Layer(Module &m) {
 		if (n == 1 && fits(a.v(0), T2)) {  self->set_label(fromV<string>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Layer.set_label");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Layer.set_label", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Set the display.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Layer, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Layer.set_display");
@@ -307,6 +307,11 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_padding());  return r; }
 		throw noMatch(a, "OpenNN.Convolutional.get_padding");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.get_padding", e); } });
+		C.method("get_paddings", {}, "list", "The paddings.", [=](Args &a) -> Value { try {
+		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
+		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_paddings());  return r; }
+		throw noMatch(a, "OpenNN.Convolutional.get_paddings");
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.get_paddings", e); } });
 		C.method("get_output_height", {}, "int", "The output height.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_height());  return r; }

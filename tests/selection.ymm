@@ -1,0 +1,80 @@
+import OpenNN
+
+define function main(): {
+    OpenNN.set_seed(5)
+    ~ 3 inputs, only the first two matter
+    let rows = []
+    for i in range(60) do: {
+        let a = OpenNN.random_uniform(-1.0, 1.0)
+        let b = OpenNN.random_uniform(-1.0, 1.0)
+        let noise = OpenNN.random_uniform(-1.0, 1.0)
+        rows.append([a, b, noise, a * 2 - b])
+    }
+    let d = OpenNN.Dataset(60, [3], [1])
+    d.set_display(false)
+    d.set_data(rows)
+    d.set_variable_names(["a", "b", "noise", "y"])
+    d.split_samples_random(0.6, 0.2, 0.2)
+
+    let net = OpenNN.ApproximationNetwork([3], [2], [1])
+    net.set_display(false)
+    let ts = OpenNN.TrainingStrategy(net, d)
+    let opt = ts.get_optimization_algorithm()
+    opt.set_display(false)
+    opt.set_maximum_epochs(30)
+
+    ~ how many neurons
+    let gn = OpenNN.GrowingNeurons(ts)
+    gn.set_display(false)
+    gn.set_minimum_neurons(1)
+    gn.set_maximum_neurons(4)
+    gn.set_neurons_increment(1)
+    gn.set_trials_number(1)
+    println(gn.get_name(), gn.get_minimum_neurons(), gn.get_maximum_neurons(), gn.get_neurons_increment())
+    let nr = gn.perform_neurons_selection()
+    println(typeof(nr), nr["optimal_neurons_number"] >= 1 and nr["optimal_neurons_number"] <= 4, length(nr["neurons_number_history"]) >= 1, typeof(nr["stopping_condition"]))
+
+    ~ which inputs: growing inputs
+    let gi = OpenNN.GrowingInputs(ts)
+    gi.set_display(false)
+    gi.set_trials_number(1)
+    gi.set_maximum_epochs(5)
+    println(gi.get_name(), gi.get_minimum_inputs_number() >= 1)
+    let ir = gi.perform_input_selection()
+    println(typeof(ir), length(ir["optimal_input_variable_names"]) >= 1, typeof(ir["stopping_condition"]))
+
+    ~ which inputs: genetic algorithm
+    let ga = OpenNN.GeneticAlgorithm(ts)
+    ga.set_display(false)
+    ga.set_individuals_number(6)
+    ga.set_maximum_epochs(2)
+    ga.set_trials_number(1)
+    ga.set_elitism_size(2)
+    ga.set_mutation_rate(0.1)
+    println(ga.get_name(), ga.get_individuals_number(), ga.get_genes_number(), ga.get_elitism_size(), ga.get_mutation_rate() > 0.09)
+    let gr = ga.perform_input_selection()
+    println(length(gr["optimal_input_variable_names"]) >= 1, length(ga.get_population()), length(ga.get_fitness()))
+
+    ~ the same through a model selection
+    let ms = OpenNN.ModelSelection(ts)
+    ms.set_neurons_selection("GrowingNeurons")
+    ms.set_inputs_selection("GrowingInputs")
+    let ns = ms.get_neurons_selection()
+    let insel = ms.get_inputs_selection()
+    println(ns.get_name(), insel.get_name(), ms.has_training_strategy())
+    ns.set_display(false)
+    insel.set_display(false)
+    ns.set_maximum_neurons(3)
+    ns.set_trials_number(1)
+    insel.set_trials_number(1)
+    insel.set_maximum_epochs(3)
+    println(ms.perform_neurons_selection()["optimal_neurons_number"] >= 1)
+    ms.set_inputs_selection("GeneticAlgorithm")
+    try: { insel.get_name() } catch Error as e do: { println("replaced:", e.message.startswith("OpenNN: this InputsSelection was replaced")) }
+    println(ms.get_inputs_selection().get_name())
+    ms.save("selection.xml")
+    let ms2 = OpenNN.ModelSelection(ts)
+    ms2.load("selection.xml")
+    println(ms2.get_inputs_selection().get_name())
+    try: { ga.set_individuals_number(0) } catch Error as e do: { println(e.message) }
+}

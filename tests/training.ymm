@@ -1,0 +1,115 @@
+import OpenNN
+
+define function line(): {
+    let rows = []
+    for i in range(41) do: {
+        let x = (i - 20) / 20.0
+        rows.append([x, x * x - 0.5 * x])
+    }
+    let d = OpenNN.Dataset(41, [1], [1])
+    d.set_display(false)
+    d.set_data(rows)
+    d.split_samples_sequential(0.8, 0.1, 0.1)
+    return d
+}
+
+define function improved(r): {
+    let h = r["training_error_history"]
+    return h[length(h) - 1] < h[0]
+}
+
+define function main(): {
+    OpenNN.set_seed(3)
+    let d = line()
+    ~ every optimizer, on the same problem
+    for name in ["QuasiNewtonMethod", "LevenbergMarquardt", "AdaptiveMomentEstimation", "StochasticGradientDescent"] do: {
+        let net = OpenNN.ApproximationNetwork([1], [6], [1])
+        net.set_display(false)
+        let ts = OpenNN.TrainingStrategy(net, d)
+        ts.set_optimization_algorithm(name)
+        let opt = ts.get_optimization_algorithm()
+        opt.set_display(false)
+        opt.set_maximum_epochs(60)
+        let r = ts.train()
+        println(name, opt.get_name(), improved(r), typeof(r["stopping_condition"]), length(r["training_error_history"]) > 1)
+    }
+
+    ~ every loss for approximation, with and without regularization
+    for lossName in ["MeanSquaredError", "NormalizedSquaredError", "MinkowskiError"] do: {
+        let net = OpenNN.ApproximationNetwork([1], [4], [1])
+        net.set_display(false)
+        let ts = OpenNN.TrainingStrategy(net, d)
+        ts.set_loss(lossName)
+        let loss = ts.get_loss()
+        loss.set_regularization_method("L2")
+        loss.set_regularization_weight(0.001)
+        println(lossName, loss.get_name(), loss.get_regularization_method(), loss.get_regularization_weight() > 0.0)
+        ts.get_optimization_algorithm().set_display(false)
+        ts.get_optimization_algorithm().set_maximum_epochs(40)
+        println(improved(ts.train()))
+    }
+    let mink = OpenNN.MinkowskiError()
+    mink.set_Minkowski_parameter(1.5)
+    println(mink.get_Minkowski_parameter())
+
+    ~ an optimizer made apart from a training strategy
+    let adam = OpenNN.AdaptiveMomentEstimation()
+    adam.set_learning_rate(0.01)
+    adam.set_beta_1(0.8)
+    adam.set_batch_size(8)
+    println(adam.get_learning_rate() > 0.0099, adam.get_beta_1() > 0.79, adam.get_name())
+
+    ~ binary classification and its tests
+    let c = OpenNN.Dataset("iris_like.csv", ",", true, false)
+    c.set_display(false)
+    c.impute_missing_values_mean()
+    c.split_samples_random(0.6, 0.2, 0.2)
+    let cn = OpenNN.ClassificationNetwork([c.get_features_number("Input")], [6], [1])
+    cn.set_display(false)
+    let cts = OpenNN.TrainingStrategy(cn, c)
+    cts.set_loss("CrossEntropyError2d")
+    cts.get_optimization_algorithm().set_display(false)
+    cts.get_optimization_algorithm().set_maximum_epochs(100)
+    println(improved(cts.train()), cts.get_loss().get_name())
+    let wse = OpenNN.WeightedSquaredError(cn, c)
+    println(wse.get_positives_weight() > 0.0, wse.get_negatives_weight() > 0.0)
+
+    let ta = OpenNN.TestingAnalysis(cn, c)
+    ta.set_display(false)
+    let confusion = ta.calculate_confusion()
+    println(length(confusion), length(confusion[0]))
+    let tests = ta.calculate_binary_classification_tests()
+    println(length(tests) > 5, tests[0] >= 0.0 and tests[0] <= 1.0)
+    let roc = ta.perform_roc_analysis()
+    println(roc["area_under_curve"] >= 0.0 and roc["area_under_curve"] <= 1.0, length(roc["roc_curve"]) > 1, length(roc["roc_curve"][0]))
+    let errs = ta.calculate_errors()
+    println(length(errs) > 0)
+    let rates = ta.calculate_binary_classification_rates()
+    println(typeof(rates), length(rates["true_positives_indices"]) + length(rates["false_positives_indices"]) + length(rates["false_negatives_indices"]) + length(rates["true_negatives_indices"]))
+    let gain = ta.perform_cumulative_gain_analysis()
+    println(length(gain) > 1)
+
+    ~ approximation tests
+    let net = OpenNN.ApproximationNetwork([1], [6], [1])
+    net.set_display(false)
+    let ts = OpenNN.TrainingStrategy(net, d)
+    ts.get_optimization_algorithm().set_display(false)
+    ts.train()
+    let ta2 = OpenNN.TestingAnalysis(net, d)
+    ta2.set_display(false)
+    let fit = ta2.perform_goodness_of_fit_analysis()
+    println(length(fit), fit[0]["determination"] > 0.5, length(fit[0]["targets"]) === length(fit[0]["outputs"]))
+    let desc = ta2.calculate_absolute_errors_descriptives()
+    println(length(desc), desc[0]["minimum"] >= 0.0)
+    println(ta2.calculate_determination(fit[0]["outputs"], fit[0]["targets"]) > 0.5)
+
+    ~ training strategy saved and loaded
+    ts.save("strategy.xml")
+    let ts2 = OpenNN.TrainingStrategy(net, d)
+    ts2.load("strategy.xml")
+    println(ts2.get_optimization_algorithm().get_name() === ts.get_optimization_algorithm().get_name())
+
+    try: { ts.set_loss("NoSuchLoss") } catch Error as e do: { println(e.message.startswith("OpenNN.TrainingStrategy.set_loss:")) }
+    try: { ts.set_optimization_algorithm("Magic") } catch Error as e do: { println(e.message.startswith("OpenNN.TrainingStrategy.set_optimization_algorithm:")) }
+    try: { ts.get_loss().set_regularization_method("L7") } catch Error as e do: { println(typeof(e.message)) }
+}
