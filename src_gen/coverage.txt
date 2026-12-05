@@ -1,0 +1,519 @@
+OpenNN 8.0.1 public declarations: 1205 bound, 478 skipped
+
+skipped, by reason:
+    97  helper of the library's own code
+    90  XML plumbing: use save and load
+    67  internal training step
+    52  internal: training loop state
+    26  parameter 1: internal training state
+    22  internal
+    16  travels as list[int]
+    11  parameter 1: raw buffer views
+    10  internal: optimizer state
+     9  internal: raw buffers
+     8  internal: one batch of the training loop
+     7  parameter 1: XML plumbing
+     5  same call as another form that takes the name as text
+     5  internal step
+     5  internal: line search of QuasiNewtonMethod
+     4  internal step of read_csv
+     4  parameter 1: type not mapped: ifstream
+     4  internal helper
+     4  internal: views into raw buffers
+     4  internal: thread pool
+     4  internal: search domain
+     4  internal: objective bookkeeping
+     3  internal formatting
+     2  XML plumbing
+     2  parameter 1: internal search domain
+     2  parameter 3: internal objectives
+     2  internal: optimizer state between epochs
+     1  internal: batches of the training loop
+     1  parameter 1: raw buffer
+     1  parameter 2: C++ initializer list
+     1  result: type not mapped: array<pair<Index,Index>,4>
+     1  parameter 1: C++ callback
+     1  result: internal search domain
+     1  parameter 3: internal search domain
+     1  enum, travels as str
+     1  internal: set through set_formula_constraint
+
+every skipped declaration:
+  Dataset.get_batches: internal: batches of the training loop
+  Dataset.set_codification: same call as another form that takes the name as text
+  Dataset.set_missing_values_method: same call as another form that takes the name as text
+  Dataset.from_XML: XML plumbing: use save and load
+  Dataset.to_XML: XML plumbing: use save and load
+  Dataset.split_samples: internal
+  Dataset.infer_column_types: internal step of read_csv
+  Dataset.infer_dataset_date_format: internal step of read_csv
+  Dataset.read_data_file_preview: internal step of read_csv
+  Dataset.check_separators: internal step of read_csv
+  Dataset.fill_inputs: internal
+  Dataset.fill_decoder: internal
+  Dataset.fill_targets: internal
+  ImageDataset.from_XML: XML plumbing: use save and load
+  ImageDataset.to_XML: XML plumbing: use save and load
+  ImageDataset.image_variables_to_XML: parameter 1: XML plumbing (XMLPrinter)
+  ImageDataset.image_variables_from_XML: parameter 1: XML plumbing (XMLElement*)
+  ImageDataset.samples_from_XML: parameter 1: XML plumbing (XMLElement*)
+  ImageDataset.image_samples_to_XML: parameter 1: XML plumbing (XMLPrinter)
+  ImageDataset.fill_inputs: internal
+  ImageDataset.perform_augmentation: parameter 1: raw buffer (type*)
+  LanguageDataset.from_XML: XML plumbing: use save and load
+  LanguageDataset.to_XML: XML plumbing: use save and load
+  TimeSeriesDataset.fill_gaps: internal
+  TimeSeriesDataset.to_XML: XML plumbing: use save and load
+  TimeSeriesDataset.from_XML: XML plumbing: use save and load
+  TimeSeriesDataset.fill_inputs: internal
+  TimeSeriesDataset.fill_targets: internal
+  NeuralNetwork.get_layer_parameter_views: internal: raw buffers
+  NeuralNetwork.reference_all_layers: internal
+  NeuralNetwork.set_layer_input_indices: parameter 2: C++ initializer list (initializer_list<string>)
+  NeuralNetwork.calculate_outputs: same call as another form that takes the name as text
+  NeuralNetwork.from_XML: XML plumbing: use save and load
+  NeuralNetwork.inputs_from_XML: parameter 1: XML plumbing (XMLElement*)
+  NeuralNetwork.layers_from_XML: parameter 1: XML plumbing (XMLElement*)
+  NeuralNetwork.outputs_from_XML: parameter 1: XML plumbing (XMLElement*)
+  NeuralNetwork.to_XML: XML plumbing: use save and load
+  NeuralNetwork.forward_propagate: internal training step
+  NeuralNetwork.forward_propagate: internal training step
+  Layer.get_parameter_views: internal: raw buffers
+  Layer.forward_propagate: internal training step
+  Layer.back_propagate: internal training step
+  Layer.back_propagate: internal training step
+  Layer.insert_squared_errors_Jacobian_lm: internal training step
+  Layer.from_XML: XML plumbing: use save and load
+  Layer.to_XML: XML plumbing: use save and load
+  Addition3d.forward_propagate: internal training step
+  Addition3d.back_propagate: internal training step
+  Addition3d.from_XML: XML plumbing: use save and load
+  Addition3d.to_XML: XML plumbing: use save and load
+  Addition4d.forward_propagate: internal training step
+  Addition4d.back_propagate: internal training step
+  Addition4d.from_XML: XML plumbing: use save and load
+  Addition4d.to_XML: XML plumbing: use save and load
+  Bounding.set_bounding_method: same call as another form that takes the name as text
+  Bounding.forward_propagate: internal training step
+  Bounding.from_XML: XML plumbing: use save and load
+  Bounding.to_XML: XML plumbing: use save and load
+  Convolutional.get_paddings: result: type not mapped: array<pair<Index,Index>,4>
+  Convolutional.get_parameter_views: internal: raw buffers
+  Convolutional.use_convolutions: internal
+  Convolutional.preprocess_inputs: internal
+  Convolutional.calculate_convolutions: internal
+  Convolutional.forward_propagate: internal training step
+  Convolutional.back_propagate: internal training step
+  Convolutional.from_XML: XML plumbing: use save and load
+  Convolutional.to_XML: XML plumbing: use save and load
+  Dense2d.get_parameter_views: internal: raw buffers
+  Dense2d.normalization: internal
+  Dense2d.forward_propagate: internal training step
+  Dense2d.back_propagate: internal training step
+  Dense2d.back_propagate: internal training step
+  Dense2d.insert_squared_errors_Jacobian_lm: internal training step
+  Dense2d.from_XML: XML plumbing: use save and load
+  Dense2d.to_XML: XML plumbing: use save and load
+  Dense3d.get_parameter_views: internal: raw buffers
+  Dense3d.normalization: internal
+  Dense3d.forward_propagate: internal training step
+  Dense3d.back_propagate: internal training step
+  Dense3d.back_propagate: internal training step
+  Dense3d.insert_squared_errors_Jacobian_lm: internal training step
+  Dense3d.from_XML: XML plumbing: use save and load
+  Dense3d.to_XML: XML plumbing: use save and load
+  Embedding.get_parameter_views: internal: raw buffers
+  Embedding.forward_propagate: internal training step
+  Embedding.back_propagate: internal training step
+  Embedding.from_XML: XML plumbing: use save and load
+  Embedding.to_XML: XML plumbing: use save and load
+  Flatten2d.forward_propagate: internal training step
+  Flatten2d.back_propagate: internal training step
+  Flatten2d.from_XML: XML plumbing: use save and load
+  Flatten2d.to_XML: XML plumbing: use save and load
+  Flatten3d.forward_propagate: internal training step
+  Flatten3d.back_propagate: internal training step
+  Flatten3d.from_XML: XML plumbing: use save and load
+  Flatten3d.to_XML: XML plumbing: use save and load
+  Flatten4d.forward_propagate: internal training step
+  Flatten4d.back_propagate: internal training step
+  Flatten4d.from_XML: XML plumbing: use save and load
+  Flatten4d.to_XML: XML plumbing: use save and load
+  MultiHeadAttention.get_parameter_views: internal: raw buffers
+  MultiHeadAttention.apply_causal_mask: internal
+  MultiHeadAttention.forward_propagate: internal training step
+  MultiHeadAttention.back_propagate: internal training step
+  MultiHeadAttention.calculate_projection: internal
+  MultiHeadAttention.calculate_projection_gradient: internal
+  MultiHeadAttention.to_XML: XML plumbing: use save and load
+  MultiHeadAttention.from_XML: XML plumbing: use save and load
+  MultiHeadAttention.apply_key_padding_mask: internal
+  Normalization3d.get_parameter_views: internal: raw buffers
+  Normalization3d.forward_propagate: internal training step
+  Normalization3d.back_propagate: internal training step
+  Normalization3d.from_XML: XML plumbing: use save and load
+  Normalization3d.to_XML: XML plumbing: use save and load
+  Pooling.forward_propagate: internal training step
+  Pooling.forward_propagate_max_pooling: internal
+  Pooling.forward_propagate_average_pooling: internal
+  Pooling.back_propagate: internal training step
+  Pooling.back_propagate_max_pooling: internal
+  Pooling.back_propagate_average_pooling: internal
+  Pooling.from_XML: XML plumbing: use save and load
+  Pooling.to_XML: XML plumbing: use save and load
+  Pooling3d.set_pooling_method: same call as another form that takes the name as text
+  Pooling3d.forward_propagate: internal training step
+  Pooling3d.back_propagate: internal training step
+  Pooling3d.from_XML: XML plumbing: use save and load
+  Pooling3d.to_XML: XML plumbing: use save and load
+  Recurrent.get_parameter_views: internal: raw buffers
+  Recurrent.forward_propagate: internal training step
+  Recurrent.back_propagate: internal training step
+  Recurrent.back_propagate: internal training step
+  Recurrent.insert_squared_errors_Jacobian_lm: internal training step
+  Recurrent.from_XML: XML plumbing: use save and load
+  Recurrent.to_XML: XML plumbing: use save and load
+  Scaling2d.forward_propagate: internal training step
+  Scaling2d.from_XML: XML plumbing: use save and load
+  Scaling2d.to_XML: XML plumbing: use save and load
+  Scaling3d.forward_propagate: internal training step
+  Scaling3d.from_XML: XML plumbing: use save and load
+  Scaling3d.to_XML: XML plumbing: use save and load
+  Scaling4d.forward_propagate: internal training step
+  Scaling4d.from_XML: XML plumbing: use save and load
+  Scaling4d.to_XML: XML plumbing: use save and load
+  Unscaling.forward_propagate: internal training step
+  Unscaling.from_XML: XML plumbing: use save and load
+  Unscaling.to_XML: XML plumbing: use save and load
+  Loss.calculate_error: parameter 1: internal training state (Batch)
+  Loss.calculate_error: parameter 1: internal training state (Batch)
+  Loss.add_regularization: parameter 1: internal training state (BackPropagation)
+  Loss.add_regularization: parameter 1: internal training state (BackPropagationLM)
+  Loss.calculate_output_gradients: internal training step
+  Loss.calculate_output_gradients: internal training step
+  Loss.calculate_layers_error_gradient: internal training step
+  Loss.add_regularization_gradient: internal training step
+  Loss.add_regularization_to_gradients: internal training step
+  Loss.back_propagate: internal training step
+  Loss.back_propagate: internal training step
+  Loss.calculate_errors: parameter 1: internal training state (Batch)
+  Loss.calculate_squared_errors: parameter 1: internal training state (Batch)
+  Loss.calculate_layers_squared_errors_jacobian: internal training step
+  Loss.calculate_error_gradient: parameter 1: internal training state (Batch)
+  Loss.calculate_error_hessian: parameter 1: internal training state (Batch)
+  Loss.from_XML: XML plumbing: use save and load
+  Loss.to_XML: XML plumbing: use save and load
+  Loss.regularization_from_XML: XML plumbing
+  Loss.write_regularization_XML: XML plumbing
+  Loss.calculate_inverse_hessian: internal step
+  CrossEntropyError2d.calculate_error: parameter 1: internal training state (Batch)
+  CrossEntropyError2d.calculate_binary_error: parameter 1: internal training state (Batch)
+  CrossEntropyError2d.calculate_multiple_error: parameter 1: internal training state (Batch)
+  CrossEntropyError2d.calculate_output_gradients: internal training step
+  CrossEntropyError2d.calculate_binary_output_gradients: internal training step
+  CrossEntropyError2d.calculate_multiple_output_gradients: internal training step
+  CrossEntropyError2d.from_XML: XML plumbing: use save and load
+  CrossEntropyError2d.to_XML: XML plumbing: use save and load
+  CrossEntropyError3d.calculate_error: parameter 1: internal training state (Batch)
+  CrossEntropyError3d.calculate_binary_error: parameter 1: internal training state (Batch)
+  CrossEntropyError3d.calculate_multiple_error: parameter 1: internal training state (Batch)
+  CrossEntropyError3d.calculate_output_gradients: internal training step
+  CrossEntropyError3d.from_XML: XML plumbing: use save and load
+  CrossEntropyError3d.to_XML: XML plumbing: use save and load
+  MeanSquaredError.calculate_error: parameter 1: internal training state (Batch)
+  MeanSquaredError.calculate_error: parameter 1: internal training state (Batch)
+  MeanSquaredError.calculate_output_gradients: internal training step
+  MeanSquaredError.calculate_output_gradients: internal training step
+  MeanSquaredError.calculate_squared_errors: parameter 1: internal training state (Batch)
+  MeanSquaredError.calculate_error_gradient: parameter 1: internal training state (Batch)
+  MeanSquaredError.calculate_error_hessian: parameter 1: internal training state (Batch)
+  MeanSquaredError.to_XML: XML plumbing: use save and load
+  MeanSquaredError.from_XML: XML plumbing: use save and load
+  MinkowskiError.calculate_error: parameter 1: internal training state (Batch)
+  MinkowskiError.calculate_output_gradients: internal training step
+  MinkowskiError.from_XML: XML plumbing: use save and load
+  MinkowskiError.to_XML: XML plumbing: use save and load
+  NormalizedSquaredError.calculate_error: parameter 1: internal training state (Batch)
+  NormalizedSquaredError.calculate_error: parameter 1: internal training state (Batch)
+  NormalizedSquaredError.calculate_output_gradients: internal training step
+  NormalizedSquaredError.calculate_output_gradients: internal training step
+  NormalizedSquaredError.calculate_squared_errors: parameter 1: internal training state (Batch)
+  NormalizedSquaredError.calculate_error_gradient: parameter 1: internal training state (Batch)
+  NormalizedSquaredError.calculate_error_hessian: parameter 1: internal training state (Batch)
+  NormalizedSquaredError.from_XML: XML plumbing: use save and load
+  NormalizedSquaredError.to_XML: XML plumbing: use save and load
+  WeightedSquaredError.calculate_error: parameter 1: internal training state (Batch)
+  WeightedSquaredError.calculate_output_gradients: internal training step
+  WeightedSquaredError.from_XML: XML plumbing: use save and load
+  WeightedSquaredError.to_XML: XML plumbing: use save and load
+  Optimizer.write_time: internal formatting
+  Optimizer.from_XML: XML plumbing: use save and load
+  Optimizer.to_XML: XML plumbing: use save and load
+  AdaptiveMomentEstimation.from_XML: XML plumbing: use save and load
+  AdaptiveMomentEstimation.to_XML: XML plumbing: use save and load
+  AdaptiveMomentEstimation.update_parameters: internal training step
+  LevenbergMarquardtAlgorithm.update_parameters: internal training step
+  LevenbergMarquardtAlgorithm.from_XML: XML plumbing: use save and load
+  LevenbergMarquardtAlgorithm.to_XML: XML plumbing: use save and load
+  QuasiNewtonMethod.calculate_inverse_hessian: internal step
+  QuasiNewtonMethod.update_parameters: internal training step
+  QuasiNewtonMethod.from_XML: XML plumbing: use save and load
+  QuasiNewtonMethod.to_XML: XML plumbing: use save and load
+  QuasiNewtonMethod.calculate_learning_rate: internal step
+  QuasiNewtonMethod.calculate_bracketing_triplet: internal step
+  QuasiNewtonMethod.calculate_directional_point: internal step
+  StochasticGradientDescent.update_parameters: internal training step
+  StochasticGradientDescent.from_XML: XML plumbing: use save and load
+  StochasticGradientDescent.to_XML: XML plumbing: use save and load
+  InputsSelection.write_time: internal formatting
+  InputsSelection.from_XML: XML plumbing: use save and load
+  InputsSelection.to_XML: XML plumbing: use save and load
+  GeneticAlgorithm.from_XML: XML plumbing: use save and load
+  GeneticAlgorithm.to_XML: XML plumbing: use save and load
+  GrowingInputs.from_XML: XML plumbing: use save and load
+  GrowingInputs.to_XML: XML plumbing: use save and load
+  NeuronSelection.write_time: internal formatting
+  NeuronSelection.from_XML: XML plumbing: use save and load
+  NeuronSelection.to_XML: XML plumbing: use save and load
+  GrowingNeurons.from_XML: XML plumbing: use save and load
+  GrowingNeurons.to_XML: XML plumbing: use save and load
+  TrainingStrategy.from_XML: XML plumbing: use save and load
+  TrainingStrategy.to_XML: XML plumbing: use save and load
+  TestingAnalysis.from_XML: XML plumbing: use save and load
+  TestingAnalysis.to_XML: XML plumbing: use save and load
+  ModelSelection.from_XML: XML plumbing: use save and load
+  ModelSelection.to_XML: XML plumbing: use save and load
+  ResponseOptimization.set_formula_constraint: parameter 1: C++ callback (function<type( VectorR&, VectorR&)>)
+  ResponseOptimization.get_original_domain: result: internal search domain (Domain)
+  ResponseOptimization.calculate_random_inputs: parameter 1: internal search domain (Domain)
+  ResponseOptimization.filter_feasible_points: parameter 3: internal search domain (Domain)
+  ResponseOptimization.sample_feasible_points: parameter 1: internal search domain (Domain)
+  ResponseOptimization.calculate_optimal_points: parameter 3: internal objectives (Objectives)
+  ResponseOptimization.calculate_quality_metrics: parameter 3: internal objectives (Objectives)
+  scaling.h.scale_mean_standard_deviation: parameter 1: raw buffer views (MatrixMap)
+  scaling.h.scale_standard_deviation: parameter 1: raw buffer views (MatrixMap)
+  scaling.h.scale_minimum_maximum: parameter 1: raw buffer views (MatrixMap)
+  scaling.h.scale_logarithmic: parameter 1: raw buffer views (MatrixMap)
+  scaling.h.unscale_minimum_maximum: parameter 1: raw buffer views (MatrixMap)
+  scaling.h.unscale_mean_standard_deviation: parameter 1: raw buffer views (MatrixMap)
+  scaling.h.unscale_standard_deviation: parameter 1: raw buffer views (MatrixMap)
+  scaling.h.unscale_logarithmic: parameter 1: raw buffer views (MatrixMap)
+  scaling.h.unscale_image_minimum_maximum: parameter 1: raw buffer views (MatrixMap)
+  image_utilities.h.read_u8: parameter 1: type not mapped: ifstream
+  image_utilities.h.read_u16_le: parameter 1: type not mapped: ifstream
+  image_utilities.h.read_u32_le: parameter 1: type not mapped: ifstream
+  image_utilities.h.read_s32_le: parameter 1: type not mapped: ifstream
+  random_utilities.h.set_random_uniform: parameter 1: raw buffer views (VectorMap)
+  random_utilities.h.set_random_uniform: parameter 1: raw buffer views (MatrixMap)
+  addition_layer.h.reference_addition_layer: helper of the library's own code (tensor, string, layer registration)
+  dense_layer.h.reference_dense_layer: helper of the library's own code (tensor, string, layer registration)
+  flatten_layer.h.reference_flatten_layer: helper of the library's own code (tensor, string, layer registration)
+  scaling_layer.h.reference_scaling_layer: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.prepare_line: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.count_non_empty_lines: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.count_tokens: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.get_tokens: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.get_tokens_fast: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.tokenize: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.convert_string_vector: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.to_type_vector: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.is_numeric_string: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.is_date_time_string: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.date_to_timestamp: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.replace_all_appearances: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.replace_all_word_appearances: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.trim: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.erase: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.replace_first_and_last_char_with_missing_label: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.get_trimmed: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.has_numbers: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.replace: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.replace_double_char_with_label: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.replace_substring_within_quotes: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.replace_substring_in_string: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.display_progress_bar: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.contains: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.get_first_word: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.sort_string_vector: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.concatenate_string_vectors: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.set_language: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.set_language: helper of the library's own code (tensor, string, layer registration)
+  string_utilities.h.formatNumber: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.filter_missing_values: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.filter_missing_values: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.filter_missing_values: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.filter_missing_values: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.filter_missing_values: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.shuffle_rows: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.link: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.link: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.get_size: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.get_size: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.array_1: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.array_2: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.array_3: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.array_4: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.array_5: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.sum_matrices: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.multiply_matrices: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.multiply_matrices: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.assemble_matrices: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.is_contiguous: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.is_binary: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.append_rows: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.build_feasible_rows_mask: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.filter_selected_indices_by_column: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.filter_indices_by_column: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.is_constant: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.save_csv: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.count_greater_than: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.calculate_rank_greater: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.calculate_rank_less: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.get_elements_greater_than: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.get_elements_greater_than: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.get_nearest_points: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.fill_tensor_data: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.contains: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.perform_Householder_QR_decomposition: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.join_vector_vector: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.shape_to_string: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.string_to_shape: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.prepend: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.get_size: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.vector_to_string: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.vector_to_string: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.string_to_vector: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.round_to_precision: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.vector_map: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.matrix_map: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.tensor_map: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.matrix_map: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.tensor_map_: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.vector_map: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.matrix_map: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.is_equal: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.is_equal: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.are_equal: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.are_equal: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.get_device: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.set_threads_number: helper of the library's own code (tensor, string, layer registration)
+  tensor_utilities.h.cuda_available: helper of the library's own code (tensor, string, layer registration)
+  variable.h.get_feature_names: helper of the library's own code (tensor, string, layer registration)
+  variable.h.get_features_number: helper of the library's own code (tensor, string, layer registration)
+  variable.h.get_feature_dimensions: helper of the library's own code (tensor, string, layer registration)
+  variable.h.get_variable_types: helper of the library's own code (tensor, string, layer registration)
+  Batch.(class): internal: one batch of the training loop
+  Batch.set: internal: one batch of the training loop
+  Batch.fill: internal: one batch of the training loop
+  Batch.get_inputs: internal: one batch of the training loop
+  Batch.get_targets: internal: one batch of the training loop
+  Batch.get_samples_number: internal: one batch of the training loop
+  Batch.print: internal: one batch of the training loop
+  Batch.is_empty: internal: one batch of the training loop
+  ForwardPropagation.(class): internal: training loop state
+  ForwardPropagation.set: internal: training loop state
+  ForwardPropagation.get_layer_workspace_views: internal: training loop state
+  ForwardPropagation.get_last_trainable_layer_outputs: internal: training loop state
+  ForwardPropagation.get_layer_input_views: internal: training loop state
+  ForwardPropagation.get_outputs: internal: training loop state
+  ForwardPropagation.print: internal: training loop state
+  NeuralNetworkBackPropagation.(class): internal: training loop state
+  NeuralNetworkBackPropagation.set: internal: training loop state
+  NeuralNetworkBackPropagation.get_layers: internal: training loop state
+  NeuralNetworkBackPropagation.get_layer_gradient_views: internal: training loop state
+  NeuralNetworkBackPropagation.get_layer_workspace_views: internal: training loop state
+  NeuralNetworkBackPropagation.print: internal: training loop state
+  NeuralNetworkBackPropagation.get_neural_network: internal: training loop state
+  NeuralNetworkBackPropagationLM.(class): internal: training loop state
+  NeuralNetworkBackPropagationLM.set: internal: training loop state
+  NeuralNetworkBackPropagationLM.get_layers: internal: training loop state
+  NeuralNetworkBackPropagationLM.get_neural_network: internal: training loop state
+  NeuralNetworkBackPropagationLM.get_layer_gradient_views: internal: training loop state
+  NeuralNetworkBackPropagationLM.get_layer_workspace_views: internal: training loop state
+  NeuralNetworkBackPropagationLM.print: internal: training loop state
+  BackPropagation.(class): internal: training loop state
+  BackPropagation.set: internal: training loop state
+  BackPropagation.get_layer_gradients: internal: training loop state
+  BackPropagation.get_output_gradients: internal: training loop state
+  BackPropagation.print: internal: training loop state
+  BackPropagationLM.(class): internal: training loop state
+  BackPropagationLM.set: internal: training loop state
+  BackPropagationLM.print: internal: training loop state
+  BackPropagationLM.get_output_gradients: internal: training loop state
+  BackPropagationLM.get_layer_gradients: internal: training loop state
+  LayerForwardPropagation.(class): internal: training loop state
+  LayerForwardPropagation.set: internal: training loop state
+  LayerForwardPropagation.initialize: internal: training loop state
+  LayerForwardPropagation.get_workspace_views: internal: training loop state
+  LayerForwardPropagation.get_inputs: internal: training loop state
+  LayerForwardPropagation.get_outputs: internal: training loop state
+  LayerForwardPropagation.print: internal: training loop state
+  LayerBackPropagation.(class): internal: training loop state
+  LayerBackPropagation.set: internal: training loop state
+  LayerBackPropagation.initialize: internal: training loop state
+  LayerBackPropagation.get_gradient_views: internal: training loop state
+  LayerBackPropagation.get_workspace_views: internal: training loop state
+  LayerBackPropagation.get_input_gradients: internal: training loop state
+  LayerBackPropagation.print: internal: training loop state
+  LayerBackPropagationLM.(class): internal: training loop state
+  LayerBackPropagationLM.set: internal: training loop state
+  LayerBackPropagationLM.initialize: internal: training loop state
+  LayerBackPropagationLM.get_gradient_views: internal: training loop state
+  LayerBackPropagationLM.get_workspace_views: internal: training loop state
+  LayerBackPropagationLM.get_input_gradients: internal: training loop state
+  LayerBackPropagationLM.print: internal: training loop state
+  OptimizerData.(class): internal: optimizer state between epochs
+  OptimizerData.print: internal: optimizer state between epochs
+  AdaptiveMomentEstimationData.(class): internal: optimizer state
+  AdaptiveMomentEstimationData.set: internal: optimizer state
+  AdaptiveMomentEstimationData.print: internal: optimizer state
+  LevenbergMarquardtAlgorithmData.(class): internal: optimizer state
+  LevenbergMarquardtAlgorithmData.set: internal: optimizer state
+  QuasiNewtonMethodData.(class): internal: optimizer state
+  QuasiNewtonMethodData.set: internal: optimizer state
+  QuasiNewtonMethodData.print: internal: optimizer state
+  StochasticGradientDescentData.(class): internal: optimizer state
+  StochasticGradientDescentData.set: internal: optimizer state
+  Triplet.(class): internal: line search of QuasiNewtonMethod
+  Triplet.get_length: internal: line search of QuasiNewtonMethod
+  Triplet.struct_to_string: internal: line search of QuasiNewtonMethod
+  Triplet.print: internal: line search of QuasiNewtonMethod
+  Triplet.check: internal: line search of QuasiNewtonMethod
+  ThreadSafeQueue.(class): internal helper
+  ThreadSafeQueue.push: internal helper
+  ThreadSafeQueue.pop: internal helper
+  ThreadSafeQueue.empty: internal helper
+  Shape.(class): travels as list[int]
+  Shape.back: travels as list[int]
+  Shape.back: travels as list[int]
+  Shape.size: travels as list[int]
+  Shape.empty: travels as list[int]
+  Shape.begin: travels as list[int]
+  Shape.end: travels as list[int]
+  Shape.begin: travels as list[int]
+  Shape.end: travels as list[int]
+  Shape.push_back: travels as list[int]
+  Shape.insert: travels as list[int]
+  Shape.count: travels as list[int]
+  Shape.clear: travels as list[int]
+  Shape.resize: travels as list[int]
+  Shape.resize: travels as list[int]
+  Shape.append: travels as list[int]
+  TensorView.(class): internal: views into raw buffers
+  TensorView.rank: internal: views into raw buffers
+  TensorView.size: internal: views into raw buffers
+  TensorView.print: internal: views into raw buffers
+  Device.(class): internal: thread pool
+  Device.instance: internal: thread pool
+  Device.get_thread_pool_device: internal: thread pool
+  Device.set_threads_number: internal: thread pool
+  VariableType.(class): enum, travels as str
+  ResponseOptimization::FormulaConstraint.(class): internal: set through set_formula_constraint
+  ResponseOptimization::Domain.(class): internal: search domain
+  ResponseOptimization::Domain.set: internal: search domain
+  ResponseOptimization::Domain.bound: internal: search domain
+  ResponseOptimization::Domain.reshape: internal: search domain
+  ResponseOptimization::Objectives.(class): internal: objective bookkeeping
+  ResponseOptimization::Objectives.extract: internal: objective bookkeeping
+  ResponseOptimization::Objectives.normalize: internal: objective bookkeeping
+  ResponseOptimization::Objectives.update_utopian_from_points: internal: objective bookkeeping

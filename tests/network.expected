@@ -1,0 +1,34 @@
+["Scaling2d", "Dense2d", "Dense2d", "Unscaling", "Bounding"] 3 2 true
+["Scaling2d", "Dense2d", "Dense2d"] 4 3 true
+["Scaling2d", "Dense2d", "Dense2d", "Dense2d", "Dense2d", "Unscaling"] 4 4 true
+["Scaling3d", "Recurrent", "Dense2d", "Unscaling", "Bounding"] 3 1 true
+true [8, 8, 1] [2]
+Scaling2d in=[3] out=[3] params=0 trainable=false
+Dense2d in=[3] out=[4] params=16 trainable=true
+Dense2d in=[4] out=[2] params=10 trainable=true
+Unscaling in=[2] out=[2] params=0 trainable=false
+Bounding in=[2] out=[2] params=0 trainable=false
+RectifiedLinear 4 4
+HyperbolicTangent
+26 40
+2 2 true
+["a", "b", "c"] ["p", "q"]
+5 true
+Convolutional in=[8, 8, 1] out=[6, 6, 2] params=20 trainable=true 2 3 6 RectifiedLinear
+Pooling in=[6, 6, 2] out=[3, 3, 2] params=0 trainable=true MaxPooling 3
+Flatten4d in=[3, 3, 2] out=[18] params=0 trainable=true
+Recurrent in=[4, 3] out=[5] params=45 trainable=true HyperbolicTangent
+Embedding in=[6] out=[6, 4] params=40 trainable=true 10 6 4
+MultiHeadAttention in=[6, 8] out=[6, 8] params=288 trainable=true 2 4
+Normalization3d in=[6, 8] out=[6, 8] params=16 trainable=true
+Addition3d in=[6, 8] out=[6, 8] params=0 trainable=true
+Pooling3d in=[6, 8] out=[8] params=0 trainable=true MaxPooling
+Dense3d in=[6, 8] out=[6, 4] params=36 trainable=true
+Scaling4d in=[8, 8, 1] out=[8, 8, 1] params=0 trainable=false
+5 a Target
+true true true
+saved
+true
+OpenNN: layer index 99 is out of range (there are 5)
+OpenNN: each input sample must have the network's input shape [3]
+OpenNN: expected 3 names, got 1

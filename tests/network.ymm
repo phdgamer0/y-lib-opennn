@@ -1,0 +1,98 @@
+import OpenNN
+
+define function layerFacts(l): {
+    return f"{l.get_name()} in={l.get_input_shape()} out={l.get_output_shape()} params={l.get_parameters_number()} trainable={l.get_is_trainable()}"
+}
+
+define function main(): {
+    OpenNN.set_seed(1)
+    ~ the standard networks
+    let nets = [OpenNN.ApproximationNetwork([3], [5], [2]), OpenNN.ClassificationNetwork([4], [6], [3]), OpenNN.AutoAssociationNetwork([4], [2], [4]), OpenNN.ForecastingNetwork([2, 3], [4], [1])]
+    for n in nets do: {
+        n.set_display(false)
+        let names = []
+        for l in n.get_layers() do: {
+            names.append(l.get_name())
+        }
+        println(names, n.get_inputs_number(), n.get_outputs_number(), n.get_parameters_number() > 0)
+    }
+    let img = OpenNN.ImageClassificationNetwork([8, 8, 1], [4], [2])
+    img.set_display(false)
+    println(img.get_layers_number() > 3, img.get_input_shape(), img.get_output_shape())
+
+    ~ layers by hand, each type
+    let layers = [OpenNN.Scaling2d([3]), OpenNN.Dense2d([3], [4], "RectifiedLinear"), OpenNN.Dense2d([4], [2], "Logistic"), OpenNN.Unscaling([2]), OpenNN.Bounding([2])]
+    let net = OpenNN.NeuralNetwork()
+    net.set_display(false)
+    for l in layers do: {
+        net.add_layer(l)
+    }
+    for l in net.get_layers() do: {
+        println(layerFacts(l))
+    }
+    println(net.get_layer(1).get_activation_function(), layers[1].get_neurons_number(), layers[2].get_input_features_number())
+    layers[1].set_activation_function("HyperbolicTangent")
+    println(net.get_layer(1).get_activation_function())
+    println(net.get_parameters_number(), length(net.get_parameters()))
+    net.set_parameters_random()
+    let o = net.calculate_outputs([[0.1, 0.2, 0.3], [1.0, -1.0, 0.5]])
+    println(length(o), length(o[0]), o[0][0] >= 0.0 and o[0][0] <= 1.0)
+    net.set_input_names(["a", "b", "c"])
+    net.set_output_names(["p", "q"])
+    println(net.get_input_feature_names(), net.get_output_feature_names())
+
+    ~ save and load keep the outputs
+    net.save("net.xml")
+    let back = OpenNN.NeuralNetwork()
+    back.set_display(false)
+    back.load("net.xml")
+    let o2 = back.calculate_outputs([[0.1, 0.2, 0.3], [1.0, -1.0, 0.5]])
+    println(back.get_layers_number(), (o2[1][1] - o[1][1]) < 0.0001 and (o2[1][1] - o[1][1]) > -0.0001)
+
+    ~ the other layer types: shapes and parameters
+    let conv = OpenNN.Convolutional([8, 8, 1], [3, 3, 1, 2], "RectifiedLinear")
+    println(layerFacts(conv), conv.get_kernels_number(), conv.get_kernel_height(), conv.get_output_height(), conv.get_activation_function())
+    let pool = OpenNN.Pooling([6, 6, 2], [2, 2])
+    println(layerFacts(pool), pool.get_pooling_method(), pool.get_output_height())
+    let flat = OpenNN.Flatten4d([3, 3, 2])
+    println(layerFacts(flat))
+    let rec = OpenNN.Recurrent([4, 3], [5])
+    println(layerFacts(rec), rec.get_activation_function())
+    let emb = OpenNN.Embedding([10, 6], 4)
+    println(layerFacts(emb), emb.get_vocabulary_size(), emb.get_sequence_length(), emb.get_embedding_dimension())
+    let mha = OpenNN.MultiHeadAttention([6, 8], 2)
+    println(layerFacts(mha), mha.get_heads_number(), mha.get_head_dimension())
+    let nrm = OpenNN.Normalization3d([6, 8])
+    println(layerFacts(nrm))
+    let add = OpenNN.Addition3d([6, 8])
+    println(layerFacts(add))
+    let p3 = OpenNN.Pooling3d([6, 8])
+    println(layerFacts(p3), p3.get_pooling_method())
+    let d3 = OpenNN.Dense3d([6, 8], [4])
+    println(layerFacts(d3))
+    let s4 = OpenNN.Scaling4d([8, 8, 1])
+    println(layerFacts(s4))
+
+    ~ the expression of a trained model, as code
+    let vars = OpenNN.Dataset(4, [4], [1])
+    vars.set_display(false)
+    vars.set_data([[1, 2, 3, 4, 5], [2, 3, 4, 5, 6], [3, 4, 5, 6, 7], [4, 5, 6, 7, 8]])
+    vars.set_variable_names(["a", "b", "c", "p", "q"])
+    vars.set_variable_roles(["Input", "Input", "Input", "Target", "Target"])
+    let v = vars.get_variables()
+    println(length(v), v[0]["name"], v[3]["role"])
+    let ex = OpenNN.ModelExpression(net)
+    let c = ex.get_expression_c(v)
+    let py = ex.get_expression_python(v)
+    let js = ex.get_expression_javascript(v)
+    println(c.contains("float"), py.contains("def"), js.contains("function"))
+    ex.save_python("model.py", v)
+    ex.save_c("model.c", v)
+    ex.save_javascript("model.js", v)
+    println("saved")
+
+    try: { OpenNN.Dense2d([3], [4], "NoSuchActivation") } catch Error as e do: { println(e.message.startswith("OpenNN.Dense2d:")) }
+    try: { net.get_layer(99) } catch Error as e do: { println(e.message) }
+    try: { net.calculate_outputs([[1.0]]) } catch Error as e do: { println(e.message) }
+    try: { net.set_input_names(["only one"]) } catch Error as e do: { println(e.message) }
+}

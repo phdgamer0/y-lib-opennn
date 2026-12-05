@@ -22,10 +22,12 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(eigen)
 # y-- source tree to compile against; yenv passes its installed toolchain
 set(YLANG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../y---lang" CACHE PATH "y-- source directory")
-add_library(y-opennn SHARED module.cpp)
+set(YLIB_KIT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../y-lib-kit" CACHE PATH "folder of ymmlib.hpp")
+file(GLOB GENERATED ${CMAKE_CURRENT_SOURCE_DIR}/src_gen/*.cpp)
+add_library(y-opennn SHARED module.cpp src/rt.cpp ${GENERATED})
 # symbols come from the ymm process at load time
 if(APPLE)
     target_link_options(y-opennn PRIVATE -undefined dynamic_lookup)
 endif()
-target_include_directories(y-opennn PRIVATE ${YLANG_DIR}/include ${YLANG_DIR}/include/ylang ${YLANG_DIR}/src ${opennn_SOURCE_DIR} ${eigen_SOURCE_DIR})
+target_include_directories(y-opennn PRIVATE ${YLANG_DIR}/include ${YLANG_DIR}/include/ylang ${YLANG_DIR}/src ${YLIB_KIT_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/src_gen ${opennn_SOURCE_DIR} ${eigen_SOURCE_DIR})
 target_link_libraries(y-opennn PRIVATE opennn)

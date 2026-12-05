@@ -1,0 +1,77 @@
+import OpenNN
+
+define function main(): {
+    OpenNN.set_seed(42)
+    let d = OpenNN.Dataset("iris_like.csv", ",", true, false)
+    d.set_display(false)
+    println(d.get_samples_number(), d.get_variables_number(), d.get_variable_names(), d.get_has_sample_ids(), d.get_header_line())
+    println(d.get_separator_string(), d.get_separator_name(), d.get_codification_string(), d.get_missing_values_label())
+    let types = []
+    for v in d.get_variables() do: {
+        types.append(v["name"] + ":" + string(v["type"]) + ":" + v["role"])
+    }
+    println(types)
+    println(d.get_feature_names(), d.get_features_number(), d.get_feature_dimensions())
+    println(d.has_categorical_variables(), d.has_binary_variables(), d.has_missing_values(["Input"]), d.get_missing_values_number(), d.count_nan(), d.count_rows_with_nan())
+
+    ~ roles: the last variable is the target
+    d.set_variable_role("label", "Target")
+    println(d.get_variable_names("Input"), d.get_variable_names("Target"), d.get_input_shape(), d.get_target_shape())
+
+    ~ missing values
+    d.set_missing_values_method("Mean")
+    println(d.get_missing_values_method_string())
+    d.impute_missing_values_mean()
+    println(d.count_nan())
+
+    ~ samples
+    d.split_samples_sequential(0.5, 0.25, 0.25)
+    println(d.get_samples_number("Training"), d.get_samples_number("Validation"), d.get_samples_number("Testing"), d.get_sample_role(0), d.get_sample_role(39))
+    d.set_sample_role(0, "None")
+    println(d.get_used_samples_number(), d.is_sample_used(0), d.is_sample_used(1))
+    d.set_sample_roles("Training")
+    println(d.get_samples_number("Training"))
+
+    ~ data access
+    let m = d.get_data()
+    println(length(m), length(m[0]), d.get_sample_data(2) === m[2])
+    println(length(d.get_data("Training", "Input")), length(d.get_data("Training", "Input")[0]))
+
+    ~ statistics
+    let desc = d.calculate_feature_descriptives()
+    println(length(desc), desc[0]["name"], desc[0]["minimum"] <= desc[0]["mean"], desc[0]["mean"] <= desc[0]["maximum"])
+    let hist = d.calculate_variable_distributions(4)
+    println(length(hist), length(hist[0]["frequencies"]))
+    let corr = d.calculate_input_target_variable_pearson_correlations()
+    println(length(corr), typeof(corr[0][0]), corr[0][0]["r"] > 0)
+    println(length(d.calculate_variables_box_plots()), typeof(d.calculate_target_distribution()))
+
+    ~ scaling and back
+    let before = d.get_data()
+    let used = d.scale_features("Input")
+    let after = d.get_data()
+    d.unscale_features("Input", used)
+    let back = d.get_data()
+    println(after[1][0] === before[1][0], (back[1][0] - before[1][0]) < 0.0001 and (back[1][0] - before[1][0]) > -0.0001)
+
+    ~ outliers, constant data, save and load
+    println(length(d.calculate_Tukey_outliers(1.5)))
+    d.save("dataset.xml")
+    let e = OpenNN.Dataset()
+    e.set_display(false)
+    e.load("dataset.xml")
+    println(e.get_variable_names() === d.get_variable_names(), e.get_samples_number())
+
+    ~ a dataset made from numbers
+    let g = OpenNN.Dataset(10, [2], [1])
+    g.set_display(false)
+    g.set_data_random()
+    println(g.get_samples_number(), g.get_variables_number(), g.is_empty())
+    g.set_variable_names(["a", "b", "y"])
+    println(g.get_variable_names(), g.get_variable_index("b"))
+
+    try: { OpenNN.Dataset("no_such_file.csv", ",", true, false) } catch Error as err do: { println(typeof(err)) }
+    try: { d.set_variable_role("nope", "Target") } catch Error as err do: { println(err.message.startswith("OpenNN.Dataset.set_variable_role:")) }
+    try: { d.set_missing_values_method("Guess") } catch Error as err do: { println(err.message.startswith("OpenNN.Dataset.set_missing_values_method:")) }
+    try: { g.set_data([[1.0, 2.0], [3.0]]) } catch Error as err do: { println(err.message) }
+}

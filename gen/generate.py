@@ -1,0 +1,548 @@
+#!/usr/bin/env python3
+"""api.json (from parse.py) -> C++ bindings for the y-- library OpenNN, plus coverage.txt that lists every public
+declaration as bound or skipped, with the reason.
+usage: generate.py api.json docs.txt <output folder>"""
+import json, os, re, sys
+from collections import OrderedDict, defaultdict
+
+api = json.load(open(sys.argv[1]))
+OUT = sys.argv[3]
+CLASSES, ENUMS = api["classes"], api["enums"]
+
+# --------------------------------------------------------------------------------------------- what is bound
+# families: root -> members; a member's C++ type and its y-- name. Template layers get one y-- class per instance.
+LAYER_INSTANCES = OrderedDict([("Addition3d", "Addition<3>"), ("Addition4d", "Addition<4>"), ("Bounding", "Bounding"), ("Convolutional", "Convolutional"),
+    ("Dense2d", "Dense<2>"), ("Dense3d", "Dense<3>"), ("Embedding", "Embedding"), ("Flatten2d", "Flatten<2>"), ("Flatten3d", "Flatten<3>"), ("Flatten4d", "Flatten<4>"),
+    ("MultiHeadAttention", "MultiHeadAttention"), ("Normalization3d", "Normalization3d"), ("Pooling", "Pooling"), ("Pooling3d", "Pooling3d"), ("Recurrent", "Recurrent"),
+    ("Scaling2d", "Scaling<2>"), ("Scaling3d", "Scaling<3>"), ("Scaling4d", "Scaling<4>"), ("Unscaling", "Unscaling")])
+FAMILIES = OrderedDict([
+    ("Dataset", ["Dataset", "ImageDataset", "LanguageDataset", "TimeSeriesDataset"]),
+    ("NeuralNetwork", ["NeuralNetwork", "ApproximationNetwork", "ClassificationNetwork", "ForecastingNetwork", "AutoAssociationNetwork", "ImageClassificationNetwork", "SimpleResNet", "VGG16", "TextClassificationNetwork", "Transformer"]),
+    ("Layer", ["Layer"] + list(LAYER_INSTANCES)),
+    ("Loss", ["Loss", "CrossEntropyError2d", "CrossEntropyError3d", "MeanSquaredError", "MinkowskiError", "NormalizedSquaredError", "WeightedSquaredError"]),
+    ("Optimizer", ["Optimizer", "AdaptiveMomentEstimation", "LevenbergMarquardtAlgorithm", "QuasiNewtonMethod", "StochasticGradientDescent"]),
+    ("InputsSelection", ["InputsSelection", "GeneticAlgorithm", "GrowingInputs"]),
+    ("NeuronSelection", ["NeuronSelection", "GrowingNeurons"]),
+    ("TrainingStrategy", ["TrainingStrategy"]), ("TestingAnalysis", ["TestingAnalysis"]), ("ModelSelection", ["ModelSelection"]),
+    ("ResponseOptimization", ["ResponseOptimization"]), ("ModelExpression", ["ModelExpression"]), ("KMeans", ["KMeans"]),
+])
+def api_name(y):  # the parsed class a y-- class takes its declarations from
+    if y in LAYER_INSTANCES:
+        return re.sub(r"<\d>", "", LAYER_INSTANCES[y])
+    return y
+def cpp_name(y):
+    return "opennn::" + LAYER_INSTANCES.get(y, y)
+def Q(name):
+    return "opennn::" + name
+ROOT_OF, OBJ = {}, []
+for root, members in FAMILIES.items():
+    for mbr in members:
+        ROOT_OF[mbr] = root; OBJ.append(mbr)
+def parent_of(y):
+    if y in LAYER_INSTANCES: return "Layer"
+    base = CLASSES[api_name(y)]["base"]
+    return base if base in ROOT_OF else None
+# structs that travel as dicts
+DICTS = ["Descriptives", "BoxPlot", "Histogram", "Correlation", "TrainingResults", "InputsSelectionResults", "NeuronsSelectionResults", "Variable",
+         "TestingAnalysis::GoodnessOfFitAnalysis", "TestingAnalysis::RocAnalysis", "TestingAnalysis::KolmogorovSmirnovResults", "TestingAnalysis::BinaryClassificationRates",
+         "ResponseOptimization::Condition"]
+FREE_HEADERS = {"statistics.h": "statistics", "correlations.h": "correlations", "scaling.h": "scaling", "image_utilities.h": "images", "random_utilities.h": "random"}
+SKIP_CLASSES = {  # class -> why it is not bound
+    "Batch": "internal: one batch of the training loop", "ForwardPropagation": "internal: training loop state", "NeuralNetworkBackPropagation": "internal: training loop state",
+    "NeuralNetworkBackPropagationLM": "internal: training loop state", "BackPropagation": "internal: training loop state", "BackPropagationLM": "internal: training loop state",
+    "LayerForwardPropagation": "internal: training loop state", "LayerBackPropagation": "internal: training loop state", "LayerBackPropagationLM": "internal: training loop state",
+    "OptimizerData": "internal: optimizer state between epochs", "AdaptiveMomentEstimationData": "internal: optimizer state", "LevenbergMarquardtAlgorithmData": "internal: optimizer state",
+    "QuasiNewtonMethodData": "internal: optimizer state", "StochasticGradientDescentData": "internal: optimizer state", "Triplet": "internal: line search of QuasiNewtonMethod",
+    "ThreadSafeQueue": "internal helper", "Shape": "travels as list[int]", "TensorView": "internal: views into raw buffers", "Device": "internal: thread pool",
+    "VariableType": "enum, travels as str", "ResponseOptimization::FormulaConstraint": "internal: set through set_formula_constraint",
+    "ResponseOptimization::Domain": "internal: search domain", "ResponseOptimization::Objectives": "internal: objective bookkeeping",
+}
+SKIP_METHODS = {  # name -> reason, for every class
+    "from_XML": "XML plumbing: use save and load", "to_XML": "XML plumbing: use save and load", "write_regularization_XML": "XML plumbing", "regularization_from_XML": "XML plumbing",
+    "forward_propagate": "internal training step", "back_propagate": "internal training step", "insert_squared_errors_Jacobian_lm": "internal training step",
+    "add_gradients": "internal training step", "free": "CUDA", "train_cuda": "CUDA", "get_parameter_views": "internal: raw buffers",
+    "get_layer_parameter_views": "internal: raw buffers", "reference_all_layers": "internal", "update_parameters": "internal training step",
+    "calculate_layers_error_gradient": "internal training step", "add_regularization_gradient": "internal training step", "add_regularization_to_gradients": "internal training step",
+    "calculate_output_gradients": "internal training step", "calculate_binary_output_gradients": "internal training step", "calculate_multiple_output_gradients": "internal training step",
+    "calculate_layers_squared_errors_jacobian": "internal training step", "preprocess_inputs": "internal", "calculate_convolutions": "internal",
+    "calculate_projection": "internal", "calculate_projection_gradient": "internal", "apply_causal_mask": "internal", "apply_key_padding_mask": "internal",
+    "set_descriptor": "CUDA", "use_convolutions": "internal", "normalization": "internal", "if": "parse artefact", "for": "parse artefact", "constexpr": "parse artefact",
+    "read_xml_index": "XML plumbing", "string_to_shape": "XML plumbing", "FirstChildElement": "XML plumbing", "CloseElement": "XML plumbing", "accumulate": "parse artefact",
+    "read_xml_string": "XML plumbing", "forward_propagate_max_pooling": "internal", "forward_propagate_average_pooling": "internal",
+    "back_propagate_max_pooling": "internal", "back_propagate_average_pooling": "internal", "fill_gaps": "internal", "fill_inputs": "internal", "fill_targets": "internal", "fill_decoder": "internal",
+    "get_batches": "internal: batches of the training loop", "infer_column_types": "internal step of read_csv", "infer_dataset_date_format": "internal step of read_csv",
+    "read_data_file_preview": "internal step of read_csv", "check_separators": "internal step of read_csv", "split_samples": "internal",
+    "calculate_inverse_hessian": "internal step", "calculate_learning_rate": "internal step", "calculate_bracketing_triplet": "internal step", "calculate_directional_point": "internal step",
+    "write_time": "internal formatting", "get_workspace_views": "internal", "get_gradient_views": "internal", "copy_positional_encoding_device": "CUDA", "get_parameter_views_device": "CUDA",
+    "linear_projection_cuda": "CUDA", "print_parameters_cuda": "CUDA", "matrix_map": "parse artefact", "setZero": "parse artefact", "rows": "parse artefact", "size": "parse artefact",
+    "get": "parse artefact", "inputs": "parse artefact", "output_gradients": "parse artefact", "insert": "parse artefact", "empty": "parse artefact", "str": "parse artefact", "cudnnSetTensor4dDescriptor": "CUDA",
+}
+
+# preconditions OpenNN does not check itself: "Class.method" -> [(argument, kind)]. Without them a bad index reads
+# or writes outside OpenNN's arrays.
+CHECKS = {
+    "Dataset.get_sample_role": [(0, "sample")], "Dataset.get_variable_type": [(0, "variable")], "Dataset.get_variable_types": [(0, "variables")],
+    "Dataset.get_variable_index": [(0, "column")], "Dataset.get_feature_indices": [(0, "variable")],
+    "Dataset.get_data_from_indices": [(0, "samples"), (1, "columns")], "Dataset.get_sample_data": [(0, "sample"), (1, "columns")],
+    "Dataset.get_sample_input_data": [(0, "sample")], "Dataset.get_sample_target_data": [(0, "sample")], "Dataset.get_sample": [(0, "sample")],
+    "Dataset.get_variable_data": [(0, "variable"), (1, "samples")], "Dataset.get_sample_category": [(0, "sample"), (1, "variable")],
+    "Dataset.set_sample_role": [(0, "sample")], "Dataset.set_sample_roles": [(0, "samples")], "Dataset.set_variable_indices": [(0, "variables"), (1, "variables")],
+    "Dataset.set_variable_role": [(0, "variable")], "Dataset.set_variable_type": [(0, "variable")], "Dataset.set_variables_number": [(0, "nonneg")],
+    "Dataset.is_sample_used": [(0, "sample")], "Dataset.calculate_variable_descriptives_categories": [(0, "variable")], "Dataset.calculate_used_negatives": [(0, "column")],
+    "Dataset.calculate_negatives": [(0, "column")], "Dataset.calculate_variable_distributions": [(0, "positive")], "Dataset.set_data_integer": [(0, "positive")],
+    "Dataset.has_nan_row": [(0, "sample")], "Dataset.set_variable_names": [(0, "count_variables")], "Dataset.set_variable_roles": [(0, "count_variables_list")],
+    "Dataset.set_variable_scalers": [(0, "count_variables_list")], "Dataset.set_feature_names": [(0, "count_columns")],
+    "TimeSeriesDataset.set_time_variable_index": [(0, "variable")], "TimeSeriesDataset.set_past_time_steps": [(0, "nonneg")], "TimeSeriesDataset.set_future_time_steps": [(0, "nonneg")],
+    "TimeSeriesDataset.calculate_autocorrelations": [(0, "nonneg")], "TimeSeriesDataset.calculate_cross_correlations": [(0, "nonneg")], "TimeSeriesDataset.calculate_cross_correlations_spearman": [(0, "nonneg")],
+    "NeuralNetwork.add_layer": [(1, "layers")], "NeuralNetwork.get_layer": [(0, "layer")], "NeuralNetwork.set_layer_input_indices": [(0, "layer"), (1, "layers")],
+    "NeuralNetwork.set_layers_number": [(0, "nonneg")], "NeuralNetwork.calculate_outputs": [(0, "inputs")], "NeuralNetwork.calculate_directional_inputs": [(0, "input"), (1, "input_vector"), (4, "positive")],
+    "NeuralNetwork.set_input_names": [(0, "count_inputs")], "NeuralNetwork.set_output_names": [(0, "count_outputs")], "NeuralNetwork.set_parameters": [(0, "count_parameters")],
+    "TestingAnalysis.set_batch_size": [(0, "positive")], "TestingAnalysis.calculate_error_data_histograms": [(0, "positive")], "TestingAnalysis.calculate_maximal_errors": [(0, "nonneg")],
+    "TestingAnalysis.calculate_output_histogram": [(1, "positive")], "TestingAnalysis.calculate_true_positive_samples": [(2, "rows0")], "TestingAnalysis.calculate_false_positive_samples": [(2, "rows0")],
+    "TestingAnalysis.calculate_false_negative_samples": [(2, "rows0")], "TestingAnalysis.calculate_true_negative_samples": [(2, "rows0")], "TestingAnalysis.calculate_multiple_classification_rates": [(2, "rows0")],
+    "TestingAnalysis.calculate_error_autocorrelation": [(0, "nonneg")], "TestingAnalysis.calculate_inputs_errors_cross_correlation": [(0, "nonneg")],
+    "GeneticAlgorithm.set_minimum_inputs_number": [(0, "positive")], "GeneticAlgorithm.set_maximum_inputs_number": [(0, "positive")], "GeneticAlgorithm.set_individuals_number": [(0, "positive")],
+    "GeneticAlgorithm.set_elitism_size": [(0, "nonneg")], "KMeans.elbow_method": [(1, "positive")], "KMeans.set_cluster_number": [(0, "positive")],
+    "Scaling.get_descriptives": [(0, "descriptives")], "Unscaling.set": [(0, "nonneg")], "Bounding.get_lower_bound": [(0, "bound")], "Bounding.get_upper_bound": [(0, "bound")],
+    "Bounding.set_lower_bound": [(0, "bound")], "Bounding.set_upper_bound": [(0, "bound")], "Dense.get_total_rows": [(0, "nonneg")],
+}
+CHECK_CODE = {  # kind -> C++ (a: Args, self, i: the argument)
+    "sample": "checkIndex(a, %d, self->get_samples_number(), \"sample\");", "samples": "checkIndices(a, %d, self->get_samples_number(), \"sample\");",
+    "variable": "checkIndex(a, %d, self->get_variables_number(), \"variable\");", "variables": "checkIndices(a, %d, self->get_variables_number(), \"variable\");",
+    "column": "checkIndex(a, %d, self->get_data().cols(), \"column\");", "columns": "checkIndices(a, %d, self->get_data().cols(), \"column\");",
+    "layer": "checkIndex(a, %d, self->get_layers_number(), \"layer\");", "layers": "checkIndices(a, %d, self->get_layers_number(), \"layer\");",
+    "input": "checkIndex(a, %d, self->get_inputs_number(), \"input\");", "input_vector": "checkCount(a, %d, self->get_inputs_number(), \"inputs\");",
+    "positive": "checkAtLeast(a, %d, 1);", "nonneg": "checkAtLeast(a, %d, 0);", "rows0": "checkIndices(a, %d, (Index)elementsOf(a.v(0), a).size(), \"row\");",
+    "descriptives": "checkIndex(a, %d, (Index)self->get_descriptives().size(), \"descriptive\");", "bound": "checkIndex(a, %d, (Index)self->get_lower_bounds().size(), \"bound\");",
+    "inputs": "checkInputs(a, %d, self->get_input_shape());", "count_variables": "checkCount(a, %d, self->get_variables_number(), \"names\");",
+    "count_variables_list": "if (a.v(%d).type == ValueType::LIST) checkCount(a, %d, self->get_variables_number(), \"entries\");", "count_columns": "checkCount(a, %d, self->get_data().cols(), \"names\");",
+    "count_inputs": "checkCount(a, %d, self->get_inputs_number(), \"names\");", "count_outputs": "checkCount(a, %d, self->get_outputs_number(), \"names\");",
+    "count_parameters": "checkCount(a, %d, self->get_parameters_number(), \"parameters\");",
+}
+
+# --------------------------------------------------------------------------------------------- types
+def strip_cv(t):
+    t = re.sub(r"\bconst\b", "", t).strip()
+    while t.endswith("&"): t = t[:-1].strip()
+    return t.strip()
+def enum_key(t, cls):
+    if t in ENUMS: return t
+    if cls and (cls + "::" + t) in ENUMS: return cls + "::" + t
+    base = cls
+    while base and base in CLASSES:
+        if base + "::" + t in ENUMS: return base + "::" + t
+        base = CLASSES[base]["base"]
+    for k in ENUMS:
+        if k.endswith("::" + t): return k
+    return None
+def dict_key(t, cls):
+    if t in DICTS: return t
+    if cls and cls + "::" + t in DICTS: return cls + "::" + t
+    for k in DICTS:
+        if k.endswith("::" + t): return k
+    return None
+def obj_of(t):
+    """bound class behind a pointer / reference / unique_ptr type"""
+    t = strip_cv(t)
+    m = re.match(r"^unique_ptr<(.+)>$", t)
+    owned = bool(m)
+    if m: t = strip_cv(m.group(1))
+    ptr = t.endswith("*")
+    t = strip_cv(t.rstrip("*"))
+    if t in ROOT_OF: return t, ptr, owned
+    return None, ptr, owned
+
+SCAL = {"Index": "int", "int": "int", "long": "int", "size_t": "int", "uint8_t": "int", "Index const": "int", "type": "float", "float": "float", "double": "float",
+        "bool": "bool", "time_t": "int", "long long": "int", "string": "str", "string_view": "str", "filesystem::path": "str", "char": "str"}
+def ytype(cpp, cls, ret=False):
+    """C++ type -> (y-- type, None) or (None, reason)"""
+    t = strip_cv(cpp)
+    if t == "void": return "None", None
+    if t in SCAL: return SCAL[t], None
+    if t in ("VectorR", "Tensor1", "Tensor<type,1>", "vector<type>", "vector<float>", "vector<double>"): return "list[float]", None
+    if t in ("VectorI", "Tensor<Index,1>", "vector<Index>", "vector<int>", "vector<size_t>", "Shape"): return "list[int]", None
+    if t in ("VectorB", "Tensor<bool,1>", "vector<bool>"): return "list[bool]", None
+    if t in ("MatrixR", "Tensor2", "Tensor<type,2>"): return "list[list[float]]", None
+    if t in ("MatrixI", "Tensor<Index,2>"): return "list[list[int]]", None
+    if t in ("MatrixB", "Tensor<bool,2>"): return "list[list[bool]]", None
+    if t in ("Tensor3", "Tensor4", "Tensor5", "Tensor<type,3>", "Tensor<type,4>"): return "list", None
+    if t in ("Tensor<string,1>",): return "list[str]", None
+    e = enum_key(t, cls)
+    if e: return "str", None
+    d = dict_key(t, cls)
+    if d: return "dict", None
+    o, ptr, owned = obj_of(cpp)
+    if o: return o, None
+    m = re.match(r"^vector<(.+)>$", t)
+    if m:
+        inner, why = ytype(m.group(1), cls, ret)
+        return ("list[%s]" % inner if inner not in ("list", "dict") else "list", None) if inner else (None, why)
+    m = re.match(r"^Tensor<(\w+),(\d)>$", t)
+    if m:
+        inner, why = ytype(m.group(1), cls, ret)
+        return ("list", None) if inner else (None, why)
+    m = re.match(r"^pair<(.+)>$", t)
+    if m:
+        parts = re.split(r",(?![^<]*>)", m.group(1))
+        for p in parts:
+            yt, why = ytype(p, cls, ret)
+            if not yt: return None, why
+        return "list", None
+    if re.match(r"^(map|unordered_map)<string,", t):
+        return "dict", None
+    if re.match(r"^optional<", t):
+        inner, why = ytype(t[9:-1], cls, ret)
+        return (inner + " | None", None) if inner else (None, why)
+    for bad, why in (("XML", "XML plumbing"), ("Propagation", "internal training state"), ("Batch", "internal training state"), ("TensorView", "raw buffer views"),
+                     ("type*", "raw buffer"), ("Index*", "raw buffer"), ("function<", "C++ callback"), ("Cuda", "CUDA"), ("cudnn", "CUDA"), ("ThreadPool", "internal thread pool"),
+                     ("initializer_list", "C++ initializer list"), ("Triplet", "internal line search"), ("OptimizerData", "internal optimizer state"), ("Data&", "internal optimizer state"),
+                     ("CompiledFormula", "internal formula"), ("Domain", "internal search domain"), ("Objectives", "internal objectives"), ("ostream", "C++ stream"),
+                     ("Selection&", "internal"), ("Map", "raw buffer views")):
+        if bad in t: return None, why + " (" + t + ")"
+    return None, "type not mapped: " + t
+
+DOCS = {}
+for line in open(sys.argv[2]):
+    line = line.rstrip("\n")
+    if not line.strip() or line.startswith("#"): continue
+    key, _, doc = line.partition(" | ")
+    DOCS[key.strip()] = doc.strip()
+
+def auto_doc(name, ret):
+    words = name.replace("_", " ").strip()
+    for p, f in (("get ", "The %s."), ("set ", "Set the %s."), ("calculate ", "Calculate the %s."), ("is ", "True when it is %s."), ("has ", "True when it has %s."),
+                 ("count ", "Count the %s."), ("print ", "Print the %s on the console."), ("save ", "Save the %s."), ("load ", "Load the %s."), ("write ", "The %s, as text."),
+                 ("perform ", "Perform the %s."), ("unuse ", "Mark as unused: %s."), ("impute ", "Fill in missing values: %s."), ("scale ", "Scale the %s."), ("unscale ", "Undo the scaling of the %s.")):
+        if words.startswith(p):
+            return f % words[len(p):]
+    return words[0].upper() + words[1:] + "."
+
+PARAM_NAMES = {"int": "n", "float": "value", "bool": "flag", "str": "text", "list[int]": "indices", "list[str]": "names", "list[float]": "values",
+               "list[list[float]]": "matrix", "dict": "info", "list": "data"}
+
+# --------------------------------------------------------------------------------------------- the model of one bound callable
+class Overload:
+    def __init__(self, owner, decl, ctor=False):
+        self.owner, self.decl, self.ctor = owner, decl, ctor
+        self.params, self.ok, self.why = [], True, ""
+        cls_ctx = api_name(owner) if owner else None
+        for i, p in enumerate(decl["params"]):
+            yt, why = ytype(p["type"], cls_ctx)
+            if not yt:
+                self.ok, self.why = False, "parameter %d: %s" % (i + 1, why); return
+            out = p["type"].endswith("&") and not re.search(r"\bconst\b", p["type"]) and not obj_of(p["type"])[0]
+            if out and not yt.startswith("list"):
+                self.ok, self.why = False, "parameter %d: changes a %s argument in place (only a list can be changed in place in y--)" % (i + 1, yt); return
+            self.params.append({"y": yt, "cpp": p["type"], "name": p["name"], "default": p["default"], "obj": obj_of(p["type"]), "out": out})
+        if not ctor:
+            yt, why = ytype(decl["ret"], cls_ctx, True)
+            if not yt:
+                self.ok, self.why = False, "result: " + why; return
+            self.ret = yt
+        self.min = sum(1 for p in self.params if p["default"] is None)
+
+def group(owner, decls, skip, ctor=False):
+    """name -> (bound overloads, skipped [(decl, why)])"""
+    out = OrderedDict()
+    for d in decls:
+        name = "__construct__" if ctor else d["name"]
+        b, s = out.setdefault(name, ([], []))
+        if not ctor and name in skip:
+            s.append((d, skip[name])); continue
+        if not ctor and (name.endswith("_cuda") or name.endswith("_device") or "Cuda" in name):
+            s.append((d, "CUDA")); continue
+        ov = Overload(owner, d, ctor)
+        if ov.ok:
+            # the same call for y-- (an enum and its name are both a str): keep the form that takes the text
+            sig = [p["y"] for p in ov.params]
+            twin = next((o for o in b if [p["y"] for p in o.params] == sig), None)
+            if twin:
+                enum_new = any(enum_key(strip_cv(p["cpp"]), api_name(owner) if owner else None) for p in ov.params)
+                if enum_new:
+                    s.append((d, "same call as another form that takes the name as text")); continue
+                b.remove(twin)
+                s.append((twin.decl, "same call as another form that takes the name as text"))
+        (b if ov.ok else s).append(ov if ov.ok else (d, ov.why))
+    return out
+
+# --------------------------------------------------------------------------------------------- C++ emission
+def cpp_decay(t, cls):
+    """the C++ type a parameter value is built as"""
+    t = strip_cv(t)
+    if t == "string_view": return "string"
+    e = enum_key(t, cls)
+    if e: return Q(e)
+    d = dict_key(t, cls)
+    if d: return Q(d)
+    return t
+
+class Emitter:
+    def __init__(self):
+        self.types = OrderedDict()
+    def tid(self, y):
+        if y not in self.types: self.types[y] = "T%d" % len(self.types)
+        return self.types[y]
+
+def merged_params(ovs):
+    n = max(len(o.params) for o in ovs)
+    lo = min(o.min for o in ovs)
+    params = []
+    for i in range(n):
+        ys, names = [], []
+        for o in ovs:
+            if i < len(o.params):
+                if o.params[i]["y"] not in ys: ys.append(o.params[i]["y"])
+                if o.params[i]["name"]: names.append(o.params[i]["name"])
+        name = names[0] if names else PARAM_NAMES.get(ys[0], ys[0].lower() if ys[0] in ROOT_OF else "arg")
+        params.append({"name": name, "y": " | ".join(ys), "opt": i >= lo})
+    seen = defaultdict(int)
+    for p in params:
+        seen[p["name"]] += 1
+        if seen[p["name"]] > 1: p["name"] += str(seen[p["name"]])
+    return params
+
+def call_expr(ov, k, target, cls_ctx, keep, pre=None, post=None):
+    args = []
+    for i in range(k):
+        p = ov.params[i]
+        o, ptr, owned = p["obj"]
+        if o:
+            ccls = cpp_name(o)
+            if owned:
+                args.append("transfer<%s>(a, %d, \"%s\")" % (Q(ROOT_OF[o]), i, ROOT_OF[o]))
+            elif ptr:
+                keep.append(i)
+                args.append("objArg<%s, %s>(a, %d, true, \"%s\")" % (ccls, Q(ROOT_OF[o]), i, ROOT_OF[o]))
+            else:
+                keep.append(i)
+                args.append("*objArg<%s, %s>(a, %d, false, \"%s\")" % (ccls, Q(ROOT_OF[o]), i, ROOT_OF[o]))
+        elif p.get("out") and pre is not None:
+            pre.append("auto out%d = fromV<%s>(a.v(%d), a);" % (i, cpp_decay(p["cpp"], cls_ctx), i))
+            post.append("writeBack(a, %d, out%d);" % (i, i))
+            args.append("out%d" % i)
+        else:
+            args.append("fromV<%s>(a.v(%d), a)" % (cpp_decay(p["cpp"], cls_ctx), i))
+    return "%s(%s)" % (target, ", ".join(args))
+
+def emit_dispatch(em, owner_y, name, ovs, mode, cls_ctx):
+    """body of the lambda that picks the overload and calls it. mode: method, ctor, function"""
+    lines = []
+    ovs = sorted(ovs, key=lambda o: (len(o.params), [p["y"] != "int" for p in o.params]))
+    for ov in ovs:
+        for k in range(ov.min, len(ov.params) + 1):
+            conds = ["n == %d" % k]
+            for i in range(k):
+                p = ov.params[i]
+                test = "fits(a.v(%d), %s)" % (i, em.tid(p["y"]))
+                if p["obj"][0] and p["obj"][1]:
+                    test = "(a.v(%d).type == ValueType::NONE || %s)" % (i, test)
+                conds.append(test)
+            keep = []
+            if mode == "ctor":
+                expr = call_expr(ov, k, "new " + cpp_name(owner_y), cls_ctx, keep)
+                body = "void *made = own<%s, %s>(%s, \"%s\"); %s return made;" % (cpp_name(owner_y), Q(ROOT_OF[owner_y]), expr, ROOT_OF[owner_y], "".join("keep(a, %d, \"%s\");" % (i, name) for i in keep))
+            else:
+                target = ("self->" + name) if mode == "method" else ("opennn::" + name)
+                pre, post = [], []
+                expr = call_expr(ov, k, target, cls_ctx, keep, pre, post)
+                keep_pre, keep_post = " ".join(pre), " ".join(post)
+                keeps = "".join(" keep(a, %d, \"%s\");" % (i, name) for i in keep)
+                transfers = any(p["obj"][2] for p in ov.params[:k])
+                if ov.ret == "None":
+                    body = "%s %s; %s%s%s return Value::None();" % (keep_pre, expr, keep_post, keeps, " adoptTransfers(a);" if transfers else "")
+                else:
+                    present = "nullptr"
+                    rroot = ov.ret[5:-1] if ov.ret.startswith("list[") else ov.ret
+                    if mode == "method" and rroot in ROOT_OF:
+                        rr = ROOT_OF[rroot]
+                        if ROOT_OF[owner_y] == "NeuralNetwork" and rr == "Layer":
+                            present = "[self](const void *p) { for (const auto &l : self->get_layers()) if (rawRoot<opennn::Layer>(l) == p) return true; return false; }"
+                        elif k == 0 and not ov.ret.startswith("list["):
+                            present = "[self](const void *p) { return rawRoot<%s>(self->%s()) == p; }" % (Q(rr), name)
+                    if mode == "method":
+                        body = "%s Ctx cx{a, selfObj, %s}; Value r = toV(cx, %s); %s%s return r;" % (keep_pre, present, expr, keep_post, keeps)
+                    else:
+                        body = "%s Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, %s); %s return r;" % (keep_pre, expr, keep_post)
+            lines.append("\t\tif (%s) { %s }" % (" && ".join(conds), body))
+    return lines
+
+def main():
+    em = Emitter()
+    cov = []  # (where, name, status, why)
+    families = defaultdict(list)  # file -> code lines
+    names_doc = {}
+    regs = []
+    # ---- classes
+    for y in OBJ:
+        a = CLASSES[api_name(y)]
+        cls_ctx = api_name(y)
+        parent = parent_of(y)
+        own = a["methods"]
+        # methods declared by this class only; inherited ones come through the parent class
+        groups = group(y, own, SKIP_METHODS)
+        code = []
+        cy = cpp_name(y)
+        root = ROOT_OF[y]
+        code.append("\t{ // ---------------------------------------- %s" % y)
+        code.append("\t\tClass &C = cls(\"%s\");" % y)
+        if parent:
+            pass
+        ctors = []
+        if not a["abstract"] and y not in ("Layer", "Loss", "Optimizer", "InputsSelection", "NeuronSelection"):
+            cg = group(y, a["ctors"], {}, ctor=True)
+            for nm, (b, s) in cg.items():
+                for d, why in s:
+                    cov.append((y, "constructor", "skipped", why))
+                if b:
+                    ctors = b
+        if ctors:
+            ps = merged_params(ctors)
+            doc = DOCS.get(y, "A new %s." % y)
+            code.append("\t\tC.ctor({%s}, %s, [=](Args &a) -> void * { try {" % (", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(doc)))
+            code.append("\t\tsize_t n = given(a);")
+            code += emit_dispatch(em, y, y, ctors, "ctor", cls_ctx)
+            code.append("\t\tthrow noMatch(a, \"OpenNN.%s\");" % y)
+            code.append("\t\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s\", e); } });" % y)
+            for o in ctors: cov.append((y, "constructor", "bound", ""))
+        for nm, (b, s) in groups.items():
+            for d, why in s:
+                cov.append((y, nm, "skipped", why))
+            if not b: continue
+            ps = merged_params(b)
+            rets = []
+            for o in b:
+                if o.ret not in rets: rets.append(o.ret)
+            doc = DOCS.get(y + "." + nm) or DOCS.get("*." + nm) or auto_doc(nm, rets[0])
+            code.append("\t\tC.method(\"%s\", {%s}, %s, %s, [=](Args &a) -> Value { try {" % (nm, ", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(" | ".join(rets)), json.dumps(doc)))
+            code.append("\t\tauto selfObj = objOf(a); auto *self = selfPtr<%s, %s>(a, selfObj); size_t n = given(a); (void)self;" % (cy, Q(root)))
+            for i, kind in CHECKS.get(api_name(y) + "." + nm, []):
+                c = CHECK_CODE[kind]
+                code.append("\t\tif (a.has(%d)) { %s }" % (i, c % ((i, i) if c.count("%d") == 2 else i)))
+            code += emit_dispatch(em, y, nm, b, "method", cls_ctx)
+            code.append("\t\tthrow noMatch(a, \"OpenNN.%s.%s\");" % (y, nm))
+            code.append("\t\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s.%s\", e); } });" % (y, nm))
+            for o in b: cov.append((y, nm, "bound", ""))
+        code.append("\t}")
+        families[root].append("\n".join(code))
+    # ---- free functions
+    for hdr, short in FREE_HEADERS.items():
+        groups = group(None, api["functions"].get(hdr, []), {})
+        code = []
+        for nm, (b, s) in groups.items():
+            for d, why in s: cov.append((hdr, nm, "skipped", why))
+            if not b: continue
+            ps = merged_params(b)
+            rets = []
+            for o in b:
+                if o.ret not in rets: rets.append(o.ret)
+            doc = DOCS.get(nm) or auto_doc(nm, rets[0])
+            code.append("\tm.fn(\"%s\", {%s}, %s, %s, [=](Args &a) -> Value { try {" % (nm, ", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(" | ".join(rets)), json.dumps(doc)))
+            code.append("\t\tsize_t n = given(a);")
+            code += emit_dispatch(em, None, nm, b, "function", None)
+            code.append("\t\tthrow noMatch(a, \"OpenNN.%s\");" % nm)
+            code.append("\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s\", e); } });" % nm)
+            for o in b: cov.append((hdr, nm, "bound", ""))
+        families["functions_" + short].append("\n".join(code))
+    for hdr, fns in api["functions"].items():
+        if hdr not in FREE_HEADERS:
+            for f in fns: cov.append((hdr, f["name"], "skipped", "helper of the library's own code (tensor, string, layer registration)"))
+    for c, why in SKIP_CLASSES.items():
+        if c in CLASSES:
+            cov.append((c, "(class)", "skipped", why))
+            for mtd in CLASSES[c]["methods"]: cov.append((c, mtd["name"], "skipped", why))
+    emit_files(families, em, cov)
+    # coverage
+    bound = sum(1 for c in cov if c[2] == "bound")
+    skipped = [c for c in cov if c[2] == "skipped"]
+    with open(os.path.join(OUT, "coverage.txt"), "w") as f:
+        f.write("OpenNN 8.0.1 public declarations: %d bound, %d skipped\n\n" % (bound, len(skipped)))
+        by = defaultdict(int)
+        for c in skipped: by[c[3].split(" (")[0]] += 1
+        f.write("skipped, by reason:\n")
+        for k, v in sorted(by.items(), key=lambda x: -x[1]): f.write("  %4d  %s\n" % (v, k))
+        f.write("\nevery skipped declaration:\n")
+        for c in skipped: f.write("  %s.%s: %s\n" % (c[0], c[1], c[3]))
+    print("bound %d, skipped %d" % (bound, len(skipped)))
+
+def field_ok(f, outer):
+    yt, _ = ytype(f["type"], outer)
+    return yt is not None and not f["name"].endswith("_device")
+
+def emit_files(families, em, cov):
+    D = ["// generated by gen/generate.py: declarations of the converters in gen.hpp (included before the templates)", "#pragma once", "namespace yopennn {"]
+    H = ["// generated by gen/generate.py from OpenNN's headers: do not edit", "#pragma once", "namespace yopennn {"]
+    # enums
+    for e, vals in ENUMS.items():
+        if e in ("Language",): continue
+        D.append("Value toV(const Ctx &, opennn::%s v);\ntemplate <> struct From<opennn::%s>;" % (e, e))
+        H.append("inline Value toV(const Ctx &, opennn::%s v) {" % e)
+        H.append("\tswitch (v) {")
+        for vname in vals: H.append("\tcase opennn::%s::%s: return Value::String(\"%s\");" % (e, vname, vname))
+        H.append("\tdefault: return Value::String(\"\");\n\t}\n}")
+        H.append("template <> struct From<opennn::%s> {\n\tstatic opennn::%s get(const Value &v, Args &a) {\n\t\tstd::string s = v.asString();" % (e, e))
+        for vname in vals: H.append("\t\tif (s == \"%s\") return opennn::%s::%s;" % (vname, e, vname))
+        H.append("\t\tthrow ValueError(\"OpenNN: '\" + s + \"' is not one of %s\", a.line, a.col);\n\t}\n};" % ", ".join(vals))
+    # dict structs
+    for d in DICTS:
+        c = CLASSES.get(d)
+        if not c: continue
+        outer = d.split("::")[0] if "::" in d else d
+        fields = [f for f in c["fields"] if field_ok(f, outer)]
+        D.append("Value toV(const Ctx &cx, const opennn::%s &s);\ntemplate <> struct From<opennn::%s>;" % (d, d))
+        H.append("inline Value toV(const Ctx &cx, const opennn::%s &s) {" % d)
+        H.append("\tstd::unordered_map<Value, Value, ValueHash, ValueEqual> m;")
+        for f in fields: H.append("\tm[Value::String(\"%s\")] = toV(cx, s.%s);" % (f["name"], f["name"]))
+        H.append("\treturn Value::Dict(m);\n}")
+        H.append("template <> struct From<opennn::%s> {\n\tstatic opennn::%s get(const Value &v, Args &a) {" % (d, d))
+        H.append("\t\tif (v.type != ValueType::DICT) throw TypeError(\"OpenNN: expected a dict for a %s\", a.line, a.col);" % d.split("::")[-1])
+        H.append("\t\topennn::%s s{};\n\t\tfor (const auto &kv : static_cast<DictObject *>(v.ref.get())->items) {\n\t\t\tstd::string k = kv.first.type == ValueType::STRING ? kv.first.asString() : \"\";" % d)
+        for f in fields:
+            H.append("\t\t\tif (k == \"%s\") { s.%s = fromV<decltype(s.%s)>(kv.second, a); continue; }" % (f["name"], f["name"], f["name"]))
+        H.append("\t\t\tthrow ValueError(\"OpenNN: a %s has no entry '\" + k + \"'\", a.line, a.col);\n\t\t}\n\t\treturn s;\n\t}\n};" % d.split("::")[-1])
+    # object pointers: pick the y-- class from the dynamic type
+    for root, members in FAMILIES.items():
+        D.append("Value toV(const Ctx &cx, const opennn::%s *p);" % root)
+        H.append("inline Value toV(const Ctx &cx, const opennn::%s *p) {" % root)
+        H.append("\tif (!p) return Value::None();")
+        order = sorted(members, key=lambda y: -depth(y))
+        for y in order:
+            if y == root: continue
+            H.append("\tif (dynamic_cast<const %s *>(p)) return wrapObj(cx, p, classByName(\"%s\"), \"%s\");" % (cpp_name(y), y, root))
+        H.append("\treturn wrapObj(cx, p, classByName(\"%s\"), \"%s\");\n}" % (root, root))
+    H.append("extern const ymmlib::Type %s;" % ", ".join(em.types.values()) if em.types else "")
+    H.append("void createClasses(ymmlib::Module &m);")
+    for fam in families: H.append("void reg_%s(ymmlib::Module &m);" % fam)
+    H.append("} // namespace yopennn")
+    D.append("} // namespace yopennn")
+    open(os.path.join(OUT, "gen_decl.hpp"), "w").write("\n".join(D) + "\n")
+    open(os.path.join(OUT, "gen.hpp"), "w").write("\n".join(H) + "\n")
+    # classes and the type table
+    C = ["// generated by gen/generate.py: do not edit", "#include \"rt.hpp\"", "namespace yopennn {"]
+    for y, tid in [(y, t) for y, t in em.types.items()]:
+        C.append("const ymmlib::Type %s = ymmlib::parseType(%s);" % (tid, json.dumps(y)))
+    C.append("void createClasses(ymmlib::Module &m) {")
+    for y in OBJ:
+        doc = DOCS.get(y + "#class", "An OpenNN %s." % cpp_name(y))
+        C.append("\t{\n\t\tClass &c = m.cls(\"%s\", %s);" % (y, json.dumps(doc)))
+        par = parent_of(y)
+        if par: C.append("\t\tc.inherits(classByName(\"%s\"));" % par)
+        else: C.append("\t\tc.resource(releaseObj);")
+        C.append("\t\tsetClass(\"%s\", &c);\n\t}" % y)
+    C.append("}\n} // namespace yopennn")
+    open(os.path.join(OUT, "gen_classes.cpp"), "w").write("\n".join(C) + "\n")
+    for fam, blocks in families.items():
+        F = ["// generated by gen/generate.py: do not edit", "#include \"rt.hpp\"", "namespace yopennn {", "using namespace ymmlib;",
+             "static Class &cls(const char *n) { return classByName(n); }", "void reg_%s(Module &m) {" % fam, "\t(void)m;"]
+        F += blocks
+        F.append("}\n} // namespace yopennn")
+        open(os.path.join(OUT, "gen_%s.cpp" % fam), "w").write("\n".join(F) + "\n")
+    open(os.path.join(OUT, "families.inc"), "w").write("".join("FAMILY(%s)\n" % f for f in families))
+
+def depth(y):
+    d, p = 0, parent_of(y)
+    while p:
+        d += 1; p = parent_of(p)
+    return d
+
+if __name__ == "__main__":
+    main()
