@@ -293,4 +293,8 @@ extern "C" void YlangLoadModule(std::shared_ptr<Env> env, const std::vector<std:
 		defineClass(nnClass);
 		defineClass(dataClass);
 		defineClass(optClass);
+		Value modVal;
+		modVal.type = ValueType::CLASS;
+		modVal.ref = moduleNamespace;
+		env->set("OpenNN", modVal, false, false);
 	}

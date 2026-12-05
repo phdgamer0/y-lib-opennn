@@ -5,7 +5,7 @@ The module exposes three classes: NeuralNetwork, Dataset, and Optimizer.
 
 Import examples:
     import OpenNN
-    from OpenNN import NeuralNetwork, Dataset, Optimizer
+    import NeuralNetwork, Dataset, Optimizer from OpenNN
 
 ────────────────────────────────────────────────────────────────────────────
 CLASS: NeuralNetwork
