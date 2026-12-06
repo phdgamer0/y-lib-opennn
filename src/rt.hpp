@@ -11,6 +11,41 @@ using namespace opennn;
 using ymmlib::Args;
 using ymmlib::Class;
 
+// ------------------------------------------------------------------------------------------- enums
+// A y-- enum member is its number in a vocabulary: the words OpenNN knows ("Input", "Target", ...) in a fixed order.
+struct Vocab {
+	const char *name;
+	std::vector<const char *> words;
+};
+inline long long vocabIndex(const Value &v, Args &a, const Vocab &vo) {
+	if (v.type != ValueType::INT || v.asInt() < 0 || v.asInt() >= (long long)vo.words.size())
+		throw ValueError(std::string("OpenNN: expected a member of ") + vo.name, a.line, a.col);
+	return v.asInt();
+}
+inline std::string vocabWord(const Value &v, Args &a, const Vocab &vo) { return vo.words[(size_t)vocabIndex(v, a, vo)]; }
+inline std::string vocabArg(Args &a, size_t i, const Vocab &vo) { return vocabWord(a.v(i), a, vo); }
+inline std::vector<std::string> vocabListArg(Args &a, size_t i, const Vocab &vo) {
+	std::vector<std::string> out;
+	if (a.v(i).type != ValueType::LIST)
+		throw TypeError(std::string("OpenNN: expected a list of ") + vo.name, a.line, a.col);
+	for (const auto &e : static_cast<ListObject *>(a.v(i).ref.get())->elements)
+		out.push_back(vocabWord(e, a, vo));
+	return out;
+}
+// a word OpenNN returned -> its member (-1 for a word that is not in the vocabulary)
+inline Value vocabValue(const Vocab &vo, const std::string &w) {
+	for (size_t i = 0; i < vo.words.size(); i++)
+		if (w == vo.words[i])
+			return Value::Int((long long)i);
+	return Value::Int(-1);
+}
+inline Value vocabValues(const Vocab &vo, const std::vector<std::string> &ws) {
+	std::vector<Value> out;
+	for (const auto &w : ws)
+		out.push_back(vocabValue(vo, w));
+	return Value::List(out);
+}
+
 // ------------------------------------------------------------------------------------------- objects
 // Every OpenNN object seen by y-- is an Obj. `owner` keeps the C++ object alive: the object itself when y-- made it,
 // or the object it was taken from (a layer of a network, the loss of a training strategy). `root` is the object as a

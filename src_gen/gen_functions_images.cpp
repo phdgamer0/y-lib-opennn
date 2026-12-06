@@ -12,32 +12,32 @@ void reg_functions_images(Module &m) {
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.load_image", e); } });
 	m.fn("resize_image", {{"data", "list"}, {"n", "int"}, {"n2", "int"}}, "list", "Resize image.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 3 && fits(a.v(0), T5) && fits(a.v(1), T0) && fits(a.v(2), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::resize_image(fromV<Tensor3>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T8) && fits(a.v(1), T0) && fits(a.v(2), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::resize_image(fromV<Tensor3>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.resize_image");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.resize_image", e); } });
 	m.fn("reflect_image_x", {{"data", "list"}}, "None", "Reflect image x.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T5)) { auto out0 = fromV<Tensor3>(a.v(0), a); opennn::reflect_image_x(out0); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 1 && fits(a.v(0), T8)) { auto out0 = fromV<Tensor3>(a.v(0), a); opennn::reflect_image_x(out0); writeBack(a, 0, out0); return Value::None(); }
 		throw noMatch(a, "OpenNN.reflect_image_x");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.reflect_image_x", e); } });
 	m.fn("reflect_image_y", {{"data", "list"}}, "None", "Reflect image y.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T5)) { auto out0 = fromV<Tensor3>(a.v(0), a); opennn::reflect_image_y(out0); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 1 && fits(a.v(0), T8)) { auto out0 = fromV<Tensor3>(a.v(0), a); opennn::reflect_image_y(out0); writeBack(a, 0, out0); return Value::None(); }
 		throw noMatch(a, "OpenNN.reflect_image_y");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.reflect_image_y", e); } });
 	m.fn("rotate_image", {{"data", "list"}, {"data2", "list"}, {"value", "float"}}, "None", "Rotate image.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 3 && fits(a.v(0), T5) && fits(a.v(1), T5) && fits(a.v(2), T7)) { auto out1 = fromV<Tensor3>(a.v(1), a); opennn::rotate_image(fromV<Tensor3>(a.v(0), a), out1, fromV<type>(a.v(2), a)); writeBack(a, 1, out1); return Value::None(); }
+		if (n == 3 && fits(a.v(0), T8) && fits(a.v(1), T8) && fits(a.v(2), T17)) { auto out1 = fromV<Tensor3>(a.v(1), a); opennn::rotate_image(fromV<Tensor3>(a.v(0), a), out1, fromV<type>(a.v(2), a)); writeBack(a, 1, out1); return Value::None(); }
 		throw noMatch(a, "OpenNN.rotate_image");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.rotate_image", e); } });
 	m.fn("translate_image_x", {{"data", "list"}, {"data2", "list"}, {"n", "int"}}, "None", "Translate image x.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 3 && fits(a.v(0), T5) && fits(a.v(1), T5) && fits(a.v(2), T0)) { auto out1 = fromV<Tensor3>(a.v(1), a); opennn::translate_image_x(fromV<Tensor3>(a.v(0), a), out1, fromV<Index>(a.v(2), a)); writeBack(a, 1, out1); return Value::None(); }
+		if (n == 3 && fits(a.v(0), T8) && fits(a.v(1), T8) && fits(a.v(2), T0)) { auto out1 = fromV<Tensor3>(a.v(1), a); opennn::translate_image_x(fromV<Tensor3>(a.v(0), a), out1, fromV<Index>(a.v(2), a)); writeBack(a, 1, out1); return Value::None(); }
 		throw noMatch(a, "OpenNN.translate_image_x");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.translate_image_x", e); } });
 	m.fn("translate_image_y", {{"data", "list"}, {"data2", "list"}, {"n", "int"}}, "None", "Translate image y.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 3 && fits(a.v(0), T5) && fits(a.v(1), T5) && fits(a.v(2), T0)) { auto out1 = fromV<Tensor3>(a.v(1), a); opennn::translate_image_y(fromV<Tensor3>(a.v(0), a), out1, fromV<Index>(a.v(2), a)); writeBack(a, 1, out1); return Value::None(); }
+		if (n == 3 && fits(a.v(0), T8) && fits(a.v(1), T8) && fits(a.v(2), T0)) { auto out1 = fromV<Tensor3>(a.v(1), a); opennn::translate_image_y(fromV<Tensor3>(a.v(0), a), out1, fromV<Index>(a.v(2), a)); writeBack(a, 1, out1); return Value::None(); }
 		throw noMatch(a, "OpenNN.translate_image_y");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.translate_image_y", e); } });
 }

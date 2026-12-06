@@ -16,19 +16,19 @@ void reg_KMeans(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.KMeans", e); } });
 		C.method("calculate_outputs", {{"matrix", "list[list[float]]"}}, "list[int]", "Calculate the outputs.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::KMeans, opennn::KMeans>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_outputs(fromV<MatrixR>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_outputs(fromV<MatrixR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.KMeans.calculate_outputs");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.KMeans.calculate_outputs", e); } });
 		C.method("elbow_method", {{"matrix", "list[list[float]]"}, {"n?", "int"}}, "list[float]", "Elbow method.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::KMeans, opennn::KMeans>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(1)) { checkAtLeast(a, 1, 1); }
-		if (n == 1 && fits(a.v(0), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->elbow_method(fromV<MatrixR>(a.v(0), a)));  return r; }
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->elbow_method(fromV<MatrixR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->elbow_method(fromV<MatrixR>(a.v(0), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->elbow_method(fromV<MatrixR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.KMeans.elbow_method");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.KMeans.elbow_method", e); } });
 		C.method("find_optimal_clusters", {{"values", "list[float]"}}, "int", "Find optimal clusters.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::KMeans, opennn::KMeans>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->find_optimal_clusters(fromV<VectorR>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->find_optimal_clusters(fromV<VectorR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.KMeans.find_optimal_clusters");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.KMeans.find_optimal_clusters", e); } });
 		C.method("get_cluster_labels", {}, "list[int]", "The cluster labels.", [=](Args &a) -> Value { try {
@@ -48,7 +48,7 @@ void reg_KMeans(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.KMeans.get_clusters_number", e); } });
 		C.method("fit", {{"matrix", "list[list[float]]"}}, "None", "Fit.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::KMeans, opennn::KMeans>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T6)) {  self->fit(fromV<MatrixR>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T14)) {  self->fit(fromV<MatrixR>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.KMeans.fit");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.KMeans.fit", e); } });
 		C.method("set_cluster_number", {{"n", "int"}}, "None", "Set the cluster number.", [=](Args &a) -> Value { try {
@@ -59,7 +59,7 @@ void reg_KMeans(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.KMeans.set_cluster_number", e); } });
 		C.method("set_centers_random", {{"matrix", "list[list[float]]"}}, "None", "Set the centers random.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::KMeans, opennn::KMeans>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T6)) {  self->set_centers_random(fromV<MatrixR>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T14)) {  self->set_centers_random(fromV<MatrixR>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.KMeans.set_centers_random");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.KMeans.set_centers_random", e); } });
 	}

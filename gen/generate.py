@@ -9,6 +9,66 @@ api = json.load(open(sys.argv[1]))
 OUT = sys.argv[3]
 CLASSES, ENUMS = api["classes"], api["enums"]
 
+# --------------------------------------------------------------------------------------------- enums
+# Every fixed set of values is a y-- Enum whose members are numbered 0, 1, ... in the order listed here. The C++ enums
+# of OpenNN, and the vocabularies OpenNN takes as strings ("Input", "Target", "MeanStandardDeviation", ...), travel
+# the same way: the wrapper turns the member into the C++ enum or into the string OpenNN parses, and back.
+OWNER_PREFIXED = {"Correlation::Method", "Correlation::Form", "InputsSelection::StoppingCondition", "NeuronSelection::StoppingCondition", "Optimizer::StoppingCondition"}
+ENUM_YNAME = {k: (k.replace("::", "") if k in OWNER_PREFIXED else k.split("::")[-1]) for k in ENUMS}
+STR_ENUMS = OrderedDict([  # y-- name -> (doc, the strings OpenNN accepts)
+    ("ActivationFunction", ("An activation function of a layer. LOGISTIC is the same as SIGMOID; SOFTMAX is for the last layer of a classifier (Dense2d only).",
+                            ["Sigmoid", "HyperbolicTangent", "Linear", "RectifiedLinear", "ScaledExponentialLinear", "Softmax", "Logistic"])),
+    ("LossMethod", ("A loss for TrainingStrategy.set_loss.", ["MeanSquaredError", "NormalizedSquaredError", "WeightedSquaredError", "MinkowskiError", "CrossEntropyError2d", "CrossEntropyError3d"])),
+    ("OptimizationAlgorithm", ("An optimizer for TrainingStrategy.set_optimization_algorithm.", ["AdaptiveMomentEstimation", "StochasticGradientDescent", "QuasiNewtonMethod", "LevenbergMarquardt"])),
+    ("InputsSelectionMethod", ("An inputs selection algorithm for ModelSelection.set_inputs_selection.", ["GrowingInputs", "GeneticAlgorithm"])),
+    ("NeuronsSelectionMethod", ("A neurons selection algorithm for ModelSelection.set_neurons_selection.", ["GrowingNeurons"])),
+    ("VariableRole", ("What a variable is used for. INPUT_TARGET and DECODER are set by OpenNN's own algorithms.", ["Input", "Target", "Time", "Decoder", "InputTarget", "None"])),
+    ("SampleRole", ("The set a sample belongs to; NONE leaves it out.", ["Training", "Validation", "Testing", "None"])),
+    ("Scaler", ("How a variable is scaled.", ["None", "MinimumMaximum", "MeanStandardDeviation", "StandardDeviation", "Logarithm", "ImageMinMax"])),
+    ("ConvolutionType", ("The padding of a Convolutional layer.", ["Valid", "Same"])),
+])
+def usnake(w):
+    if w.isupper() or "_" in w: return w.upper()
+    w = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", w)
+    w = re.sub(r"(?<=[a-z])(?=[0-9])", "_", w)
+    return w.upper()
+# (parsed class, method or "__construct__") -> {argument index: enum}: a string argument that holds one of its words
+_R, _S, _A = "VariableRole", "SampleRole", "ActivationFunction"
+STR_PARAMS = {
+    ("Dataset", "get_samples_number"): {0: _S}, ("Dataset", "get_sample_indices"): {0: _S}, ("Dataset", "get_data_samples"): {0: _S}, ("Dataset", "get_data"): {0: _S, 1: _R},
+    ("TimeSeriesDataset", "get_data"): {0: _S, 1: _R}, ("Dataset", "calculate_means"): {0: _S, 1: _R}, ("Dataset", "calculate_negatives"): {1: _S},
+    ("Dataset", "get_variables_number"): {0: _R}, ("Dataset", "get_variables"): {0: _R}, ("Dataset", "get_variable_indices"): {0: _R}, ("Dataset", "get_variable_names"): {0: _R},
+    ("Dataset", "get_features_number"): {0: _R}, ("Dataset", "get_feature_names"): {0: _R}, ("Dataset", "get_feature_indices"): {0: _R}, ("Dataset", "get_shape"): {0: _R},
+    ("Dataset", "get_feature_scalers"): {0: _R}, ("Dataset", "get_feature_data"): {0: _R}, ("Dataset", "calculate_feature_descriptives"): {0: _R},
+    ("Dataset", "scale_features"): {0: _R}, ("Dataset", "unscale_features"): {0: _R}, ("ImageDataset", "scale_features"): {0: _R}, ("ImageDataset", "unscale_features"): {0: _R},
+    ("Dataset", "set_shape"): {0: _R}, ("Dataset", "set_variables"): {0: _R},
+    ("Dataset", "set_sample_roles"): {0: _S, 1: _S}, ("Dataset", "set_sample_role"): {1: _S}, ("Dataset", "set_variable_roles"): {0: _R}, ("Dataset", "set_variable_role"): {1: _R},
+    ("Dataset", "set_variable_scalers"): {0: "Scaler"}, ("Dataset", "set_codification"): {0: "Codification"}, ("Dataset", "set_missing_values_method"): {0: "MissingValuesMethod"},
+    ("Dataset", "set_separator_name"): {0: "Separator"},
+    ("Dense", "__construct__"): {2: _A, 3: _A}, ("Dense", "set"): {2: _A, 3: _A}, ("Dense", "set_activation_function"): {0: _A},
+    ("Convolutional", "__construct__"): {2: _A, 4: "ConvolutionType"}, ("Convolutional", "set"): {2: _A, 4: "ConvolutionType"},
+    ("Convolutional", "set_activation_function"): {0: _A}, ("Convolutional", "set_convolution_type"): {0: "ConvolutionType"}, ("Recurrent", "set_activation_function"): {0: _A},
+    ("Pooling", "__construct__"): {4: "PoolingMethod"}, ("Pooling", "set"): {4: "PoolingMethod"}, ("Pooling", "set_pooling_method"): {0: "PoolingMethod"},
+    ("Pooling3d", "set_pooling_method"): {0: "PoolingMethod"}, ("Bounding", "set_bounding_method"): {0: "BoundingMethod"}, ("Loss", "set_regularization_method"): {0: "RegularizationMethod"},
+    ("Scaling", "set_scalers"): {0: "Scaler"}, ("Unscaling", "set_scalers"): {0: "Scaler"}, ("Variable", "set_scaler"): {0: "Scaler"}, ("Variable", "set_role"): {0: _R},
+    ("Variable", "set_type"): {0: "VariableType"},
+    ("TrainingStrategy", "set_loss"): {0: "LossMethod"}, ("TrainingStrategy", "set_optimization_algorithm"): {0: "OptimizationAlgorithm"},
+    ("ModelSelection", "set_inputs_selection"): {0: "InputsSelectionMethod"}, ("ModelSelection", "set_neurons_selection"): {0: "NeuronsSelectionMethod"},
+    ("ResponseOptimization", "get_variables_and_descriptives"): {0: _R}, ("ResponseOptimization", "get_original_domain"): {0: _R},
+}
+# (parsed class, method) -> enum: a string result that holds one of its words
+STR_RETS = {
+    ("Dataset", "get_sample_role"): _S, ("Dataset", "get_sample_roles"): _S, ("Dataset", "get_feature_scalers"): "Scaler", ("Scaling", "get_scalers"): "Scaler", ("Unscaling", "get_scalers"): "Scaler",
+    ("Dense", "get_activation_function"): _A, ("Convolutional", "get_activation_function"): _A, ("Recurrent", "get_activation_function"): _A,
+    ("Convolutional", "get_convolution_type"): "ConvolutionType", ("Pooling", "get_pooling_method"): "PoolingMethod", ("Bounding", "get_bounding_method_string"): "BoundingMethod",
+    ("Dataset", "get_missing_values_method_string"): "MissingValuesMethod", ("Dataset", "get_separator_name"): "Separator", ("Loss", "get_regularization_method"): "RegularizationMethod",
+    ("Variable", "get_role"): _R, ("Variable", "get_type_string"): "VariableType",
+}
+# string fields of the structs that travel as dicts
+STR_FIELDS = {("Variable", "role"): _R, ("Variable", "scaler"): "Scaler"}
+ALL_ENUMS = [(y, doc, words, None) for y, (doc, words) in STR_ENUMS.items()]
+ALL_ENUMS += [(ENUM_YNAME[k], "OpenNN's %s." % k.replace("::", "."), v, k) for k, v in ENUMS.items() if k != "Language"]
+
 # --------------------------------------------------------------------------------------------- what is bound
 # families: root -> members; a member's C++ type and its y-- name. Template layers get one y-- class per instance.
 LAYER_INSTANCES = OrderedDict([("Addition3d", "Addition<3>"), ("Addition4d", "Addition<4>"), ("Bounding", "Bounding"), ("Convolutional", "Convolutional"),
@@ -26,6 +86,9 @@ FAMILIES = OrderedDict([
     ("TrainingStrategy", ["TrainingStrategy"]), ("TestingAnalysis", ["TestingAnalysis"]), ("ModelSelection", ["ModelSelection"]),
     ("ResponseOptimization", ["ResponseOptimization"]), ("ModelExpression", ["ModelExpression"]), ("KMeans", ["KMeans"]),
 ])
+def ynm(n):
+    """the y-- name of a method: snake_case, so OpenNN's proper names (Tukey, Minkowski) are written in lower case"""
+    return n.lower() if re.search(r"[A-Z]", n) else n
 def api_name(y):  # the parsed class a y-- class takes its declarations from
     if y in LAYER_INSTANCES:
         return re.sub(r"<\d>", "", LAYER_INSTANCES[y])
@@ -192,7 +255,7 @@ def ytype(cpp, cls, ret=False):
     if t in ("Tensor3", "Tensor4", "Tensor5", "Tensor<type,3>", "Tensor<type,4>"): return "list", None
     if t in ("Tensor<string,1>",): return "list[str]", None
     e = enum_key(t, cls)
-    if e: return "str", None
+    if e: return ENUM_YNAME[e], None
     d = dict_key(t, cls)
     if d: return "dict", None
     o, ptr, owned = obj_of(cpp)
@@ -267,11 +330,22 @@ class Overload:
             out = p["type"].endswith("&") and not re.search(r"\bconst\b", p["type"]) and not obj_of(p["type"])[0]
             if out and not yt.startswith("list"):
                 self.ok, self.why = False, "parameter %d: changes a %s argument in place (only a list can be changed in place in y--)" % (i + 1, yt); return
-            self.params.append({"y": yt, "cpp": p["type"], "name": p["name"], "default": p["default"], "obj": obj_of(p["type"]), "out": out})
+            vocab, vlist = None, False
+            ct = strip_cv(p["type"])
+            want = STR_PARAMS.get((cls_ctx, "__construct__" if ctor else decl["name"]), {}).get(i)
+            if want and ct in ("string", "string_view"): vocab, yt = want, want
+            elif want and ct == "vector<string>": vocab, vlist, yt = want, True, "list[%s]" % want
+            self.params.append({"y": yt, "cpp": p["type"], "name": p["name"], "default": p["default"], "obj": obj_of(p["type"]), "out": out, "vocab": vocab, "vlist": vlist})
         if not ctor:
             yt, why = ytype(decl["ret"], cls_ctx, True)
             if not yt:
                 self.ok, self.why = False, "result: " + why; return
+            self.rvocab = None
+            rt = strip_cv(decl["ret"])
+            want = STR_RETS.get((cls_ctx, decl["name"]))
+            if want and rt in ("string", "string_view", "vector<string>"):
+                self.rvocab = (want, rt == "vector<string>")
+                yt = "list[%s]" % want if rt == "vector<string>" else want
             self.ret = yt
         self.min = sum(1 for p in self.params if p["default"] is None)
 
@@ -291,15 +365,16 @@ def group(owner, decls, skip, ctor=False):
             s.append((d, "declared in OpenNN's header but never defined in the library")); continue
         ov = Overload(owner, d, ctor)
         if ov.ok:
-            # the same call for y-- (an enum and its name are both a str): keep the form that takes the text
+            # the same call twice (a C++ enum and the string that names it): keep the form that takes the enum
             sig = [p["y"] for p in ov.params]
             twin = next((o for o in b if [p["y"] for p in o.params] == sig), None)
             if twin:
-                enum_new = any(enum_key(strip_cv(p["cpp"]), api_name(owner) if owner else None) for p in ov.params)
-                if enum_new:
-                    s.append((d, "same call as another form that takes the name as text")); continue
-                b.remove(twin)
-                s.append((twin.decl, "same call as another form that takes the name as text"))
+                def has_enum(o): return any(enum_key(strip_cv(p["cpp"]), api_name(owner) if owner else None) for p in o.params)
+                if has_enum(ov) and not has_enum(twin):
+                    b.remove(twin)
+                    s.append((twin.decl, "same call as another form that takes the enum"))
+                else:
+                    s.append((d, "same call as another form")); continue
         (b if ov.ok else s).append(ov if ov.ok else (d, ov.why))
     return out
 
@@ -331,7 +406,7 @@ def merged_params(ovs):
             if i < len(o.params):
                 if o.params[i]["y"] not in ys: ys.append(o.params[i]["y"])
                 if o.params[i]["name"]: names.append(o.params[i]["name"])
-        name = names[0] if names else PARAM_NAMES.get(ys[0], ys[0].lower() if ys[0] in ROOT_OF else "arg")
+        name = names[0] if names else PARAM_NAMES.get(ys[0], ys[0].lower() if ys[0] in ROOT_OF else (usnake(ys[0].split(" |")[0]).lower() if ys[0] in [e[0] for e in ALL_ENUMS] else "arg"))
         params.append({"name": name, "y": " | ".join(ys), "opt": i >= lo})
     seen = defaultdict(int)
     for p in params:
@@ -358,6 +433,8 @@ def call_expr(ov, k, target, cls_ctx, keep, pre=None, post=None):
             pre.append("auto out%d = fromV<%s>(a.v(%d), a);" % (i, cpp_decay(p["cpp"], cls_ctx), i))
             post.append("writeBack(a, %d, out%d);" % (i, i))
             args.append("out%d" % i)
+        elif p.get("vocab"):
+            args.append("%s(a, %d, VOC_%s)" % ("vocabListArg" if p["vlist"] else "vocabArg", i, p["vocab"]))
         else:
             args.append("fromV<%s>(a.v(%d), a)" % (cpp_decay(p["cpp"], cls_ctx), i))
     return "%s(%s)" % (target, ", ".join(args))
@@ -397,7 +474,10 @@ def emit_dispatch(em, owner_y, name, ovs, mode, cls_ctx):
                             present = "[self](const void *p) { for (const auto &l : self->get_layers()) if (rawRoot<opennn::Layer>(l) == p) return true; return false; }"
                         elif k == 0 and not ov.ret.startswith("list["):
                             present = "[self](const void *p) { return rawRoot<%s>(self->%s()) == p; }" % (Q(rr), name)
-                    if mode == "method":
+                    if getattr(ov, "rvocab", None):
+                        expr = "%s(VOC_%s, %s)" % ("vocabValues" if ov.rvocab[1] else "vocabValue", ov.rvocab[0], expr)
+                        body = "%s Value r = %s; %s%s return r;" % (keep_pre, expr, keep_post, keeps)
+                    elif mode == "method":
                         body = "%s Ctx cx{a, selfObj, %s}; Value r = toV(cx, %s); %s%s return r;" % (keep_pre, present, expr, keep_post, keeps)
                     else:
                         body = "%s Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, %s); %s return r;" % (keep_pre, expr, keep_post)
@@ -451,14 +531,14 @@ def main():
             for o in b:
                 if o.ret not in rets: rets.append(o.ret)
             doc = DOCS.get(y + "." + nm) or DOCS.get("*." + nm) or auto_doc(nm, rets[0])
-            code.append("\t\tC.method(\"%s\", {%s}, %s, %s, [=](Args &a) -> Value { try {" % (nm, ", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(" | ".join(rets)), json.dumps(doc)))
+            code.append("\t\tC.method(\"%s\", {%s}, %s, %s, [=](Args &a) -> Value { try {" % (ynm(nm), ", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(" | ".join(rets)), json.dumps(doc)))
             code.append("\t\tauto selfObj = objOf(a); auto *self = selfPtr<%s, %s>(a, selfObj); size_t n = given(a); (void)self;" % (cy, Q(root)))
             for i, kind in CHECKS.get(api_name(y) + "." + nm, []):
                 c = CHECK_CODE[kind]
                 code.append("\t\tif (a.has(%d)) { %s }" % (i, c % ((i, i) if c.count("%d") == 2 else i)))
             code += emit_dispatch(em, y, nm, b, "method", cls_ctx)
-            code.append("\t\tthrow noMatch(a, \"OpenNN.%s.%s\");" % (y, nm))
-            code.append("\t\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s.%s\", e); } });" % (y, nm))
+            code.append("\t\tthrow noMatch(a, \"OpenNN.%s.%s\");" % (y, ynm(nm)))
+            code.append("\t\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s.%s\", e); } });" % (y, ynm(nm)))
             for o in b: cov.append((y, nm, "bound", "", sig_of(o.decl)))
         code.append("\t}")
         families[root].append("\n".join(code))
@@ -474,7 +554,7 @@ def main():
             for o in b:
                 if o.ret not in rets: rets.append(o.ret)
             doc = DOCS.get(nm) or auto_doc(nm, rets[0])
-            code.append("\tm.fn(\"%s\", {%s}, %s, %s, [=](Args &a) -> Value { try {" % (nm, ", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(" | ".join(rets)), json.dumps(doc)))
+            code.append("\tm.fn(\"%s\", {%s}, %s, %s, [=](Args &a) -> Value { try {" % (ynm(nm), ", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(" | ".join(rets)), json.dumps(doc)))
             code.append("\t\tsize_t n = given(a);")
             code += emit_dispatch(em, None, nm, b, "function", None)
             code.append("\t\tthrow noMatch(a, \"OpenNN.%s\");" % nm)
@@ -517,17 +597,19 @@ def field_ok(f, outer):
 def emit_files(families, em, cov):
     D = ["// generated by gen/generate.py: declarations of the converters in gen.hpp (included before the templates)", "#pragma once", "namespace yopennn {"]
     H = ["// generated by gen/generate.py from OpenNN's headers: do not edit", "#pragma once", "namespace yopennn {"]
-    # enums
+    # enums: the vocabularies, and for C++ enums the conversions (a member is its number in the list)
+    for yname, doc, words, cppkey in ALL_ENUMS:
+        H.append("inline const Vocab VOC_%s{%s, {%s}};" % (yname, json.dumps(yname), ", ".join(json.dumps(w) for w in words)))
     for e, vals in ENUMS.items():
         if e in ("Language",): continue
         D.append("Value toV(const Ctx &, opennn::%s v);\ntemplate <> struct From<opennn::%s>;" % (e, e))
         H.append("inline Value toV(const Ctx &, opennn::%s v) {" % e)
         H.append("\tswitch (v) {")
-        for vname in vals: H.append("\tcase opennn::%s::%s: return Value::String(\"%s\");" % (e, vname, vname))
-        H.append("\tdefault: return Value::String(\"\");\n\t}\n}")
-        H.append("template <> struct From<opennn::%s> {\n\tstatic opennn::%s get(const Value &v, Args &a) {\n\t\tstd::string s = v.asString();" % (e, e))
-        for vname in vals: H.append("\t\tif (s == \"%s\") return opennn::%s::%s;" % (vname, e, vname))
-        H.append("\t\tthrow ValueError(\"OpenNN: '\" + s + \"' is not one of %s\", a.line, a.col);\n\t}\n};" % ", ".join(vals))
+        for n, vname in enumerate(vals): H.append("\tcase opennn::%s::%s: return Value::Int(%d);" % (e, vname, n))
+        H.append("\tdefault: return Value::Int(-1);\n\t}\n}")
+        H.append("template <> struct From<opennn::%s> {\n\tstatic opennn::%s get(const Value &v, Args &a) {\n\t\tswitch (vocabIndex(v, a, VOC_%s)) {" % (e, e, ENUM_YNAME[e]))
+        for n, vname in enumerate(vals): H.append("\t\tcase %d: return opennn::%s::%s;" % (n, e, vname))
+        H.append("\t\tdefault: throw ValueError(\"OpenNN: not a member of %s\", a.line, a.col);\n\t\t}\n\t}\n};" % ENUM_YNAME[e])
     # dict structs
     for d in DICTS:
         c = CLASSES.get(d)
@@ -537,13 +619,17 @@ def emit_files(families, em, cov):
         D.append("Value toV(const Ctx &cx, const opennn::%s &s);\ntemplate <> struct From<opennn::%s>;" % (d, d))
         H.append("inline Value toV(const Ctx &cx, const opennn::%s &s) {" % d)
         H.append("\tstd::unordered_map<Value, Value, ValueHash, ValueEqual> m;")
-        for f in fields: H.append("\tm[Value::String(\"%s\")] = toV(cx, s.%s);" % (f["name"], f["name"]))
+        for f in fields:
+            sv = STR_FIELDS.get((d, f["name"]))
+            H.append("\tm[Value::String(\"%s\")] = %s;" % (f["name"], ("vocabValue(VOC_%s, s.%s)" % (sv, f["name"])) if sv else "toV(cx, s.%s)" % f["name"]))
         H.append("\treturn Value::Dict(m);\n}")
         H.append("template <> struct From<opennn::%s> {\n\tstatic opennn::%s get(const Value &v, Args &a) {" % (d, d))
         H.append("\t\tif (v.type != ValueType::DICT) throw TypeError(\"OpenNN: expected a dict for a %s\", a.line, a.col);" % d.split("::")[-1])
         H.append("\t\topennn::%s s{};\n\t\tfor (const auto &kv : static_cast<DictObject *>(v.ref.get())->items) {\n\t\t\tstd::string k = kv.first.type == ValueType::STRING ? kv.first.asString() : \"\";" % d)
         for f in fields:
-            H.append("\t\t\tif (k == \"%s\") { s.%s = fromV<decltype(s.%s)>(kv.second, a); continue; }" % (f["name"], f["name"], f["name"]))
+            sv = STR_FIELDS.get((d, f["name"]))
+            if sv: H.append("\t\t\tif (k == \"%s\") { s.%s = vocabWord(kv.second, a, VOC_%s); continue; }" % (f["name"], f["name"], sv))
+            else: H.append("\t\t\tif (k == \"%s\") { s.%s = fromV<decltype(s.%s)>(kv.second, a); continue; }" % (f["name"], f["name"], f["name"]))
         H.append("\t\t\tthrow ValueError(\"OpenNN: a %s has no entry '\" + k + \"'\", a.line, a.col);\n\t\t}\n\t\treturn s;\n\t}\n};" % d.split("::")[-1])
     # object pointers: pick the y-- class from the dynamic type
     for root, members in FAMILIES.items():
@@ -556,7 +642,7 @@ def emit_files(families, em, cov):
             H.append("\tif (dynamic_cast<const %s *>(p)) return wrapObj(cx, p, classByName(\"%s\"), \"%s\");" % (cpp_name(y), y, root))
         H.append("\treturn wrapObj(cx, p, classByName(\"%s\"), \"%s\");\n}" % (root, root))
     H.append("extern const ymmlib::Type %s;" % ", ".join(em.types.values()) if em.types else "")
-    H.append("void createClasses(ymmlib::Module &m);")
+    H.append("void createClasses(ymmlib::Module &m);\nvoid registerEnums(ymmlib::Module &m);")
     for fam in families: H.append("void reg_%s(ymmlib::Module &m);" % fam)
     H.append("} // namespace yopennn")
     D.append("} // namespace yopennn")
@@ -566,6 +652,10 @@ def emit_files(families, em, cov):
     C = ["// generated by gen/generate.py: do not edit", "#include \"rt.hpp\"", "namespace yopennn {"]
     for y, tid in [(y, t) for y, t in em.types.items()]:
         C.append("const ymmlib::Type %s = ymmlib::parseType(%s);" % (tid, json.dumps(y)))
+    C.append("void registerEnums(ymmlib::Module &m) {")
+    for yname, doc, words, cppkey in ALL_ENUMS:
+        C.append("\tm.enumeration(%s, %s, {%s});" % (json.dumps(yname), json.dumps(doc), ", ".join('{%s, %d}' % (json.dumps(usnake(w)), n) for n, w in enumerate(words))))
+    C.append("}")
     C.append("void createClasses(ymmlib::Module &m) {")
     for y in OBJ:
         doc = DOCS.get(y + "#class", "An OpenNN %s." % cpp_name(y))

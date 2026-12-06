@@ -10,7 +10,7 @@ void reg_ModelSelection(Module &m) {
 		C.ctor({{"trainingstrategy?", "TrainingStrategy"}}, "A new ModelSelection.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::ModelSelection, opennn::ModelSelection>(new opennn::ModelSelection(), "ModelSelection");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T15))) { void *made = own<opennn::ModelSelection, opennn::ModelSelection>(new opennn::ModelSelection(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy")), "ModelSelection"); keep(a, 0, "ModelSelection"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T30))) { void *made = own<opennn::ModelSelection, opennn::ModelSelection>(new opennn::ModelSelection(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy")), "ModelSelection"); keep(a, 0, "ModelSelection"); return made; }
 		throw noMatch(a, "OpenNN.ModelSelection");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelSelection", e); } });
 		C.method("get_training_strategy", {}, "TrainingStrategy", "The training strategy.", [=](Args &a) -> Value { try {
@@ -36,7 +36,7 @@ void reg_ModelSelection(Module &m) {
 		C.method("set", {{"trainingstrategy?", "TrainingStrategy"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelSelection, opennn::ModelSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T15))) {  self->set(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy"));  keep(a, 0, "set"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T30))) {  self->set(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy"));  keep(a, 0, "set"); return Value::None(); }
 		throw noMatch(a, "OpenNN.ModelSelection.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelSelection.set", e); } });
 		C.method("set_default", {}, "None", "Set the default.", [=](Args &a) -> Value { try {
@@ -44,14 +44,14 @@ void reg_ModelSelection(Module &m) {
 		if (n == 0) {  self->set_default();  return Value::None(); }
 		throw noMatch(a, "OpenNN.ModelSelection.set_default");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelSelection.set_default", e); } });
-		C.method("set_neurons_selection", {{"text", "str"}}, "None", "Set the neurons selection.", [=](Args &a) -> Value { try {
+		C.method("set_neurons_selection", {{"neurons_selection_method", "NeuronsSelectionMethod"}}, "None", "Set the neurons selection.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelSelection, opennn::ModelSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T2)) {  self->set_neurons_selection(fromV<string>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T36)) {  self->set_neurons_selection(vocabArg(a, 0, VOC_NeuronsSelectionMethod));  return Value::None(); }
 		throw noMatch(a, "OpenNN.ModelSelection.set_neurons_selection");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelSelection.set_neurons_selection", e); } });
-		C.method("set_inputs_selection", {{"text", "str"}}, "None", "Set the inputs selection.", [=](Args &a) -> Value { try {
+		C.method("set_inputs_selection", {{"inputs_selection_method", "InputsSelectionMethod"}}, "None", "Set the inputs selection.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelSelection, opennn::ModelSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T2)) {  self->set_inputs_selection(fromV<string>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T37)) {  self->set_inputs_selection(vocabArg(a, 0, VOC_InputsSelectionMethod));  return Value::None(); }
 		throw noMatch(a, "OpenNN.ModelSelection.set_inputs_selection");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelSelection.set_inputs_selection", e); } });
 		C.method("check", {}, "None", "Check.", [=](Args &a) -> Value { try {

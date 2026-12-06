@@ -55,12 +55,12 @@ void reg_NeuronSelection(Module &m) {
 		C.method("set", {{"trainingstrategy?", "TrainingStrategy"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuronSelection, opennn::NeuronSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T15))) {  self->set(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy"));  keep(a, 0, "set"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T30))) {  self->set(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy"));  keep(a, 0, "set"); return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuronSelection.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuronSelection.set", e); } });
 		C.method("set_training_strategy", {{"trainingstrategy", "TrainingStrategy"}}, "None", "Set the training strategy.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuronSelection, opennn::NeuronSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T15))) {  self->set_training_strategy(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy"));  keep(a, 0, "set_training_strategy"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T30))) {  self->set_training_strategy(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy"));  keep(a, 0, "set_training_strategy"); return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuronSelection.set_training_strategy");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuronSelection.set_training_strategy", e); } });
 		C.method("set_default", {}, "None", "Set the default.", [=](Args &a) -> Value { try {
@@ -90,7 +90,7 @@ void reg_NeuronSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuronSelection.set_display", e); } });
 		C.method("set_validation_error_goal", {{"value", "float"}}, "None", "Set the validation error goal.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuronSelection, opennn::NeuronSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_validation_error_goal(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_validation_error_goal(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuronSelection.set_validation_error_goal");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuronSelection.set_validation_error_goal", e); } });
 		C.method("set_maximum_epochs", {{"n", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
@@ -100,12 +100,12 @@ void reg_NeuronSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuronSelection.set_maximum_epochs", e); } });
 		C.method("set_maximum_time", {{"value", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuronSelection, opennn::NeuronSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_maximum_time(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_maximum_time(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.NeuronSelection.set_maximum_time");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuronSelection.set_maximum_time", e); } });
 		C.method("write_stopping_condition", {{"info", "dict"}}, "str", "The stopping condition, as text.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NeuronSelection, opennn::NeuronSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T16)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_stopping_condition(fromV<opennn::TrainingResults>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T31)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_stopping_condition(fromV<opennn::TrainingResults>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.NeuronSelection.write_stopping_condition");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NeuronSelection.write_stopping_condition", e); } });
 		C.method("delete_selection_history", {}, "None", "Delete selection history.", [=](Args &a) -> Value { try {
@@ -149,7 +149,7 @@ void reg_NeuronSelection(Module &m) {
 		C.ctor({{"trainingstrategy?", "TrainingStrategy"}}, "A new GrowingNeurons.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::GrowingNeurons, opennn::NeuronSelection>(new opennn::GrowingNeurons(), "NeuronSelection");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T15))) { void *made = own<opennn::GrowingNeurons, opennn::NeuronSelection>(new opennn::GrowingNeurons(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy")), "NeuronSelection"); keep(a, 0, "GrowingNeurons"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T30))) { void *made = own<opennn::GrowingNeurons, opennn::NeuronSelection>(new opennn::GrowingNeurons(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy")), "NeuronSelection"); keep(a, 0, "GrowingNeurons"); return made; }
 		throw noMatch(a, "OpenNN.GrowingNeurons");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingNeurons", e); } });
 		C.method("get_neurons_increment", {}, "int", "The neurons increment.", [=](Args &a) -> Value { try {

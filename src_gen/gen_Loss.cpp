@@ -37,36 +37,36 @@ void reg_Loss(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->has_dataset());  return r; }
 		throw noMatch(a, "OpenNN.Loss.has_dataset");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.has_dataset", e); } });
-		C.method("get_regularization_method", {}, "str", "The regularization method.", [=](Args &a) -> Value { try {
+		C.method("get_regularization_method", {}, "RegularizationMethod", "The regularization method.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_regularization_method());  return r; }
+		if (n == 0) {  Value r = vocabValue(VOC_RegularizationMethod, self->get_regularization_method());  return r; }
 		throw noMatch(a, "OpenNN.Loss.get_regularization_method");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.get_regularization_method", e); } });
 		C.method("set", {{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set"); return Value::None(); }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset"));  keep(a, 0, "set"); keep(a, 1, "set"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set"); return Value::None(); }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset"));  keep(a, 0, "set"); keep(a, 1, "set"); return Value::None(); }
 		throw noMatch(a, "OpenNN.Loss.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.set", e); } });
 		C.method("set_neural_network", {{"neuralnetwork", "NeuralNetwork"}}, "None", "Set the neural network.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) {  self->set_neural_network(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set_neural_network"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) {  self->set_neural_network(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set_neural_network"); return Value::None(); }
 		throw noMatch(a, "OpenNN.Loss.set_neural_network");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.set_neural_network", e); } });
 		C.method("set_dataset", {{"dataset", "Dataset"}}, "None", "Set the dataset.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T13))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T27))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
 		throw noMatch(a, "OpenNN.Loss.set_dataset");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.set_dataset", e); } });
-		C.method("set_regularization_method", {{"text", "str"}}, "None", "Set the regularization method.", [=](Args &a) -> Value { try {
+		C.method("set_regularization_method", {{"regularization_method", "RegularizationMethod"}}, "None", "Set the regularization method.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T2)) {  self->set_regularization_method(fromV<string>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T28)) {  self->set_regularization_method(vocabArg(a, 0, VOC_RegularizationMethod));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Loss.set_regularization_method");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.set_regularization_method", e); } });
 		C.method("set_regularization_weight", {{"value", "float"}}, "None", "Set the regularization weight.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_regularization_weight(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_regularization_weight(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Loss.set_regularization_weight");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.set_regularization_weight", e); } });
 		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
@@ -79,14 +79,14 @@ void reg_Loss(Module &m) {
 		if (n == 0) {  self->set_normalization_coefficient();  return Value::None(); }
 		throw noMatch(a, "OpenNN.Loss.set_normalization_coefficient");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.set_normalization_coefficient", e); } });
-		C.method("get_Minkowski_parameter", {}, "float", "The Minkowski parameter.", [=](Args &a) -> Value { try {
+		C.method("get_minkowski_parameter", {}, "float", "The Minkowski parameter.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_Minkowski_parameter());  return r; }
-		throw noMatch(a, "OpenNN.Loss.get_Minkowski_parameter");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.get_Minkowski_parameter", e); } });
+		throw noMatch(a, "OpenNN.Loss.get_minkowski_parameter");
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.get_minkowski_parameter", e); } });
 		C.method("calculate_regularization", {{"values", "list[float]"}}, "float", "Calculate the regularization.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_regularization(fromV<VectorR>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_regularization(fromV<VectorR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.Loss.calculate_regularization");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.calculate_regularization", e); } });
 		C.method("get_name", {}, "str", "The name.", [=](Args &a) -> Value { try {
@@ -96,7 +96,7 @@ void reg_Loss(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.get_name", e); } });
 		C.method("calculate_h", {{"value", "float"}}, "float", "Calculate the h.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Loss, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_h(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_h(fromV<type>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.Loss.calculate_h");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Loss.calculate_h", e); } });
 		C.method("calculate_numerical_error", {}, "float", "Calculate the numerical error.", [=](Args &a) -> Value { try {
@@ -145,8 +145,8 @@ void reg_Loss(Module &m) {
 		C.ctor({{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "A new CrossEntropyError2d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::CrossEntropyError2d, opennn::Loss>(new opennn::CrossEntropyError2d(), "Loss");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) { void *made = own<opennn::CrossEntropyError2d, opennn::Loss>(new opennn::CrossEntropyError2d(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "CrossEntropyError2d"); return made; }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) { void *made = own<opennn::CrossEntropyError2d, opennn::Loss>(new opennn::CrossEntropyError2d(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "CrossEntropyError2d");keep(a, 1, "CrossEntropyError2d"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::CrossEntropyError2d, opennn::Loss>(new opennn::CrossEntropyError2d(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "CrossEntropyError2d"); return made; }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) { void *made = own<opennn::CrossEntropyError2d, opennn::Loss>(new opennn::CrossEntropyError2d(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "CrossEntropyError2d");keep(a, 1, "CrossEntropyError2d"); return made; }
 		throw noMatch(a, "OpenNN.CrossEntropyError2d");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.CrossEntropyError2d", e); } });
 	}
@@ -155,8 +155,8 @@ void reg_Loss(Module &m) {
 		C.ctor({{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "A new CrossEntropyError3d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::CrossEntropyError3d, opennn::Loss>(new opennn::CrossEntropyError3d(), "Loss");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) { void *made = own<opennn::CrossEntropyError3d, opennn::Loss>(new opennn::CrossEntropyError3d(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "CrossEntropyError3d"); return made; }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) { void *made = own<opennn::CrossEntropyError3d, opennn::Loss>(new opennn::CrossEntropyError3d(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "CrossEntropyError3d");keep(a, 1, "CrossEntropyError3d"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::CrossEntropyError3d, opennn::Loss>(new opennn::CrossEntropyError3d(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "CrossEntropyError3d"); return made; }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) { void *made = own<opennn::CrossEntropyError3d, opennn::Loss>(new opennn::CrossEntropyError3d(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "CrossEntropyError3d");keep(a, 1, "CrossEntropyError3d"); return made; }
 		throw noMatch(a, "OpenNN.CrossEntropyError3d");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.CrossEntropyError3d", e); } });
 	}
@@ -165,8 +165,8 @@ void reg_Loss(Module &m) {
 		C.ctor({{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "A new MeanSquaredError.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::MeanSquaredError, opennn::Loss>(new opennn::MeanSquaredError(), "Loss");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) { void *made = own<opennn::MeanSquaredError, opennn::Loss>(new opennn::MeanSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "MeanSquaredError"); return made; }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) { void *made = own<opennn::MeanSquaredError, opennn::Loss>(new opennn::MeanSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "MeanSquaredError");keep(a, 1, "MeanSquaredError"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::MeanSquaredError, opennn::Loss>(new opennn::MeanSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "MeanSquaredError"); return made; }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) { void *made = own<opennn::MeanSquaredError, opennn::Loss>(new opennn::MeanSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "MeanSquaredError");keep(a, 1, "MeanSquaredError"); return made; }
 		throw noMatch(a, "OpenNN.MeanSquaredError");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MeanSquaredError", e); } });
 	}
@@ -175,33 +175,33 @@ void reg_Loss(Module &m) {
 		C.ctor({{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "A new MinkowskiError.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::MinkowskiError, opennn::Loss>(new opennn::MinkowskiError(), "Loss");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) { void *made = own<opennn::MinkowskiError, opennn::Loss>(new opennn::MinkowskiError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "MinkowskiError"); return made; }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) { void *made = own<opennn::MinkowskiError, opennn::Loss>(new opennn::MinkowskiError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "MinkowskiError");keep(a, 1, "MinkowskiError"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::MinkowskiError, opennn::Loss>(new opennn::MinkowskiError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "MinkowskiError"); return made; }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) { void *made = own<opennn::MinkowskiError, opennn::Loss>(new opennn::MinkowskiError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "MinkowskiError");keep(a, 1, "MinkowskiError"); return made; }
 		throw noMatch(a, "OpenNN.MinkowskiError");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MinkowskiError", e); } });
-		C.method("get_Minkowski_parameter", {}, "float", "The Minkowski parameter.", [=](Args &a) -> Value { try {
+		C.method("get_minkowski_parameter", {}, "float", "The Minkowski parameter.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::MinkowskiError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_Minkowski_parameter());  return r; }
-		throw noMatch(a, "OpenNN.MinkowskiError.get_Minkowski_parameter");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MinkowskiError.get_Minkowski_parameter", e); } });
+		throw noMatch(a, "OpenNN.MinkowskiError.get_minkowski_parameter");
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MinkowskiError.get_minkowski_parameter", e); } });
 		C.method("set_default", {}, "None", "Set the default.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::MinkowskiError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set_default();  return Value::None(); }
 		throw noMatch(a, "OpenNN.MinkowskiError.set_default");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MinkowskiError.set_default", e); } });
-		C.method("set_Minkowski_parameter", {{"value", "float"}}, "None", "Set the Minkowski parameter.", [=](Args &a) -> Value { try {
+		C.method("set_minkowski_parameter", {{"value", "float"}}, "None", "Set the Minkowski parameter.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::MinkowskiError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_Minkowski_parameter(fromV<type>(a.v(0), a));  return Value::None(); }
-		throw noMatch(a, "OpenNN.MinkowskiError.set_Minkowski_parameter");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MinkowskiError.set_Minkowski_parameter", e); } });
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_Minkowski_parameter(fromV<type>(a.v(0), a));  return Value::None(); }
+		throw noMatch(a, "OpenNN.MinkowskiError.set_minkowski_parameter");
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MinkowskiError.set_minkowski_parameter", e); } });
 	}
 	{ // ---------------------------------------- NormalizedSquaredError
 		Class &C = cls("NormalizedSquaredError");
 		C.ctor({{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "A new NormalizedSquaredError.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::NormalizedSquaredError, opennn::Loss>(new opennn::NormalizedSquaredError(), "Loss");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) { void *made = own<opennn::NormalizedSquaredError, opennn::Loss>(new opennn::NormalizedSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "NormalizedSquaredError"); return made; }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) { void *made = own<opennn::NormalizedSquaredError, opennn::Loss>(new opennn::NormalizedSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "NormalizedSquaredError");keep(a, 1, "NormalizedSquaredError"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::NormalizedSquaredError, opennn::Loss>(new opennn::NormalizedSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "NormalizedSquaredError"); return made; }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) { void *made = own<opennn::NormalizedSquaredError, opennn::Loss>(new opennn::NormalizedSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "NormalizedSquaredError");keep(a, 1, "NormalizedSquaredError"); return made; }
 		throw noMatch(a, "OpenNN.NormalizedSquaredError");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NormalizedSquaredError", e); } });
 		C.method("set_normalization_coefficient", {}, "None", "Set the normalization coefficient.", [=](Args &a) -> Value { try {
@@ -221,12 +221,12 @@ void reg_Loss(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NormalizedSquaredError.set_default", e); } });
 		C.method("set_dataset", {{"dataset", "Dataset"}}, "None", "Set the dataset.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NormalizedSquaredError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T13))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T27))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
 		throw noMatch(a, "OpenNN.NormalizedSquaredError.set_dataset");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NormalizedSquaredError.set_dataset", e); } });
 		C.method("calculate_normalization_coefficient", {{"matrix", "list[list[float]]"}, {"values", "list[float]"}}, "float", "Calculate the normalization coefficient.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::NormalizedSquaredError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_normalization_coefficient(fromV<MatrixR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T18)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_normalization_coefficient(fromV<MatrixR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.NormalizedSquaredError.calculate_normalization_coefficient");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.NormalizedSquaredError.calculate_normalization_coefficient", e); } });
 	}
@@ -235,8 +235,8 @@ void reg_Loss(Module &m) {
 		C.ctor({{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "A new WeightedSquaredError.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::WeightedSquaredError, opennn::Loss>(new opennn::WeightedSquaredError(), "Loss");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) { void *made = own<opennn::WeightedSquaredError, opennn::Loss>(new opennn::WeightedSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "WeightedSquaredError"); return made; }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) { void *made = own<opennn::WeightedSquaredError, opennn::Loss>(new opennn::WeightedSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "WeightedSquaredError");keep(a, 1, "WeightedSquaredError"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::WeightedSquaredError, opennn::Loss>(new opennn::WeightedSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "Loss"); keep(a, 0, "WeightedSquaredError"); return made; }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) { void *made = own<opennn::WeightedSquaredError, opennn::Loss>(new opennn::WeightedSquaredError(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "Loss"); keep(a, 0, "WeightedSquaredError");keep(a, 1, "WeightedSquaredError"); return made; }
 		throw noMatch(a, "OpenNN.WeightedSquaredError");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.WeightedSquaredError", e); } });
 		C.method("get_positives_weight", {}, "float", "The positives weight.", [=](Args &a) -> Value { try {
@@ -257,8 +257,8 @@ void reg_Loss(Module &m) {
 		C.method("set", {{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::WeightedSquaredError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set"); return Value::None(); }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset"));  keep(a, 0, "set"); keep(a, 1, "set"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set"); return Value::None(); }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset"));  keep(a, 0, "set"); keep(a, 1, "set"); return Value::None(); }
 		throw noMatch(a, "OpenNN.WeightedSquaredError.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.WeightedSquaredError.set", e); } });
 		C.method("set_default", {}, "None", "Set the default.", [=](Args &a) -> Value { try {
@@ -268,18 +268,18 @@ void reg_Loss(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.WeightedSquaredError.set_default", e); } });
 		C.method("set_positives_weight", {{"value", "float"}}, "None", "Set the positives weight.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::WeightedSquaredError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_positives_weight(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_positives_weight(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.WeightedSquaredError.set_positives_weight");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.WeightedSquaredError.set_positives_weight", e); } });
 		C.method("set_negatives_weight", {{"value", "float"}}, "None", "Set the negatives weight.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::WeightedSquaredError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_negatives_weight(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_negatives_weight(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.WeightedSquaredError.set_negatives_weight");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.WeightedSquaredError.set_negatives_weight", e); } });
 		C.method("set_weights", {{"value?", "float"}, {"value2?", "float"}}, "None", "Set the weights.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::WeightedSquaredError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set_weights();  return Value::None(); }
-		if (n == 2 && fits(a.v(0), T7) && fits(a.v(1), T7)) {  self->set_weights(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a));  return Value::None(); }
+		if (n == 2 && fits(a.v(0), T17) && fits(a.v(1), T17)) {  self->set_weights(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.WeightedSquaredError.set_weights");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.WeightedSquaredError.set_weights", e); } });
 		C.method("set_normalization_coefficient", {}, "None", "Set the normalization coefficient.", [=](Args &a) -> Value { try {
@@ -289,7 +289,7 @@ void reg_Loss(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.WeightedSquaredError.set_normalization_coefficient", e); } });
 		C.method("set_dataset", {{"dataset", "Dataset"}}, "None", "Set the dataset.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::WeightedSquaredError, opennn::Loss>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T13))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T27))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
 		throw noMatch(a, "OpenNN.WeightedSquaredError.set_dataset");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.WeightedSquaredError.set_dataset", e); } });
 	}

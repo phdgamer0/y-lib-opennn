@@ -29,13 +29,13 @@ import OpenNN
 
 define function main(): {
     let data = OpenNN.Dataset("houses.csv", ",", true, false)
-    data.set_variable_role("price", "Target")
+    data.set_variable_role("price", OpenNN.VariableRole.TARGET)
     data.split_samples_random(0.6, 0.2, 0.2)
 
-    let net = OpenNN.ApproximationNetwork([data.get_features_number("Input")], [10], [1])
+    let net = OpenNN.ApproximationNetwork([data.get_features_number(OpenNN.VariableRole.INPUT)], [10], [1])
     let training = OpenNN.TrainingStrategy(net, data)
-    training.set_loss("NormalizedSquaredError")
-    training.set_optimization_algorithm("QuasiNewtonMethod")
+    training.set_loss(OpenNN.LossMethod.NORMALIZED_SQUARED_ERROR)
+    training.set_optimization_algorithm(OpenNN.OptimizationAlgorithm.QUASI_NEWTON_METHOD)
     let results = training.train()
     println(results["loss"], results["stopping_condition"])
 
@@ -52,10 +52,27 @@ define function main(): {
 |---|---|
 | `Index`, `type` (float), `bool`, `string`, path | `int`, `float`, `bool`, `str` |
 | `VectorR`, `MatrixR`, `Tensor3/4`, `Shape`, `vector<...>` | lists, nested lists |
-| enums (`Separator`, `ConditionType`, ...) | `str`: the enum's name, such as `"Comma"` or `"Minimize"` |
+| enums (`Separator`, `ConditionType`, ...), and the words OpenNN takes as strings (roles, activation functions, losses) | a y-- `Enum`: `OpenNN.Separator.COMMA`, `OpenNN.ConditionType.MINIMIZE`, `OpenNN.VariableRole.INPUT` |
 | result structs (`TrainingResults`, `Descriptives`, `Correlation`, `Histogram`, `RocAnalysis`, ...) | dict of their fields |
 | an argument OpenNN changes in place (`scale_minimum_maximum(MatrixR&, ...)`) | a list, changed in place |
 | a `std::function` (a constraint) | a y-- function, called on the program's thread |
+
+## Enums
+
+Every fixed set of values is a y-- enum with UPPER_SNAKE members. OpenNN's C++ enums keep their names (`Separator`,
+`MissingValuesMethod`, `RegularizationMethod`, `ConditionType`, `PoolingMethod`, `ProgrammingLanguage`, `VariableType`,
+`DateFormat`, `Codification`, `BoundingMethod`; those that would clash are prefixed: `CorrelationMethod`,
+`CorrelationForm`, `OptimizerStoppingCondition`, `InputsSelectionStoppingCondition`,
+`NeuronSelectionStoppingCondition`). Where OpenNN takes a string that holds one of a fixed set of words, the binding
+asks for a member instead: `VariableRole`, `SampleRole`, `Scaler`, `ActivationFunction`, `ConvolutionType`,
+`LossMethod` (`set_loss`), `OptimizationAlgorithm` (`set_optimization_algorithm`), `InputsSelectionMethod` and
+`NeuronsSelectionMethod` (`ModelSelection`). The methods that return such a word (`get_sample_role`,
+`get_activation_function`, `get_scalers`, `Variable` dicts) return the member. A bad number is a `ValueError`.
+Names that are not words of a fixed set stay strings: variable and layer names, file paths, separators written as a
+character, `Optimizer.get_hardware_use`, `GeneticAlgorithm.set_initialization_method` (OpenNN checks neither).
+
+OpenNN's proper names are written in lower case: `calculate_tukey_outliers`, `set_minkowski_parameter`,
+`perform_kolmogorov_smirnov_analysis`.
 
 ## Objects and lifetime
 

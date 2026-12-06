@@ -26,7 +26,7 @@ define function main(): {
     let x = [1.0, 2.0, 3.0, 4.0, 5.0]
     let y = [2.1, 3.9, 6.2, 8.1, 9.8]
     let c = OpenNN.linear_correlation(x, y)
-    println(typeof(c), c["r"] > 0.99, c["form"], c["method"])
+    println(typeof(c), c["r"] > 0.99, c["form"] === OpenNN.CorrelationForm.LINEAR, c["method"] === OpenNN.CorrelationMethod.PEARSON)
     println(OpenNN.linear_correlation_spearman(x, y)["r"] > 0.99, OpenNN.calculate_spearman_ranks(y))
     println(close(OpenNN.z_correlation_to_r_correlation(OpenNN.r_correlation_to_z_correlation(0.5)), 0.5))
 
@@ -81,12 +81,12 @@ define function main(): {
     ts.get_optimization_algorithm().set_maximum_epochs(100)
     ts.train()
     let ro = OpenNN.ResponseOptimization(net)
-    ro.set_condition("y", "Minimize", 0.0, 0.0)
+    ro.set_condition("y", OpenNN.ConditionType.MINIMIZE, 0.0, 0.0)
     ro.set_evaluations_number(200)
     ro.set_iterations(3)
-    ro.set_formula_constraint(sumConstraint, "LessEqualTo", 0.0, 1.5)
+    ro.set_formula_constraint(sumConstraint, OpenNN.ConditionType.LESS_EQUAL_TO, 0.0, 1.5)
     let best = ro.perform_response_optimization()
-    println(length(best) >= 1, length(best[0]), ro.get_condition("y")["condition"], ro.get_objectives_number())
+    println(length(best) >= 1, length(best[0]), ro.get_condition("y")["condition"] === OpenNN.ConditionType.MINIMIZE, ro.get_objectives_number())
     ro.clear_formula_constraints()
     ro.clear_conditions()
 
@@ -112,5 +112,5 @@ define function main(): {
 
     try: { OpenNN.load_image("missing.bmp") } catch Error as e do: { println(e.message.startswith("OpenNN.load_image: Cannot open BMP file")) }
     try: { km.set_cluster_number(0) } catch Error as e do: { println(e.message) }
-    try: { ro.set_condition("y", "Sideways", 0.0, 0.0) } catch Error as e do: { println(e.message) }
+    try: { ro.set_condition("y", 99, 0.0, 0.0) } catch Error as e do: { println(e.message) }
 }

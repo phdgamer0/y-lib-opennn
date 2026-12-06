@@ -74,38 +74,63 @@
     {"name": "get_random_element", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "int", "doc": "The random element.", "sig": "@OpenNN.get_random_element(list[int]) -> int"}],
   "values": [
     ],
+  "enums": [
+    {"name": "ActivationFunction", "doc": "An activation function of a layer. LOGISTIC is the same as SIGMOID; SOFTMAX is for the last layer of a classifier (Dense2d only).", "members": [["SIGMOID", 0], ["HYPERBOLIC_TANGENT", 1], ["LINEAR", 2], ["RECTIFIED_LINEAR", 3], ["SCALED_EXPONENTIAL_LINEAR", 4], ["SOFTMAX", 5], ["LOGISTIC", 6]]},
+    {"name": "LossMethod", "doc": "A loss for TrainingStrategy.set_loss.", "members": [["MEAN_SQUARED_ERROR", 0], ["NORMALIZED_SQUARED_ERROR", 1], ["WEIGHTED_SQUARED_ERROR", 2], ["MINKOWSKI_ERROR", 3], ["CROSS_ENTROPY_ERROR_2D", 4], ["CROSS_ENTROPY_ERROR_3D", 5]]},
+    {"name": "OptimizationAlgorithm", "doc": "An optimizer for TrainingStrategy.set_optimization_algorithm.", "members": [["ADAPTIVE_MOMENT_ESTIMATION", 0], ["STOCHASTIC_GRADIENT_DESCENT", 1], ["QUASI_NEWTON_METHOD", 2], ["LEVENBERG_MARQUARDT", 3]]},
+    {"name": "InputsSelectionMethod", "doc": "An inputs selection algorithm for ModelSelection.set_inputs_selection.", "members": [["GROWING_INPUTS", 0], ["GENETIC_ALGORITHM", 1]]},
+    {"name": "NeuronsSelectionMethod", "doc": "A neurons selection algorithm for ModelSelection.set_neurons_selection.", "members": [["GROWING_NEURONS", 0]]},
+    {"name": "VariableRole", "doc": "What a variable is used for. INPUT_TARGET and DECODER are set by OpenNN's own algorithms.", "members": [["INPUT", 0], ["TARGET", 1], ["TIME", 2], ["DECODER", 3], ["INPUT_TARGET", 4], ["NONE", 5]]},
+    {"name": "SampleRole", "doc": "The set a sample belongs to; NONE leaves it out.", "members": [["TRAINING", 0], ["VALIDATION", 1], ["TESTING", 2], ["NONE", 3]]},
+    {"name": "Scaler", "doc": "How a variable is scaled.", "members": [["NONE", 0], ["MINIMUM_MAXIMUM", 1], ["MEAN_STANDARD_DEVIATION", 2], ["STANDARD_DEVIATION", 3], ["LOGARITHM", 4], ["IMAGE_MIN_MAX", 5]]},
+    {"name": "ConvolutionType", "doc": "The padding of a Convolutional layer.", "members": [["VALID", 0], ["SAME", 1]]},
+    {"name": "BoundingMethod", "doc": "OpenNN's Bounding.BoundingMethod.", "members": [["NO_BOUNDING", 0], ["BOUNDING", 1]]},
+    {"name": "CorrelationMethod", "doc": "OpenNN's Correlation.Method.", "members": [["PEARSON", 0], ["SPEARMAN", 1]]},
+    {"name": "CorrelationForm", "doc": "OpenNN's Correlation.Form.", "members": [["LINEAR", 0], ["SIGMOID", 1], ["LOGARITHMIC", 2], ["EXPONENTIAL", 3], ["POWER", 4]]},
+    {"name": "Codification", "doc": "OpenNN's Dataset.Codification.", "members": [["UTF8", 0], ["SHIFT_JIS", 1]]},
+    {"name": "Separator", "doc": "OpenNN's Dataset.Separator.", "members": [["NONE", 0], ["SPACE", 1], ["TAB", 2], ["COMMA", 3], ["SEMICOLON", 4]]},
+    {"name": "MissingValuesMethod", "doc": "OpenNN's Dataset.MissingValuesMethod.", "members": [["UNUSE", 0], ["MEAN", 1], ["MEDIAN", 2], ["INTERPOLATION", 3]]},
+    {"name": "InputsSelectionStoppingCondition", "doc": "OpenNN's InputsSelection.StoppingCondition.", "members": [["MAXIMUM_TIME", 0], ["SELECTION_ERROR_GOAL", 1], ["MAXIMUM_INPUTS", 2], ["MINIMUM_INPUTS", 3], ["MAXIMUM_EPOCHS", 4], ["MAXIMUM_SELECTION_FAILURES", 5]]},
+    {"name": "RegularizationMethod", "doc": "OpenNN's Loss.RegularizationMethod.", "members": [["L1", 0], ["L2", 1], ["ELASTIC_NET", 2], ["NO_REGULARIZATION", 3]]},
+    {"name": "ProgrammingLanguage", "doc": "OpenNN's ModelExpression.ProgrammingLanguage.", "members": [["C", 0], ["PYTHON", 1], ["JAVA_SCRIPT", 2], ["PHP", 3]]},
+    {"name": "NeuronSelectionStoppingCondition", "doc": "OpenNN's NeuronSelection.StoppingCondition.", "members": [["MAXIMUM_TIME", 0], ["SELECTION_ERROR_GOAL", 1], ["MAXIMUM_EPOCHS", 2], ["MAXIMUM_SELECTION_FAILURES", 3], ["MAXIMUM_NEURONS", 4]]},
+    {"name": "OptimizerStoppingCondition", "doc": "OpenNN's Optimizer.StoppingCondition.", "members": [["NONE", 0], ["MINIMUM_LOSS_DECREASE", 1], ["LOSS_GOAL", 2], ["MAXIMUM_SELECTION_ERROR_INCREASES", 3], ["MAXIMUM_EPOCHS_NUMBER", 4], ["MAXIMUM_TIME", 5]]},
+    {"name": "PoolingMethod", "doc": "OpenNN's Pooling3d.PoolingMethod.", "members": [["MAX_POOLING", 0], ["AVERAGE_POOLING", 1]]},
+    {"name": "ConditionType", "doc": "OpenNN's ResponseOptimization.ConditionType.", "members": [["NONE", 0], ["BETWEEN", 1], ["EQUAL_TO", 2], ["LESS_EQUAL_TO", 3], ["GREATER_EQUAL_TO", 4], ["LESS_THAN", 5], ["GREATER_THAN", 6], ["MINIMIZE", 7], ["MAXIMIZE", 8], ["PAST", 9]]},
+    {"name": "DateFormat", "doc": "OpenNN's DateFormat.", "members": [["AUTO", 0], ["DMY", 1], ["MDY", 2], ["YMD", 3]]},
+    {"name": "VariableType", "doc": "OpenNN's VariableType.", "members": [["NONE", 0], ["NUMERIC", 1], ["BINARY", 2], ["CATEGORICAL", 3], ["DATE_TIME", 4], ["CONSTANT", 5]]}],
   "classes": [
-    {"name": "Dataset", "doc": "A table of samples (rows) and variables (columns), with a role for each: \"Input\", \"Target\", \"Time\" or \"None\" for variables, \"Training\", \"Validation\", \"Testing\" or \"None\" for samples. Read from a CSV file or filled with set_data.", "parent": null, "resource": true, "constructor": {"name": "Dataset", "params": [{"name": "n", "type": "int | str", "optional": true}, {"name": "indices", "type": "list[int] | str", "optional": true}, {"name": "indices2", "type": "list[int] | bool", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "Dataset", "doc": "A new Dataset.", "sig": "@OpenNN.Dataset(int | str?, list[int] | str?, list[int] | bool?, bool?, str?) -> Dataset"}, "methods": [
+    {"name": "Dataset", "doc": "A table of samples (rows) and variables (columns), with a role for each: a VariableRole (INPUT, TARGET, TIME, ...) for variables, a SampleRole (TRAINING, VALIDATION, TESTING, NONE) for samples. Read from a CSV file or filled with set_data.", "parent": null, "resource": true, "constructor": {"name": "Dataset", "params": [{"name": "n", "type": "int | str", "optional": true}, {"name": "indices", "type": "list[int] | str", "optional": true}, {"name": "indices2", "type": "list[int] | bool", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "codification", "type": "Codification", "optional": true}], "returns": "Dataset", "doc": "A new Dataset.", "sig": "@OpenNN.Dataset(int | str?, list[int] | str?, list[int] | bool?, bool?, Codification?) -> Dataset"}, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.Dataset.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.Dataset.closed() -> bool"},
-      {"name": "get_samples_number", "params": [{"name": "text", "type": "str", "optional": true}], "returns": "int", "doc": "The samples number.", "sig": "@OpenNN.Dataset.get_samples_number(str?) -> int"},
+      {"name": "get_samples_number", "params": [{"name": "sample_role", "type": "SampleRole", "optional": true}], "returns": "int", "doc": "The samples number.", "sig": "@OpenNN.Dataset.get_samples_number(SampleRole?) -> int"},
       {"name": "get_used_samples_number", "params": [], "returns": "int", "doc": "The used samples number.", "sig": "@OpenNN.Dataset.get_used_samples_number() -> int"},
-      {"name": "get_sample_indices", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list[int]", "doc": "The sample indices.", "sig": "@OpenNN.Dataset.get_sample_indices(str) -> list[int]"},
+      {"name": "get_sample_indices", "params": [{"name": "sample_role", "type": "SampleRole", "optional": false}], "returns": "list[int]", "doc": "The sample indices.", "sig": "@OpenNN.Dataset.get_sample_indices(SampleRole) -> list[int]"},
       {"name": "get_used_sample_indices", "params": [], "returns": "list[int]", "doc": "The used sample indices.", "sig": "@OpenNN.Dataset.get_used_sample_indices() -> list[int]"},
-      {"name": "get_sample_role", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "str", "doc": "The sample role.", "sig": "@OpenNN.Dataset.get_sample_role(int) -> str"},
-      {"name": "get_sample_roles", "params": [], "returns": "list[str]", "doc": "The sample roles.", "sig": "@OpenNN.Dataset.get_sample_roles() -> list[str]"},
+      {"name": "get_sample_role", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "SampleRole", "doc": "The sample role.", "sig": "@OpenNN.Dataset.get_sample_role(int) -> SampleRole"},
+      {"name": "get_sample_roles", "params": [], "returns": "list[SampleRole]", "doc": "The sample roles.", "sig": "@OpenNN.Dataset.get_sample_roles() -> list[SampleRole]"},
       {"name": "get_sample_roles_vector", "params": [], "returns": "list[int]", "doc": "The sample roles vector.", "sig": "@OpenNN.Dataset.get_sample_roles_vector() -> list[int]"},
       {"name": "get_sample_role_numbers", "params": [], "returns": "list[int]", "doc": "The sample role numbers.", "sig": "@OpenNN.Dataset.get_sample_role_numbers() -> list[int]"},
-      {"name": "get_variables_number", "params": [{"name": "text", "type": "str", "optional": true}], "returns": "int", "doc": "The variables number.", "sig": "@OpenNN.Dataset.get_variables_number(str?) -> int"},
+      {"name": "get_variables_number", "params": [{"name": "variable_role", "type": "VariableRole", "optional": true}], "returns": "int", "doc": "The variables number.", "sig": "@OpenNN.Dataset.get_variables_number(VariableRole?) -> int"},
       {"name": "get_used_variables_number", "params": [], "returns": "int", "doc": "The used variables number.", "sig": "@OpenNN.Dataset.get_used_variables_number() -> int"},
-      {"name": "get_variables", "params": [{"name": "text", "type": "str", "optional": true}], "returns": "list", "doc": "The variables.", "sig": "@OpenNN.Dataset.get_variables(str?) -> list"},
+      {"name": "get_variables", "params": [{"name": "variable_role", "type": "VariableRole", "optional": true}], "returns": "list", "doc": "The variables.", "sig": "@OpenNN.Dataset.get_variables(VariableRole?) -> list"},
       {"name": "get_variable_index", "params": [{"name": "text", "type": "str | int", "optional": false}], "returns": "int", "doc": "The variable index.", "sig": "@OpenNN.Dataset.get_variable_index(str | int) -> int"},
-      {"name": "get_variable_indices", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list[int]", "doc": "The variable indices.", "sig": "@OpenNN.Dataset.get_variable_indices(str) -> list[int]"},
+      {"name": "get_variable_indices", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "list[int]", "doc": "The variable indices.", "sig": "@OpenNN.Dataset.get_variable_indices(VariableRole) -> list[int]"},
       {"name": "get_used_variables_indices", "params": [], "returns": "list[int]", "doc": "The used variables indices.", "sig": "@OpenNN.Dataset.get_used_variables_indices() -> list[int]"},
-      {"name": "get_variable_names", "params": [{"name": "text", "type": "str", "optional": true}], "returns": "list[str]", "doc": "The variable names.", "sig": "@OpenNN.Dataset.get_variable_names(str?) -> list[str]"},
-      {"name": "get_variable_type", "params": [{"name": "index", "type": "int", "optional": false}], "returns": "str", "doc": "The variable type.", "sig": "@OpenNN.Dataset.get_variable_type(int) -> str"},
-      {"name": "get_variable_types", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "list[str]", "doc": "The variable types.", "sig": "@OpenNN.Dataset.get_variable_types(list[int]) -> list[str]"},
-      {"name": "get_features_number", "params": [{"name": "text", "type": "str", "optional": true}], "returns": "int", "doc": "The features number.", "sig": "@OpenNN.Dataset.get_features_number(str?) -> int"},
+      {"name": "get_variable_names", "params": [{"name": "variable_role", "type": "VariableRole", "optional": true}], "returns": "list[str]", "doc": "The variable names.", "sig": "@OpenNN.Dataset.get_variable_names(VariableRole?) -> list[str]"},
+      {"name": "get_variable_type", "params": [{"name": "index", "type": "int", "optional": false}], "returns": "VariableType", "doc": "The variable type.", "sig": "@OpenNN.Dataset.get_variable_type(int) -> VariableType"},
+      {"name": "get_variable_types", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "list[VariableType]", "doc": "The variable types.", "sig": "@OpenNN.Dataset.get_variable_types(list[int]) -> list[VariableType]"},
+      {"name": "get_features_number", "params": [{"name": "variable_role", "type": "VariableRole", "optional": true}], "returns": "int", "doc": "The features number.", "sig": "@OpenNN.Dataset.get_features_number(VariableRole?) -> int"},
       {"name": "get_used_features_number", "params": [], "returns": "int", "doc": "The used features number.", "sig": "@OpenNN.Dataset.get_used_features_number() -> int"},
-      {"name": "get_feature_names", "params": [{"name": "text", "type": "str", "optional": true}], "returns": "list[str]", "doc": "The feature names.", "sig": "@OpenNN.Dataset.get_feature_names(str?) -> list[str]"},
-      {"name": "get_feature_indices", "params": [{"name": "n", "type": "int | str", "optional": true}], "returns": "list[list[int]] | list[int]", "doc": "The feature indices.", "sig": "@OpenNN.Dataset.get_feature_indices(int | str?) -> list[list[int]] | list[int]"},
+      {"name": "get_feature_names", "params": [{"name": "variable_role", "type": "VariableRole", "optional": true}], "returns": "list[str]", "doc": "The feature names.", "sig": "@OpenNN.Dataset.get_feature_names(VariableRole?) -> list[str]"},
+      {"name": "get_feature_indices", "params": [{"name": "n", "type": "int | VariableRole", "optional": true}], "returns": "list[list[int]] | list[int]", "doc": "The feature indices.", "sig": "@OpenNN.Dataset.get_feature_indices(int | VariableRole?) -> list[list[int]] | list[int]"},
       {"name": "get_used_feature_indices", "params": [], "returns": "list[int]", "doc": "The used feature indices.", "sig": "@OpenNN.Dataset.get_used_feature_indices() -> list[int]"},
       {"name": "get_feature_dimensions", "params": [], "returns": "list[int]", "doc": "The feature dimensions.", "sig": "@OpenNN.Dataset.get_feature_dimensions() -> list[int]"},
-      {"name": "get_shape", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list[int]", "doc": "The shape.", "sig": "@OpenNN.Dataset.get_shape(str) -> list[int]"},
-      {"name": "get_feature_scalers", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list[str]", "doc": "The feature scalers.", "sig": "@OpenNN.Dataset.get_feature_scalers(str) -> list[str]"},
-      {"name": "get_data", "params": [{"name": "text", "type": "str", "optional": true}, {"name": "text2", "type": "str", "optional": true}], "returns": "list[list[float]]", "doc": "The data.", "sig": "@OpenNN.Dataset.get_data(str?, str?) -> list[list[float]]"},
-      {"name": "get_data_samples", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list[list[float]]", "doc": "The data samples.", "sig": "@OpenNN.Dataset.get_data_samples(str) -> list[list[float]]"},
-      {"name": "get_feature_data", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list[list[float]]", "doc": "The feature data.", "sig": "@OpenNN.Dataset.get_feature_data(str) -> list[list[float]]"},
+      {"name": "get_shape", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "list[int]", "doc": "The shape.", "sig": "@OpenNN.Dataset.get_shape(VariableRole) -> list[int]"},
+      {"name": "get_feature_scalers", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "list[Scaler]", "doc": "The feature scalers.", "sig": "@OpenNN.Dataset.get_feature_scalers(VariableRole) -> list[Scaler]"},
+      {"name": "get_data", "params": [{"name": "sample_role", "type": "SampleRole", "optional": true}, {"name": "variable_role", "type": "VariableRole", "optional": true}], "returns": "list[list[float]]", "doc": "The data.", "sig": "@OpenNN.Dataset.get_data(SampleRole?, VariableRole?) -> list[list[float]]"},
+      {"name": "get_data_samples", "params": [{"name": "sample_role", "type": "SampleRole", "optional": false}], "returns": "list[list[float]]", "doc": "The data samples.", "sig": "@OpenNN.Dataset.get_data_samples(SampleRole) -> list[list[float]]"},
+      {"name": "get_feature_data", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "list[list[float]]", "doc": "The feature data.", "sig": "@OpenNN.Dataset.get_feature_data(VariableRole) -> list[list[float]]"},
       {"name": "get_data_from_indices", "params": [{"name": "indices", "type": "list[int]", "optional": false}, {"name": "indices2", "type": "list[int]", "optional": false}], "returns": "list[list[float]]", "doc": "The data from indices.", "sig": "@OpenNN.Dataset.get_data_from_indices(list[int], list[int]) -> list[list[float]]"},
       {"name": "get_sample_data", "params": [{"name": "n", "type": "int", "optional": false}, {"name": "indices", "type": "list[int]", "optional": true}], "returns": "list[float]", "doc": "The sample data.", "sig": "@OpenNN.Dataset.get_sample_data(int, list[int]?) -> list[float]"},
       {"name": "get_sample_input_data", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "list[list[float]]", "doc": "The sample input data.", "sig": "@OpenNN.Dataset.get_sample_input_data(int) -> list[list[float]]"},
@@ -116,16 +141,16 @@
       {"name": "get_data_file_preview", "params": [], "returns": "list[list[str]]", "doc": "The data file preview.", "sig": "@OpenNN.Dataset.get_data_file_preview() -> list[list[str]]"},
       {"name": "get_positive_words", "params": [], "returns": "list[str]", "doc": "The positive words.", "sig": "@OpenNN.Dataset.get_positive_words() -> list[str]"},
       {"name": "get_negative_words", "params": [], "returns": "list[str]", "doc": "The negative words.", "sig": "@OpenNN.Dataset.get_negative_words() -> list[str]"},
-      {"name": "get_missing_values_method", "params": [], "returns": "str", "doc": "The missing values method.", "sig": "@OpenNN.Dataset.get_missing_values_method() -> str"},
-      {"name": "get_missing_values_method_string", "params": [], "returns": "str", "doc": "The missing values method string.", "sig": "@OpenNN.Dataset.get_missing_values_method_string() -> str"},
+      {"name": "get_missing_values_method", "params": [], "returns": "MissingValuesMethod", "doc": "The missing values method.", "sig": "@OpenNN.Dataset.get_missing_values_method() -> MissingValuesMethod"},
+      {"name": "get_missing_values_method_string", "params": [], "returns": "MissingValuesMethod", "doc": "The missing values method string.", "sig": "@OpenNN.Dataset.get_missing_values_method_string() -> MissingValuesMethod"},
       {"name": "get_data_path", "params": [], "returns": "str", "doc": "The data path.", "sig": "@OpenNN.Dataset.get_data_path() -> str"},
       {"name": "get_header_line", "params": [], "returns": "bool", "doc": "The header line.", "sig": "@OpenNN.Dataset.get_header_line() -> bool"},
       {"name": "get_has_sample_ids", "params": [], "returns": "bool", "doc": "The has sample ids.", "sig": "@OpenNN.Dataset.get_has_sample_ids() -> bool"},
       {"name": "get_sample_ids", "params": [], "returns": "list[str]", "doc": "The sample ids.", "sig": "@OpenNN.Dataset.get_sample_ids() -> list[str]"},
-      {"name": "get_separator", "params": [], "returns": "str", "doc": "The separator.", "sig": "@OpenNN.Dataset.get_separator() -> str"},
+      {"name": "get_separator", "params": [], "returns": "Separator", "doc": "The separator.", "sig": "@OpenNN.Dataset.get_separator() -> Separator"},
       {"name": "get_separator_string", "params": [], "returns": "str", "doc": "The separator string.", "sig": "@OpenNN.Dataset.get_separator_string() -> str"},
-      {"name": "get_separator_name", "params": [], "returns": "str", "doc": "The separator name.", "sig": "@OpenNN.Dataset.get_separator_name() -> str"},
-      {"name": "get_codification", "params": [], "returns": "str", "doc": "The codification.", "sig": "@OpenNN.Dataset.get_codification() -> str"},
+      {"name": "get_separator_name", "params": [], "returns": "Separator", "doc": "The separator name.", "sig": "@OpenNN.Dataset.get_separator_name() -> Separator"},
+      {"name": "get_codification", "params": [], "returns": "Codification", "doc": "The codification.", "sig": "@OpenNN.Dataset.get_codification() -> Codification"},
       {"name": "get_codification_string", "params": [], "returns": "str", "doc": "The codification string.", "sig": "@OpenNN.Dataset.get_codification_string() -> str"},
       {"name": "get_missing_values_label", "params": [], "returns": "str", "doc": "The missing values label.", "sig": "@OpenNN.Dataset.get_missing_values_label() -> str"},
       {"name": "get_gmt", "params": [], "returns": "int", "doc": "The gmt.", "sig": "@OpenNN.Dataset.get_gmt() -> int"},
@@ -133,37 +158,37 @@
       {"name": "is_empty", "params": [], "returns": "bool", "doc": "True when it is empty.", "sig": "@OpenNN.Dataset.is_empty() -> bool"},
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Dataset.get_input_shape() -> list[int]"},
       {"name": "get_target_shape", "params": [], "returns": "list[int]", "doc": "The target shape.", "sig": "@OpenNN.Dataset.get_target_shape() -> list[int]"},
-      {"name": "set", "params": [{"name": "n", "type": "int | str", "optional": true}, {"name": "indices", "type": "list[int] | str", "optional": true}, {"name": "indices2", "type": "list[int] | bool", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Dataset.set(int | str?, list[int] | str?, list[int] | bool?, bool?, str?) -> None"},
+      {"name": "set", "params": [{"name": "n", "type": "int | str", "optional": true}, {"name": "indices", "type": "list[int] | str", "optional": true}, {"name": "indices2", "type": "list[int] | bool", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "codification", "type": "Codification", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Dataset.set(int | str?, list[int] | str?, list[int] | bool?, bool?, Codification?) -> None"},
       {"name": "set_default", "params": [], "returns": "None", "doc": "Set the default.", "sig": "@OpenNN.Dataset.set_default() -> None"},
-      {"name": "set_sample_roles", "params": [{"name": "text", "type": "str | list[str] | list[int]", "optional": false}, {"name": "text2", "type": "str", "optional": true}], "returns": "None", "doc": "Set the sample roles.", "sig": "@OpenNN.Dataset.set_sample_roles(str | list[str] | list[int], str?) -> None"},
-      {"name": "set_sample_role", "params": [{"name": "n", "type": "int", "optional": false}, {"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the sample role.", "sig": "@OpenNN.Dataset.set_sample_role(int, str) -> None"},
-      {"name": "set_variables", "params": [{"name": "data", "type": "list | str", "optional": false}], "returns": "None", "doc": "Set the variables.", "sig": "@OpenNN.Dataset.set_variables(list | str) -> None"},
+      {"name": "set_sample_roles", "params": [{"name": "sample_role", "type": "SampleRole | list[SampleRole] | list[int]", "optional": false}, {"name": "sample_role2", "type": "SampleRole", "optional": true}], "returns": "None", "doc": "Set the sample roles.", "sig": "@OpenNN.Dataset.set_sample_roles(SampleRole | list[SampleRole] | list[int], SampleRole?) -> None"},
+      {"name": "set_sample_role", "params": [{"name": "n", "type": "int", "optional": false}, {"name": "sample_role", "type": "SampleRole", "optional": false}], "returns": "None", "doc": "Set the sample role.", "sig": "@OpenNN.Dataset.set_sample_role(int, SampleRole) -> None"},
+      {"name": "set_variables", "params": [{"name": "data", "type": "list | VariableRole", "optional": false}], "returns": "None", "doc": "Set the variables.", "sig": "@OpenNN.Dataset.set_variables(list | VariableRole) -> None"},
       {"name": "set_default_variable_names", "params": [], "returns": "None", "doc": "Set the default variable names.", "sig": "@OpenNN.Dataset.set_default_variable_names() -> None"},
       {"name": "set_default_variable_roles", "params": [], "returns": "None", "doc": "Set the default variable roles.", "sig": "@OpenNN.Dataset.set_default_variable_roles() -> None"},
       {"name": "set_default_variable_roles_forecasting", "params": [], "returns": "None", "doc": "Set the default variable roles forecasting.", "sig": "@OpenNN.Dataset.set_default_variable_roles_forecasting() -> None"},
-      {"name": "set_variable_roles", "params": [{"name": "names", "type": "list[str] | str", "optional": false}], "returns": "None", "doc": "Set the variable roles.", "sig": "@OpenNN.Dataset.set_variable_roles(list[str] | str) -> None"},
+      {"name": "set_variable_roles", "params": [{"name": "arg", "type": "list[VariableRole] | VariableRole", "optional": false}], "returns": "None", "doc": "Set the variable roles.", "sig": "@OpenNN.Dataset.set_variable_roles(list[VariableRole] | VariableRole) -> None"},
       {"name": "set_variable_indices", "params": [{"name": "indices", "type": "list[int]", "optional": false}, {"name": "indices2", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the variable indices.", "sig": "@OpenNN.Dataset.set_variable_indices(list[int], list[int]) -> None"},
       {"name": "set_input_variables_unused", "params": [], "returns": "None", "doc": "Set the input variables unused.", "sig": "@OpenNN.Dataset.set_input_variables_unused() -> None"},
-      {"name": "set_variable_role", "params": [{"name": "n", "type": "int | str", "optional": false}, {"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the variable role.", "sig": "@OpenNN.Dataset.set_variable_role(int | str, str) -> None"},
-      {"name": "set_variable_type", "params": [{"name": "n", "type": "int | str", "optional": false}, {"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the variable type.", "sig": "@OpenNN.Dataset.set_variable_type(int | str, str) -> None"},
-      {"name": "set_variable_types", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the variable types.", "sig": "@OpenNN.Dataset.set_variable_types(str) -> None"},
+      {"name": "set_variable_role", "params": [{"name": "n", "type": "int | str", "optional": false}, {"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "None", "doc": "Set the variable role.", "sig": "@OpenNN.Dataset.set_variable_role(int | str, VariableRole) -> None"},
+      {"name": "set_variable_type", "params": [{"name": "n", "type": "int | str", "optional": false}, {"name": "variable_type", "type": "VariableType", "optional": false}], "returns": "None", "doc": "Set the variable type.", "sig": "@OpenNN.Dataset.set_variable_type(int | str, VariableType) -> None"},
+      {"name": "set_variable_types", "params": [{"name": "variable_type", "type": "VariableType", "optional": false}], "returns": "None", "doc": "Set the variable types.", "sig": "@OpenNN.Dataset.set_variable_types(VariableType) -> None"},
       {"name": "set_variable_names", "params": [{"name": "names", "type": "list[str]", "optional": false}], "returns": "None", "doc": "Set the variable names.", "sig": "@OpenNN.Dataset.set_variable_names(list[str]) -> None"},
       {"name": "set_variables_number", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the variables number.", "sig": "@OpenNN.Dataset.set_variables_number(int) -> None"},
-      {"name": "set_variable_scalers", "params": [{"name": "text", "type": "str | list[str]", "optional": false}], "returns": "None", "doc": "Set the variable scalers.", "sig": "@OpenNN.Dataset.set_variable_scalers(str | list[str]) -> None"},
+      {"name": "set_variable_scalers", "params": [{"name": "scaler", "type": "Scaler | list[Scaler]", "optional": false}], "returns": "None", "doc": "Set the variable scalers.", "sig": "@OpenNN.Dataset.set_variable_scalers(Scaler | list[Scaler]) -> None"},
       {"name": "set_binary_variables", "params": [], "returns": "None", "doc": "Set the binary variables.", "sig": "@OpenNN.Dataset.set_binary_variables() -> None"},
       {"name": "unuse_constant_variables", "params": [], "returns": "None", "doc": "Mark as unused: constant variables.", "sig": "@OpenNN.Dataset.unuse_constant_variables() -> None"},
       {"name": "set_feature_names", "params": [{"name": "names", "type": "list[str]", "optional": false}], "returns": "None", "doc": "Set the feature names.", "sig": "@OpenNN.Dataset.set_feature_names(list[str]) -> None"},
-      {"name": "set_shape", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the shape.", "sig": "@OpenNN.Dataset.set_shape(str, list[int]) -> None"},
+      {"name": "set_shape", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}, {"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the shape.", "sig": "@OpenNN.Dataset.set_shape(VariableRole, list[int]) -> None"},
       {"name": "set_data", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}], "returns": "None", "doc": "Replace all the data with a matrix (a list of rows).", "sig": "@OpenNN.Dataset.set_data(list[list[float]]) -> None"},
       {"name": "set_data_path", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the data path.", "sig": "@OpenNN.Dataset.set_data_path(str) -> None"},
       {"name": "set_has_header", "params": [{"name": "flag", "type": "bool", "optional": false}], "returns": "None", "doc": "Set the has header.", "sig": "@OpenNN.Dataset.set_has_header(bool) -> None"},
       {"name": "set_has_ids", "params": [{"name": "flag", "type": "bool", "optional": false}], "returns": "None", "doc": "Set the has ids.", "sig": "@OpenNN.Dataset.set_has_ids(bool) -> None"},
-      {"name": "set_separator", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the separator.", "sig": "@OpenNN.Dataset.set_separator(str) -> None"},
+      {"name": "set_separator", "params": [{"name": "separator", "type": "Separator", "optional": false}], "returns": "None", "doc": "Set the separator.", "sig": "@OpenNN.Dataset.set_separator(Separator) -> None"},
       {"name": "set_separator_string", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the separator string.", "sig": "@OpenNN.Dataset.set_separator_string(str) -> None"},
-      {"name": "set_separator_name", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the separator name.", "sig": "@OpenNN.Dataset.set_separator_name(str) -> None"},
-      {"name": "set_codification", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the codification.", "sig": "@OpenNN.Dataset.set_codification(str) -> None"},
+      {"name": "set_separator_name", "params": [{"name": "separator", "type": "Separator", "optional": false}], "returns": "None", "doc": "Set the separator name.", "sig": "@OpenNN.Dataset.set_separator_name(Separator) -> None"},
+      {"name": "set_codification", "params": [{"name": "codification", "type": "Codification", "optional": false}], "returns": "None", "doc": "Set the codification.", "sig": "@OpenNN.Dataset.set_codification(Codification) -> None"},
       {"name": "set_missing_values_label", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the missing values label.", "sig": "@OpenNN.Dataset.set_missing_values_label(str) -> None"},
-      {"name": "set_missing_values_method", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the missing values method.", "sig": "@OpenNN.Dataset.set_missing_values_method(str) -> None"},
+      {"name": "set_missing_values_method", "params": [{"name": "missing_values_method", "type": "MissingValuesMethod", "optional": false}], "returns": "None", "doc": "Set the missing values method.", "sig": "@OpenNN.Dataset.set_missing_values_method(MissingValuesMethod) -> None"},
       {"name": "set_gmt", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the gmt.", "sig": "@OpenNN.Dataset.set_gmt(int) -> None"},
       {"name": "set_display", "params": [{"name": "flag", "type": "bool", "optional": false}], "returns": "None", "doc": "Print progress on the console (true) or not.", "sig": "@OpenNN.Dataset.set_display(bool) -> None"},
       {"name": "is_sample_used", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "bool", "doc": "True when it is sample used.", "sig": "@OpenNN.Dataset.is_sample_used(int) -> bool"},
@@ -178,14 +203,14 @@
       {"name": "unuse_uncorrelated_variables", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "list[str]", "doc": "Mark as unused: uncorrelated variables.", "sig": "@OpenNN.Dataset.unuse_uncorrelated_variables(float?) -> list[str]"},
       {"name": "unuse_collinear_variables", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "list[str]", "doc": "Mark as unused: collinear variables.", "sig": "@OpenNN.Dataset.unuse_collinear_variables(float?) -> list[str]"},
       {"name": "set_data_constant", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the data constant.", "sig": "@OpenNN.Dataset.set_data_constant(float) -> None"},
-      {"name": "calculate_feature_descriptives", "params": [{"name": "text", "type": "str", "optional": true}], "returns": "list", "doc": "Calculate the feature descriptives.", "sig": "@OpenNN.Dataset.calculate_feature_descriptives(str?) -> list"},
+      {"name": "calculate_feature_descriptives", "params": [{"name": "variable_role", "type": "VariableRole", "optional": true}], "returns": "list", "doc": "Calculate the feature descriptives.", "sig": "@OpenNN.Dataset.calculate_feature_descriptives(VariableRole?) -> list"},
       {"name": "calculate_variable_descriptives_positive_samples", "params": [], "returns": "list", "doc": "Calculate the variable descriptives positive samples.", "sig": "@OpenNN.Dataset.calculate_variable_descriptives_positive_samples() -> list"},
       {"name": "calculate_variable_descriptives_negative_samples", "params": [], "returns": "list", "doc": "Calculate the variable descriptives negative samples.", "sig": "@OpenNN.Dataset.calculate_variable_descriptives_negative_samples() -> list"},
       {"name": "calculate_variable_descriptives_categories", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "list", "doc": "Calculate the variable descriptives categories.", "sig": "@OpenNN.Dataset.calculate_variable_descriptives_categories(int) -> list"},
       {"name": "calculate_testing_target_variable_descriptives", "params": [], "returns": "list", "doc": "Calculate the testing target variable descriptives.", "sig": "@OpenNN.Dataset.calculate_testing_target_variable_descriptives() -> list"},
-      {"name": "calculate_means", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "text2", "type": "str", "optional": false}], "returns": "list[float]", "doc": "Calculate the means.", "sig": "@OpenNN.Dataset.calculate_means(str, str) -> list[float]"},
+      {"name": "calculate_means", "params": [{"name": "sample_role", "type": "SampleRole", "optional": false}, {"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "list[float]", "doc": "Calculate the means.", "sig": "@OpenNN.Dataset.calculate_means(SampleRole, VariableRole) -> list[float]"},
       {"name": "calculate_used_negatives", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "int", "doc": "Calculate the used negatives.", "sig": "@OpenNN.Dataset.calculate_used_negatives(int) -> int"},
-      {"name": "calculate_negatives", "params": [{"name": "n", "type": "int", "optional": false}, {"name": "text", "type": "str", "optional": false}], "returns": "int", "doc": "Calculate the negatives.", "sig": "@OpenNN.Dataset.calculate_negatives(int, str) -> int"},
+      {"name": "calculate_negatives", "params": [{"name": "n", "type": "int", "optional": false}, {"name": "sample_role", "type": "SampleRole", "optional": false}], "returns": "int", "doc": "Calculate the negatives.", "sig": "@OpenNN.Dataset.calculate_negatives(int, SampleRole) -> int"},
       {"name": "calculate_variable_distributions", "params": [{"name": "n", "type": "int", "optional": true}], "returns": "list", "doc": "Calculate the variable distributions.", "sig": "@OpenNN.Dataset.calculate_variable_distributions(int?) -> list"},
       {"name": "calculate_variables_box_plots", "params": [], "returns": "list", "doc": "Calculate the variables box plots.", "sig": "@OpenNN.Dataset.calculate_variables_box_plots() -> list"},
       {"name": "calculate_input_variable_pearson_correlations", "params": [], "returns": "list", "doc": "Calculate the input variable pearson correlations.", "sig": "@OpenNN.Dataset.calculate_input_variable_pearson_correlations() -> list"},
@@ -200,12 +225,12 @@
       {"name": "filter_data", "params": [{"name": "values", "type": "list[float]", "optional": false}, {"name": "values2", "type": "list[float]", "optional": false}], "returns": "list[int]", "doc": "Filter data.", "sig": "@OpenNN.Dataset.filter_data(list[float], list[float]) -> list[int]"},
       {"name": "set_default_variable_scalers", "params": [], "returns": "None", "doc": "Set the default variable scalers.", "sig": "@OpenNN.Dataset.set_default_variable_scalers() -> None"},
       {"name": "scale_data", "params": [], "returns": "list", "doc": "Scale the data.", "sig": "@OpenNN.Dataset.scale_data() -> list"},
-      {"name": "scale_features", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list", "doc": "Scale the features.", "sig": "@OpenNN.Dataset.scale_features(str) -> list"},
-      {"name": "unscale_features", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "data", "type": "list", "optional": false}], "returns": "None", "doc": "Undo the scaling of the features.", "sig": "@OpenNN.Dataset.unscale_features(str, list) -> None"},
+      {"name": "scale_features", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "list", "doc": "Scale the features.", "sig": "@OpenNN.Dataset.scale_features(VariableRole) -> list"},
+      {"name": "unscale_features", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}, {"name": "data", "type": "list", "optional": false}], "returns": "None", "doc": "Undo the scaling of the features.", "sig": "@OpenNN.Dataset.unscale_features(VariableRole, list) -> None"},
       {"name": "calculate_target_distribution", "params": [], "returns": "list[int]", "doc": "Calculate the target distribution.", "sig": "@OpenNN.Dataset.calculate_target_distribution() -> list[int]"},
-      {"name": "calculate_Tukey_outliers", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "list[list[int]]", "doc": "Calculate the Tukey outliers.", "sig": "@OpenNN.Dataset.calculate_Tukey_outliers(float?) -> list[list[int]]"},
-      {"name": "replace_Tukey_outliers_with_NaN", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "list[list[int]]", "doc": "Replace Tukey outliers with NaN.", "sig": "@OpenNN.Dataset.replace_Tukey_outliers_with_NaN(float?) -> list[list[int]]"},
-      {"name": "unuse_Tukey_outliers", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "None", "doc": "Mark as unused: Tukey outliers.", "sig": "@OpenNN.Dataset.unuse_Tukey_outliers(float?) -> None"},
+      {"name": "calculate_tukey_outliers", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "list[list[int]]", "doc": "Calculate the Tukey outliers.", "sig": "@OpenNN.Dataset.calculate_tukey_outliers(float?) -> list[list[int]]"},
+      {"name": "replace_tukey_outliers_with_nan", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "list[list[int]]", "doc": "Replace Tukey outliers with NaN.", "sig": "@OpenNN.Dataset.replace_tukey_outliers_with_nan(float?) -> list[list[int]]"},
+      {"name": "unuse_tukey_outliers", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "None", "doc": "Mark as unused: Tukey outliers.", "sig": "@OpenNN.Dataset.unuse_tukey_outliers(float?) -> None"},
       {"name": "set_data_random", "params": [], "returns": "None", "doc": "Set the data random.", "sig": "@OpenNN.Dataset.set_data_random() -> None"},
       {"name": "set_data_integer", "params": [{"name": "vocabulary_size", "type": "int", "optional": false}], "returns": "None", "doc": "Set the data integer.", "sig": "@OpenNN.Dataset.set_data_integer(int) -> None"},
       {"name": "set_data_rosenbrock", "params": [], "returns": "None", "doc": "Set the data rosenbrock.", "sig": "@OpenNN.Dataset.set_data_rosenbrock() -> None"},
@@ -236,7 +261,9 @@
       {"name": "count_nan", "params": [], "returns": "int", "doc": "Count the nan.", "sig": "@OpenNN.Dataset.count_nan() -> int"},
       {"name": "fix_repeated_names", "params": [], "returns": "None", "doc": "Fix repeated names.", "sig": "@OpenNN.Dataset.fix_repeated_names() -> None"},
       {"name": "get_has_rows_labels", "params": [], "returns": "bool", "doc": "The has rows labels.", "sig": "@OpenNN.Dataset.get_has_rows_labels() -> bool"},
-      {"name": "read_csv", "params": [], "returns": "None", "doc": "Read csv.", "sig": "@OpenNN.Dataset.read_csv() -> None"}]},
+      {"name": "read_csv", "params": [], "returns": "None", "doc": "Read csv.", "sig": "@OpenNN.Dataset.read_csv() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "ImageDataset", "doc": "A Dataset of images: one folder per class, read from BMP files.", "parent": "Dataset", "resource": true, "constructor": {"name": "ImageDataset", "params": [{"name": "n", "type": "int | str", "optional": true}, {"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}], "returns": "ImageDataset", "doc": "A new ImageDataset.", "sig": "@OpenNN.ImageDataset(int | str?, list[int]?, list[int]?) -> ImageDataset"}, "methods": [
       {"name": "get_channels_number", "params": [], "returns": "int", "doc": "The channels number.", "sig": "@OpenNN.ImageDataset.get_channels_number() -> int"},
       {"name": "get_image_width", "params": [], "returns": "int", "doc": "The image width.", "sig": "@OpenNN.ImageDataset.get_image_width() -> int"},
@@ -266,11 +293,13 @@
       {"name": "set_random_horizontal_translation_maximum", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the random horizontal translation maximum.", "sig": "@OpenNN.ImageDataset.set_random_horizontal_translation_maximum(float) -> None"},
       {"name": "set_random_vertical_translation_minimum", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the random vertical translation minimum.", "sig": "@OpenNN.ImageDataset.set_random_vertical_translation_minimum(float) -> None"},
       {"name": "set_random_vertical_translation_maximum", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the random vertical translation maximum.", "sig": "@OpenNN.ImageDataset.set_random_vertical_translation_maximum(float) -> None"},
-      {"name": "scale_features", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list", "doc": "Scale the features.", "sig": "@OpenNN.ImageDataset.scale_features(str) -> list"},
-      {"name": "unscale_features", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Undo the scaling of the features.", "sig": "@OpenNN.ImageDataset.unscale_features(str) -> None"},
+      {"name": "scale_features", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "list", "doc": "Scale the features.", "sig": "@OpenNN.ImageDataset.scale_features(VariableRole) -> list"},
+      {"name": "unscale_features", "params": [{"name": "variable_role", "type": "VariableRole", "optional": false}], "returns": "None", "doc": "Undo the scaling of the features.", "sig": "@OpenNN.ImageDataset.unscale_features(VariableRole) -> None"},
       {"name": "read_bmp", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "None", "doc": "Read bmp.", "sig": "@OpenNN.ImageDataset.read_bmp(list[int]?) -> None"},
       {"name": "set_default_variable_names", "params": [], "returns": "None", "doc": "Set the default variable names.", "sig": "@OpenNN.ImageDataset.set_default_variable_names() -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.ImageDataset.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.ImageDataset.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "LanguageDataset", "doc": "A Dataset of text: sequences of words with input and target vocabularies.", "parent": "Dataset", "resource": true, "constructor": {"name": "LanguageDataset", "params": [{"name": "text", "type": "str | int", "optional": true}, {"name": "n", "type": "int", "optional": true}, {"name": "n2", "type": "int", "optional": true}], "returns": "LanguageDataset", "doc": "A new LanguageDataset.", "sig": "@OpenNN.LanguageDataset(str | int?, int?, int?) -> LanguageDataset"}, "methods": [
       {"name": "get_input_vocabulary", "params": [], "returns": "list[str]", "doc": "The input vocabulary.", "sig": "@OpenNN.LanguageDataset.get_input_vocabulary() -> list[str]"},
       {"name": "get_target_vocabulary", "params": [], "returns": "list[str]", "doc": "The target vocabulary.", "sig": "@OpenNN.LanguageDataset.get_target_vocabulary() -> list[str]"},
@@ -286,13 +315,15 @@
       {"name": "encode_input", "params": [{"name": "arg", "type": "list[list[str]]", "optional": false}], "returns": "None", "doc": "Encode input.", "sig": "@OpenNN.LanguageDataset.encode_input(list[list[str]]) -> None"},
       {"name": "encode_decoder_target_sequence_to_sequence", "params": [{"name": "arg", "type": "list[list[str]]", "optional": false}], "returns": "None", "doc": "Encode decoder target sequence to sequence.", "sig": "@OpenNN.LanguageDataset.encode_decoder_target_sequence_to_sequence(list[list[str]]) -> None"},
       {"name": "encode_target_classification", "params": [{"name": "arg", "type": "list[list[str]]", "optional": false}], "returns": "None", "doc": "Encode target classification.", "sig": "@OpenNN.LanguageDataset.encode_target_classification(list[list[str]]) -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.LanguageDataset.print() -> None"}]},
-    {"name": "TimeSeriesDataset", "doc": "A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones.", "parent": "Dataset", "resource": true, "constructor": {"name": "TimeSeriesDataset", "params": [{"name": "n", "type": "int | str", "optional": true}, {"name": "indices", "type": "list[int] | str", "optional": true}, {"name": "indices2", "type": "list[int] | bool", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "TimeSeriesDataset", "doc": "A new TimeSeriesDataset.", "sig": "@OpenNN.TimeSeriesDataset(int | str?, list[int] | str?, list[int] | bool?, bool?, str?) -> TimeSeriesDataset"}, "methods": [
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.LanguageDataset.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
+    {"name": "TimeSeriesDataset", "doc": "A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones.", "parent": "Dataset", "resource": true, "constructor": {"name": "TimeSeriesDataset", "params": [{"name": "n", "type": "int | str", "optional": true}, {"name": "indices", "type": "list[int] | str", "optional": true}, {"name": "indices2", "type": "list[int] | bool", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "codification", "type": "Codification", "optional": true}], "returns": "TimeSeriesDataset", "doc": "A new TimeSeriesDataset.", "sig": "@OpenNN.TimeSeriesDataset(int | str?, list[int] | str?, list[int] | bool?, bool?, Codification?) -> TimeSeriesDataset"}, "methods": [
       {"name": "get_past_time_steps", "params": [], "returns": "int", "doc": "The past time steps.", "sig": "@OpenNN.TimeSeriesDataset.get_past_time_steps() -> int"},
       {"name": "get_future_time_steps", "params": [], "returns": "int", "doc": "The future time steps.", "sig": "@OpenNN.TimeSeriesDataset.get_future_time_steps() -> int"},
       {"name": "get_time_variable_index", "params": [], "returns": "int", "doc": "The time variable index.", "sig": "@OpenNN.TimeSeriesDataset.get_time_variable_index() -> int"},
       {"name": "get_multi_target", "params": [], "returns": "bool", "doc": "The multi target.", "sig": "@OpenNN.TimeSeriesDataset.get_multi_target() -> bool"},
-      {"name": "get_data", "params": [{"name": "sample_role", "type": "str", "optional": false}, {"name": "feature_role", "type": "str", "optional": false}], "returns": "list", "doc": "The data.", "sig": "@OpenNN.TimeSeriesDataset.get_data(str, str) -> list"},
+      {"name": "get_data", "params": [{"name": "sample_role", "type": "SampleRole", "optional": false}, {"name": "feature_role", "type": "VariableRole", "optional": false}], "returns": "list", "doc": "The data.", "sig": "@OpenNN.TimeSeriesDataset.get_data(SampleRole, VariableRole) -> list"},
       {"name": "set_past_time_steps", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the past time steps.", "sig": "@OpenNN.TimeSeriesDataset.set_past_time_steps(int) -> None"},
       {"name": "set_future_time_steps", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the future time steps.", "sig": "@OpenNN.TimeSeriesDataset.set_future_time_steps(int) -> None"},
       {"name": "set_time_variable_index", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the time variable index.", "sig": "@OpenNN.TimeSeriesDataset.set_time_variable_index(int) -> None"},
@@ -305,7 +336,9 @@
       {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.TimeSeriesDataset.print() -> None"},
       {"name": "read_csv", "params": [], "returns": "None", "doc": "Read csv.", "sig": "@OpenNN.TimeSeriesDataset.read_csv() -> None"},
       {"name": "impute_missing_values_unuse", "params": [], "returns": "None", "doc": "Fill in missing values: missing values unuse.", "sig": "@OpenNN.TimeSeriesDataset.impute_missing_values_unuse() -> None"},
-      {"name": "impute_missing_values_interpolate", "params": [], "returns": "None", "doc": "Fill in missing values: missing values interpolate.", "sig": "@OpenNN.TimeSeriesDataset.impute_missing_values_interpolate() -> None"}]},
+      {"name": "impute_missing_values_interpolate", "params": [], "returns": "None", "doc": "Fill in missing values: missing values interpolate.", "sig": "@OpenNN.TimeSeriesDataset.impute_missing_values_interpolate() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "NeuralNetwork", "doc": "A network of layers. Build it with add_layer, or use one of the ready-made networks (ApproximationNetwork, ClassificationNetwork, ...).", "parent": null, "resource": true, "constructor": {"name": "NeuralNetwork", "params": [{"name": "text", "type": "str", "optional": true}], "returns": "NeuralNetwork", "doc": "A new NeuralNetwork.", "sig": "@OpenNN.NeuralNetwork(str?) -> NeuralNetwork"}, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.NeuralNetwork.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.NeuralNetwork.closed() -> bool"},
@@ -365,22 +398,40 @@
       {"name": "get_layer_labels", "params": [], "returns": "list[str]", "doc": "The layer labels.", "sig": "@OpenNN.NeuralNetwork.get_layer_labels() -> list[str]"},
       {"name": "get_names_string", "params": [], "returns": "list[str]", "doc": "The names string.", "sig": "@OpenNN.NeuralNetwork.get_names_string() -> list[str]"},
       {"name": "save_outputs", "params": [{"name": "matrix", "type": "list[list[float]] | list", "optional": false}, {"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Save the outputs.", "sig": "@OpenNN.NeuralNetwork.save_outputs(list[list[float]] | list, str) -> None"},
-      {"name": "get_expression", "params": [], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.NeuralNetwork.get_expression() -> str"}]},
+      {"name": "get_expression", "params": [], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.NeuralNetwork.get_expression() -> str"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "ApproximationNetwork", "doc": "A network for regression: scaling, dense layers, unscaling and bounding. Arguments: input shape, list of hidden layer sizes, output shape.", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "ApproximationNetwork", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "complexity_dimensions", "type": "list[int]", "optional": false}, {"name": "output_shape", "type": "list[int]", "optional": false}], "returns": "ApproximationNetwork", "doc": "A new ApproximationNetwork.", "sig": "@OpenNN.ApproximationNetwork(list[int], list[int], list[int]) -> ApproximationNetwork"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "ClassificationNetwork", "doc": "A network for classification: scaling and dense layers ending in a probability for each class.", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "ClassificationNetwork", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "complexity_dimensions", "type": "list[int]", "optional": false}, {"name": "output_shape", "type": "list[int]", "optional": false}], "returns": "ClassificationNetwork", "doc": "A new ClassificationNetwork.", "sig": "@OpenNN.ClassificationNetwork(list[int], list[int], list[int]) -> ClassificationNetwork"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "ForecastingNetwork", "doc": "A network for time series: a recurrent layer reading past time steps.", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "ForecastingNetwork", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "complexity_dimensions", "type": "list[int]", "optional": false}, {"name": "output_shape", "type": "list[int]", "optional": false}], "returns": "ForecastingNetwork", "doc": "A new ForecastingNetwork.", "sig": "@OpenNN.ForecastingNetwork(list[int], list[int], list[int]) -> ForecastingNetwork"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "AutoAssociationNetwork", "doc": "A network that learns to reproduce its inputs through a narrow middle layer (for anomaly detection).", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "AutoAssociationNetwork", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "complexity_dimensions", "type": "list[int]", "optional": false}, {"name": "output_shape", "type": "list[int]", "optional": false}], "returns": "AutoAssociationNetwork", "doc": "A new AutoAssociationNetwork.", "sig": "@OpenNN.AutoAssociationNetwork(list[int], list[int], list[int]) -> AutoAssociationNetwork"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "ImageClassificationNetwork", "doc": "A convolutional network for images: convolution, pooling, flattening and dense layers.", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "ImageClassificationNetwork", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "complexity_dimensions", "type": "list[int]", "optional": false}, {"name": "output_shape", "type": "list[int]", "optional": false}], "returns": "ImageClassificationNetwork", "doc": "A new ImageClassificationNetwork.", "sig": "@OpenNN.ImageClassificationNetwork(list[int], list[int], list[int]) -> ImageClassificationNetwork"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "SimpleResNet", "doc": "A small residual convolutional network for images.", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "SimpleResNet", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "blocks_per_stage", "type": "list[int]", "optional": false}, {"name": "initial_filters", "type": "list[int]", "optional": false}, {"name": "output_shape", "type": "list[int]", "optional": false}], "returns": "SimpleResNet", "doc": "A new SimpleResNet.", "sig": "@OpenNN.SimpleResNet(list[int], list[int], list[int], list[int]) -> SimpleResNet"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "VGG16", "doc": "The VGG16 convolutional network for images.", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "VGG16", "params": [{"name": "input_shape", "type": "list[int] | str", "optional": false}, {"name": "target_shape", "type": "list[int]", "optional": true}], "returns": "VGG16", "doc": "A new VGG16.", "sig": "@OpenNN.VGG16(list[int] | str, list[int]?) -> VGG16"}, "methods": [
-      {"name": "set", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "target_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.VGG16.set(list[int], list[int]) -> None"}]},
+      {"name": "set", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "target_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.VGG16.set(list[int], list[int]) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "TextClassificationNetwork", "doc": "A network for text classification: embedding, attention and dense layers.", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "TextClassificationNetwork", "params": [{"name": "input_shape", "type": "list[int]", "optional": false}, {"name": "complexity_dimensions", "type": "list[int]", "optional": false}, {"name": "output_shape", "type": "list[int]", "optional": false}], "returns": "TextClassificationNetwork", "doc": "A new TextClassificationNetwork.", "sig": "@OpenNN.TextClassificationNetwork(list[int], list[int], list[int]) -> TextClassificationNetwork"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "Transformer", "doc": "An encoder-decoder transformer for sequence to sequence tasks such as translation.", "parent": "NeuralNetwork", "resource": true, "constructor": {"name": "Transformer", "params": [{"name": "n", "type": "int", "optional": true}, {"name": "n2", "type": "int", "optional": true}, {"name": "n3", "type": "int", "optional": true}, {"name": "n4", "type": "int", "optional": true}, {"name": "n5", "type": "int", "optional": true}, {"name": "n6", "type": "int", "optional": true}, {"name": "n7", "type": "int", "optional": true}, {"name": "n8", "type": "int", "optional": true}], "returns": "Transformer", "doc": "A new Transformer.", "sig": "@OpenNN.Transformer(int?, int?, int?, int?, int?, int?, int?, int?) -> Transformer"}, "methods": [
       {"name": "set", "params": [{"name": "n", "type": "int", "optional": true}, {"name": "n2", "type": "int", "optional": true}, {"name": "n3", "type": "int", "optional": true}, {"name": "n4", "type": "int", "optional": true}, {"name": "n5", "type": "int", "optional": true}, {"name": "n6", "type": "int", "optional": true}, {"name": "n7", "type": "int", "optional": true}, {"name": "n8", "type": "int", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Transformer.set(int?, int?, int?, int?, int?, int?, int?, int?) -> None"},
@@ -391,7 +442,9 @@
       {"name": "set_dropout_rate", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the dropout rate.", "sig": "@OpenNN.Transformer.set_dropout_rate(float) -> None"},
       {"name": "set_input_vocabulary", "params": [{"name": "names", "type": "list[str]", "optional": false}], "returns": "None", "doc": "Set the input vocabulary.", "sig": "@OpenNN.Transformer.set_input_vocabulary(list[str]) -> None"},
       {"name": "set_output_vocabulary", "params": [{"name": "names", "type": "list[str]", "optional": false}], "returns": "None", "doc": "Set the output vocabulary.", "sig": "@OpenNN.Transformer.set_output_vocabulary(list[str]) -> None"},
-      {"name": "calculate_outputs", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "str", "doc": "Calculate the outputs.", "sig": "@OpenNN.Transformer.calculate_outputs(str) -> str"}]},
+      {"name": "calculate_outputs", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "str", "doc": "Calculate the outputs.", "sig": "@OpenNN.Transformer.calculate_outputs(str) -> str"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Layer", "doc": "One layer of a network. A layer made in y-- belongs to the network after add_layer.", "parent": null, "resource": true, "constructor": null, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.Layer.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.Layer.closed() -> bool"},
@@ -414,20 +467,26 @@
       {"name": "get_default_feature_names", "params": [], "returns": "list[str]", "doc": "The default feature names.", "sig": "@OpenNN.Layer.get_default_feature_names() -> list[str]"},
       {"name": "get_default_output_names", "params": [], "returns": "list[str]", "doc": "The default output names.", "sig": "@OpenNN.Layer.get_default_output_names() -> list[str]"},
       {"name": "get_is_trainable", "params": [], "returns": "bool", "doc": "The is trainable.", "sig": "@OpenNN.Layer.get_is_trainable() -> bool"},
-      {"name": "get_is_first_layer", "params": [], "returns": "bool", "doc": "The is first layer.", "sig": "@OpenNN.Layer.get_is_first_layer() -> bool"}]},
+      {"name": "get_is_first_layer", "params": [], "returns": "bool", "doc": "The is first layer.", "sig": "@OpenNN.Layer.get_is_first_layer() -> bool"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Addition3d", "doc": "An OpenNN opennn::Addition<3>.", "parent": "Layer", "resource": true, "constructor": {"name": "Addition3d", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}, {"name": "new_name", "type": "str", "optional": true}], "returns": "Addition3d", "doc": "A new Addition3d.", "sig": "@OpenNN.Addition3d(list[int]?, str?) -> Addition3d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Addition3d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Addition3d.get_output_shape() -> list[int]"},
-      {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}, {"name": "new_label", "type": "str", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Addition3d.set(list[int], str) -> None"}]},
+      {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}, {"name": "new_label", "type": "str", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Addition3d.set(list[int], str) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Addition4d", "doc": "An OpenNN opennn::Addition<4>.", "parent": "Layer", "resource": true, "constructor": {"name": "Addition4d", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}, {"name": "new_name", "type": "str", "optional": true}], "returns": "Addition4d", "doc": "A new Addition4d.", "sig": "@OpenNN.Addition4d(list[int]?, str?) -> Addition4d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Addition4d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Addition4d.get_output_shape() -> list[int]"},
-      {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}, {"name": "new_label", "type": "str", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Addition4d.set(list[int], str) -> None"}]},
+      {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}, {"name": "new_label", "type": "str", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Addition4d.set(list[int], str) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Bounding", "doc": "An OpenNN opennn::Bounding.", "parent": "Layer", "resource": true, "constructor": {"name": "Bounding", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "Bounding", "doc": "A new Bounding.", "sig": "@OpenNN.Bounding(list[int]?, str?) -> Bounding"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Bounding.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Bounding.get_output_shape() -> list[int]"},
-      {"name": "get_bounding_method", "params": [], "returns": "str", "doc": "The bounding method.", "sig": "@OpenNN.Bounding.get_bounding_method() -> str"},
-      {"name": "get_bounding_method_string", "params": [], "returns": "str", "doc": "The bounding method string.", "sig": "@OpenNN.Bounding.get_bounding_method_string() -> str"},
+      {"name": "get_bounding_method", "params": [], "returns": "BoundingMethod", "doc": "The bounding method.", "sig": "@OpenNN.Bounding.get_bounding_method() -> BoundingMethod"},
+      {"name": "get_bounding_method_string", "params": [], "returns": "BoundingMethod", "doc": "The bounding method string.", "sig": "@OpenNN.Bounding.get_bounding_method_string() -> BoundingMethod"},
       {"name": "get_lower_bounds", "params": [], "returns": "list[float]", "doc": "The lower bounds.", "sig": "@OpenNN.Bounding.get_lower_bounds() -> list[float]"},
       {"name": "get_lower_bound", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "float", "doc": "The lower bound.", "sig": "@OpenNN.Bounding.get_lower_bound(int) -> float"},
       {"name": "get_upper_bounds", "params": [], "returns": "list[float]", "doc": "The upper bounds.", "sig": "@OpenNN.Bounding.get_upper_bounds() -> list[float]"},
@@ -435,23 +494,25 @@
       {"name": "set", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Bounding.set(list[int]?, str?) -> None"},
       {"name": "set_input_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Bounding.set_input_shape(list[int]) -> None"},
       {"name": "set_output_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the output shape.", "sig": "@OpenNN.Bounding.set_output_shape(list[int]) -> None"},
-      {"name": "set_bounding_method", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the bounding method.", "sig": "@OpenNN.Bounding.set_bounding_method(str) -> None"},
+      {"name": "set_bounding_method", "params": [{"name": "bounding_method", "type": "BoundingMethod", "optional": false}], "returns": "None", "doc": "Set the bounding method.", "sig": "@OpenNN.Bounding.set_bounding_method(BoundingMethod) -> None"},
       {"name": "set_lower_bounds", "params": [{"name": "values", "type": "list[float]", "optional": false}], "returns": "None", "doc": "Set the lower bounds.", "sig": "@OpenNN.Bounding.set_lower_bounds(list[float]) -> None"},
       {"name": "set_lower_bound", "params": [{"name": "n", "type": "int", "optional": false}, {"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the lower bound.", "sig": "@OpenNN.Bounding.set_lower_bound(int, float) -> None"},
       {"name": "set_upper_bounds", "params": [{"name": "values", "type": "list[float]", "optional": false}], "returns": "None", "doc": "Set the upper bounds.", "sig": "@OpenNN.Bounding.set_upper_bounds(list[float]) -> None"},
       {"name": "set_upper_bound", "params": [{"name": "n", "type": "int", "optional": false}, {"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the upper bound.", "sig": "@OpenNN.Bounding.set_upper_bound(int, float) -> None"},
       {"name": "get_expression", "params": [{"name": "names", "type": "list[str]", "optional": true}, {"name": "names2", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Bounding.get_expression(list[str]?, list[str]?) -> str"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Bounding.print() -> None"}]},
-    {"name": "Convolutional", "doc": "An OpenNN opennn::Convolutional.", "parent": "Layer", "resource": true, "constructor": {"name": "Convolutional", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}, {"name": "indices3", "type": "list[int]", "optional": true}, {"name": "text2", "type": "str", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "text3", "type": "str", "optional": true}], "returns": "Convolutional", "doc": "A new Convolutional.", "sig": "@OpenNN.Convolutional(list[int]?, list[int]?, str?, list[int]?, str?, bool?, str?) -> Convolutional"}, "methods": [
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Bounding.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
+    {"name": "Convolutional", "doc": "An OpenNN opennn::Convolutional.", "parent": "Layer", "resource": true, "constructor": {"name": "Convolutional", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}, {"name": "activation_function", "type": "ActivationFunction", "optional": true}, {"name": "indices3", "type": "list[int]", "optional": true}, {"name": "convolution_type", "type": "ConvolutionType", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "Convolutional", "doc": "A new Convolutional.", "sig": "@OpenNN.Convolutional(list[int]?, list[int]?, ActivationFunction?, list[int]?, ConvolutionType?, bool?, str?) -> Convolutional"}, "methods": [
       {"name": "get_batch_normalization", "params": [], "returns": "bool", "doc": "The batch normalization.", "sig": "@OpenNN.Convolutional.get_batch_normalization() -> bool"},
-      {"name": "get_activation_function", "params": [], "returns": "str", "doc": "The activation function.", "sig": "@OpenNN.Convolutional.get_activation_function() -> str"},
+      {"name": "get_activation_function", "params": [], "returns": "ActivationFunction", "doc": "The activation function.", "sig": "@OpenNN.Convolutional.get_activation_function() -> ActivationFunction"},
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Convolutional.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Convolutional.get_output_shape() -> list[int]"},
       {"name": "get_padding", "params": [], "returns": "list", "doc": "The padding.", "sig": "@OpenNN.Convolutional.get_padding() -> list"},
       {"name": "get_paddings", "params": [], "returns": "list", "doc": "The paddings.", "sig": "@OpenNN.Convolutional.get_paddings() -> list"},
       {"name": "get_output_height", "params": [], "returns": "int", "doc": "The output height.", "sig": "@OpenNN.Convolutional.get_output_height() -> int"},
       {"name": "get_output_width", "params": [], "returns": "int", "doc": "The output width.", "sig": "@OpenNN.Convolutional.get_output_width() -> int"},
-      {"name": "get_convolution_type", "params": [], "returns": "str", "doc": "The convolution type.", "sig": "@OpenNN.Convolutional.get_convolution_type() -> str"},
+      {"name": "get_convolution_type", "params": [], "returns": "ConvolutionType", "doc": "The convolution type.", "sig": "@OpenNN.Convolutional.get_convolution_type() -> ConvolutionType"},
       {"name": "get_column_stride", "params": [], "returns": "int", "doc": "The column stride.", "sig": "@OpenNN.Convolutional.get_column_stride() -> int"},
       {"name": "get_row_stride", "params": [], "returns": "int", "doc": "The row stride.", "sig": "@OpenNN.Convolutional.get_row_stride() -> int"},
       {"name": "get_kernel_height", "params": [], "returns": "int", "doc": "The kernel height.", "sig": "@OpenNN.Convolutional.get_kernel_height() -> int"},
@@ -463,17 +524,19 @@
       {"name": "get_input_channels", "params": [], "returns": "int", "doc": "The input channels.", "sig": "@OpenNN.Convolutional.get_input_channels() -> int"},
       {"name": "get_input_height", "params": [], "returns": "int", "doc": "The input height.", "sig": "@OpenNN.Convolutional.get_input_height() -> int"},
       {"name": "get_input_width", "params": [], "returns": "int", "doc": "The input width.", "sig": "@OpenNN.Convolutional.get_input_width() -> int"},
-      {"name": "set", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}, {"name": "indices3", "type": "list[int]", "optional": true}, {"name": "text2", "type": "str", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "text3", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Convolutional.set(list[int]?, list[int]?, str?, list[int]?, str?, bool?, str?) -> None"},
-      {"name": "set_activation_function", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the activation function.", "sig": "@OpenNN.Convolutional.set_activation_function(str) -> None"},
+      {"name": "set", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}, {"name": "activation_function", "type": "ActivationFunction", "optional": true}, {"name": "indices3", "type": "list[int]", "optional": true}, {"name": "convolution_type", "type": "ConvolutionType", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Convolutional.set(list[int]?, list[int]?, ActivationFunction?, list[int]?, ConvolutionType?, bool?, str?) -> None"},
+      {"name": "set_activation_function", "params": [{"name": "activation_function", "type": "ActivationFunction", "optional": false}], "returns": "None", "doc": "Set the activation function.", "sig": "@OpenNN.Convolutional.set_activation_function(ActivationFunction) -> None"},
       {"name": "set_batch_normalization", "params": [{"name": "flag", "type": "bool", "optional": false}], "returns": "None", "doc": "Set the batch normalization.", "sig": "@OpenNN.Convolutional.set_batch_normalization(bool) -> None"},
-      {"name": "set_convolution_type", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the convolution type.", "sig": "@OpenNN.Convolutional.set_convolution_type(str) -> None"},
+      {"name": "set_convolution_type", "params": [{"name": "convolution_type", "type": "ConvolutionType", "optional": false}], "returns": "None", "doc": "Set the convolution type.", "sig": "@OpenNN.Convolutional.set_convolution_type(ConvolutionType) -> None"},
       {"name": "set_row_stride", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the row stride.", "sig": "@OpenNN.Convolutional.set_row_stride(int) -> None"},
       {"name": "set_column_stride", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the column stride.", "sig": "@OpenNN.Convolutional.set_column_stride(int) -> None"},
       {"name": "set_input_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Convolutional.set_input_shape(list[int]) -> None"},
       {"name": "set_parameters_glorot", "params": [], "returns": "None", "doc": "Set the parameters glorot.", "sig": "@OpenNN.Convolutional.set_parameters_glorot() -> None"},
       {"name": "set_parameters_random", "params": [], "returns": "None", "doc": "Set the parameters random.", "sig": "@OpenNN.Convolutional.set_parameters_random() -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Convolutional.print() -> None"}]},
-    {"name": "Dense2d", "doc": "An OpenNN opennn::Dense<2>.", "parent": "Layer", "resource": true, "constructor": {"name": "Dense2d", "params": [{"name": "new_input_shape", "type": "list[int] | int", "optional": true}, {"name": "new_output_shape", "type": "list[int] | int", "optional": true}, {"name": "new_activation_function", "type": "str | int", "optional": true}, {"name": "new_batch_normalization", "type": "bool | str", "optional": true}, {"name": "new_label", "type": "str", "optional": true}], "returns": "Dense2d", "doc": "A new Dense2d.", "sig": "@OpenNN.Dense2d(list[int] | int?, list[int] | int?, str | int?, bool | str?, str?) -> Dense2d"}, "methods": [
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Convolutional.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
+    {"name": "Dense2d", "doc": "An OpenNN opennn::Dense<2>.", "parent": "Layer", "resource": true, "constructor": {"name": "Dense2d", "params": [{"name": "new_input_shape", "type": "list[int] | int", "optional": true}, {"name": "new_output_shape", "type": "list[int] | int", "optional": true}, {"name": "new_activation_function", "type": "ActivationFunction | int", "optional": true}, {"name": "new_batch_normalization", "type": "bool | ActivationFunction", "optional": true}, {"name": "new_label", "type": "str", "optional": true}], "returns": "Dense2d", "doc": "A new Dense2d.", "sig": "@OpenNN.Dense2d(list[int] | int?, list[int] | int?, ActivationFunction | int?, bool | ActivationFunction?, str?) -> Dense2d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Dense2d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Dense2d.get_output_shape() -> list[int]"},
       {"name": "get_input_features_number", "params": [], "returns": "int", "doc": "The input features number.", "sig": "@OpenNN.Dense2d.get_input_features_number() -> int"},
@@ -484,18 +547,20 @@
       {"name": "get_batch_output_shape", "params": [{"name": "batch_size", "type": "int", "optional": false}], "returns": "list[int]", "doc": "The batch output shape.", "sig": "@OpenNN.Dense2d.get_batch_output_shape(int) -> list[int]"},
       {"name": "get_dropout_rate", "params": [], "returns": "float", "doc": "The dropout rate.", "sig": "@OpenNN.Dense2d.get_dropout_rate() -> float"},
       {"name": "get_batch_normalization", "params": [], "returns": "bool", "doc": "The batch normalization.", "sig": "@OpenNN.Dense2d.get_batch_normalization() -> bool"},
-      {"name": "get_activation_function", "params": [], "returns": "str", "doc": "The activation function.", "sig": "@OpenNN.Dense2d.get_activation_function() -> str"},
-      {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}, {"name": "new_output_shape", "type": "list[int]", "optional": true}, {"name": "new_activation_function", "type": "str", "optional": true}, {"name": "new_batch_normalization", "type": "bool", "optional": true}, {"name": "new_label", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Dense2d.set(list[int]?, list[int]?, str?, bool?, str?) -> None"},
+      {"name": "get_activation_function", "params": [], "returns": "ActivationFunction", "doc": "The activation function.", "sig": "@OpenNN.Dense2d.get_activation_function() -> ActivationFunction"},
+      {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}, {"name": "new_output_shape", "type": "list[int]", "optional": true}, {"name": "new_activation_function", "type": "ActivationFunction", "optional": true}, {"name": "new_batch_normalization", "type": "bool", "optional": true}, {"name": "new_label", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Dense2d.set(list[int]?, list[int]?, ActivationFunction?, bool?, str?) -> None"},
       {"name": "set_parameters_glorot", "params": [], "returns": "None", "doc": "Set the parameters glorot.", "sig": "@OpenNN.Dense2d.set_parameters_glorot() -> None"},
       {"name": "set_parameters_random", "params": [], "returns": "None", "doc": "Set the parameters random.", "sig": "@OpenNN.Dense2d.set_parameters_random() -> None"},
       {"name": "set_input_shape", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Dense2d.set_input_shape(list[int]) -> None"},
       {"name": "set_output_shape", "params": [{"name": "new_output_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the output shape.", "sig": "@OpenNN.Dense2d.set_output_shape(list[int]) -> None"},
-      {"name": "set_activation_function", "params": [{"name": "new_activation_function", "type": "str", "optional": false}], "returns": "None", "doc": "Set the activation function.", "sig": "@OpenNN.Dense2d.set_activation_function(str) -> None"},
+      {"name": "set_activation_function", "params": [{"name": "new_activation_function", "type": "ActivationFunction", "optional": false}], "returns": "None", "doc": "Set the activation function.", "sig": "@OpenNN.Dense2d.set_activation_function(ActivationFunction) -> None"},
       {"name": "set_dropout_rate", "params": [{"name": "new_dropout_rate", "type": "float", "optional": false}], "returns": "None", "doc": "Set the dropout rate.", "sig": "@OpenNN.Dense2d.set_dropout_rate(float) -> None"},
       {"name": "set_batch_normalization", "params": [{"name": "new_batch_normalization", "type": "bool", "optional": false}], "returns": "None", "doc": "Set the batch normalization.", "sig": "@OpenNN.Dense2d.set_batch_normalization(bool) -> None"},
       {"name": "get_expression", "params": [{"name": "new_input_names", "type": "list[str]", "optional": true}, {"name": "new_output_names", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Dense2d.get_expression(list[str]?, list[str]?) -> str"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Dense2d.print() -> None"}]},
-    {"name": "Dense3d", "doc": "An OpenNN opennn::Dense<3>.", "parent": "Layer", "resource": true, "constructor": {"name": "Dense3d", "params": [{"name": "new_input_shape", "type": "list[int] | int", "optional": true}, {"name": "new_output_shape", "type": "list[int] | int", "optional": true}, {"name": "new_activation_function", "type": "str | int", "optional": true}, {"name": "new_batch_normalization", "type": "bool | str", "optional": true}, {"name": "new_label", "type": "str", "optional": true}], "returns": "Dense3d", "doc": "A new Dense3d.", "sig": "@OpenNN.Dense3d(list[int] | int?, list[int] | int?, str | int?, bool | str?, str?) -> Dense3d"}, "methods": [
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Dense2d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
+    {"name": "Dense3d", "doc": "An OpenNN opennn::Dense<3>.", "parent": "Layer", "resource": true, "constructor": {"name": "Dense3d", "params": [{"name": "new_input_shape", "type": "list[int] | int", "optional": true}, {"name": "new_output_shape", "type": "list[int] | int", "optional": true}, {"name": "new_activation_function", "type": "ActivationFunction | int", "optional": true}, {"name": "new_batch_normalization", "type": "bool | ActivationFunction", "optional": true}, {"name": "new_label", "type": "str", "optional": true}], "returns": "Dense3d", "doc": "A new Dense3d.", "sig": "@OpenNN.Dense3d(list[int] | int?, list[int] | int?, ActivationFunction | int?, bool | ActivationFunction?, str?) -> Dense3d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Dense3d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Dense3d.get_output_shape() -> list[int]"},
       {"name": "get_input_features_number", "params": [], "returns": "int", "doc": "The input features number.", "sig": "@OpenNN.Dense3d.get_input_features_number() -> int"},
@@ -506,17 +571,19 @@
       {"name": "get_batch_output_shape", "params": [{"name": "batch_size", "type": "int", "optional": false}], "returns": "list[int]", "doc": "The batch output shape.", "sig": "@OpenNN.Dense3d.get_batch_output_shape(int) -> list[int]"},
       {"name": "get_dropout_rate", "params": [], "returns": "float", "doc": "The dropout rate.", "sig": "@OpenNN.Dense3d.get_dropout_rate() -> float"},
       {"name": "get_batch_normalization", "params": [], "returns": "bool", "doc": "The batch normalization.", "sig": "@OpenNN.Dense3d.get_batch_normalization() -> bool"},
-      {"name": "get_activation_function", "params": [], "returns": "str", "doc": "The activation function.", "sig": "@OpenNN.Dense3d.get_activation_function() -> str"},
-      {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}, {"name": "new_output_shape", "type": "list[int]", "optional": true}, {"name": "new_activation_function", "type": "str", "optional": true}, {"name": "new_batch_normalization", "type": "bool", "optional": true}, {"name": "new_label", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Dense3d.set(list[int]?, list[int]?, str?, bool?, str?) -> None"},
+      {"name": "get_activation_function", "params": [], "returns": "ActivationFunction", "doc": "The activation function.", "sig": "@OpenNN.Dense3d.get_activation_function() -> ActivationFunction"},
+      {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}, {"name": "new_output_shape", "type": "list[int]", "optional": true}, {"name": "new_activation_function", "type": "ActivationFunction", "optional": true}, {"name": "new_batch_normalization", "type": "bool", "optional": true}, {"name": "new_label", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Dense3d.set(list[int]?, list[int]?, ActivationFunction?, bool?, str?) -> None"},
       {"name": "set_parameters_glorot", "params": [], "returns": "None", "doc": "Set the parameters glorot.", "sig": "@OpenNN.Dense3d.set_parameters_glorot() -> None"},
       {"name": "set_parameters_random", "params": [], "returns": "None", "doc": "Set the parameters random.", "sig": "@OpenNN.Dense3d.set_parameters_random() -> None"},
       {"name": "set_input_shape", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Dense3d.set_input_shape(list[int]) -> None"},
       {"name": "set_output_shape", "params": [{"name": "new_output_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the output shape.", "sig": "@OpenNN.Dense3d.set_output_shape(list[int]) -> None"},
-      {"name": "set_activation_function", "params": [{"name": "new_activation_function", "type": "str", "optional": false}], "returns": "None", "doc": "Set the activation function.", "sig": "@OpenNN.Dense3d.set_activation_function(str) -> None"},
+      {"name": "set_activation_function", "params": [{"name": "new_activation_function", "type": "ActivationFunction", "optional": false}], "returns": "None", "doc": "Set the activation function.", "sig": "@OpenNN.Dense3d.set_activation_function(ActivationFunction) -> None"},
       {"name": "set_dropout_rate", "params": [{"name": "new_dropout_rate", "type": "float", "optional": false}], "returns": "None", "doc": "Set the dropout rate.", "sig": "@OpenNN.Dense3d.set_dropout_rate(float) -> None"},
       {"name": "set_batch_normalization", "params": [{"name": "new_batch_normalization", "type": "bool", "optional": false}], "returns": "None", "doc": "Set the batch normalization.", "sig": "@OpenNN.Dense3d.set_batch_normalization(bool) -> None"},
       {"name": "get_expression", "params": [{"name": "new_input_names", "type": "list[str]", "optional": true}, {"name": "new_output_names", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Dense3d.get_expression(list[str]?, list[str]?) -> str"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Dense3d.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Dense3d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Embedding", "doc": "An OpenNN opennn::Embedding.", "parent": "Layer", "resource": true, "constructor": {"name": "Embedding", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "n", "type": "int", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "Embedding", "doc": "A new Embedding.", "sig": "@OpenNN.Embedding(list[int]?, int?, str?) -> Embedding"}, "methods": [
       {"name": "get_vocabulary_size", "params": [], "returns": "int", "doc": "The vocabulary size.", "sig": "@OpenNN.Embedding.get_vocabulary_size() -> int"},
       {"name": "get_sequence_length", "params": [], "returns": "int", "doc": "The sequence length.", "sig": "@OpenNN.Embedding.get_sequence_length() -> int"},
@@ -529,7 +596,9 @@
       {"name": "set_dropout_rate", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the dropout rate.", "sig": "@OpenNN.Embedding.set_dropout_rate(float) -> None"},
       {"name": "set_parameters_random", "params": [], "returns": "None", "doc": "Set the parameters random.", "sig": "@OpenNN.Embedding.set_parameters_random() -> None"},
       {"name": "set_parameters_glorot", "params": [], "returns": "None", "doc": "Set the parameters glorot.", "sig": "@OpenNN.Embedding.set_parameters_glorot() -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Embedding.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Embedding.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Flatten2d", "doc": "An OpenNN opennn::Flatten<2>.", "parent": "Layer", "resource": true, "constructor": {"name": "Flatten2d", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "Flatten2d", "doc": "A new Flatten2d.", "sig": "@OpenNN.Flatten2d(list[int]?) -> Flatten2d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Flatten2d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Flatten2d.get_output_shape() -> list[int]"},
@@ -537,7 +606,9 @@
       {"name": "get_input_width", "params": [], "returns": "int", "doc": "The input width.", "sig": "@OpenNN.Flatten2d.get_input_width() -> int"},
       {"name": "get_input_channels", "params": [], "returns": "int", "doc": "The input channels.", "sig": "@OpenNN.Flatten2d.get_input_channels() -> int"},
       {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Flatten2d.set(list[int]) -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Flatten2d.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Flatten2d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Flatten3d", "doc": "An OpenNN opennn::Flatten<3>.", "parent": "Layer", "resource": true, "constructor": {"name": "Flatten3d", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "Flatten3d", "doc": "A new Flatten3d.", "sig": "@OpenNN.Flatten3d(list[int]?) -> Flatten3d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Flatten3d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Flatten3d.get_output_shape() -> list[int]"},
@@ -545,7 +616,9 @@
       {"name": "get_input_width", "params": [], "returns": "int", "doc": "The input width.", "sig": "@OpenNN.Flatten3d.get_input_width() -> int"},
       {"name": "get_input_channels", "params": [], "returns": "int", "doc": "The input channels.", "sig": "@OpenNN.Flatten3d.get_input_channels() -> int"},
       {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Flatten3d.set(list[int]) -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Flatten3d.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Flatten3d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Flatten4d", "doc": "An OpenNN opennn::Flatten<4>.", "parent": "Layer", "resource": true, "constructor": {"name": "Flatten4d", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "Flatten4d", "doc": "A new Flatten4d.", "sig": "@OpenNN.Flatten4d(list[int]?) -> Flatten4d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Flatten4d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Flatten4d.get_output_shape() -> list[int]"},
@@ -553,7 +626,9 @@
       {"name": "get_input_width", "params": [], "returns": "int", "doc": "The input width.", "sig": "@OpenNN.Flatten4d.get_input_width() -> int"},
       {"name": "get_input_channels", "params": [], "returns": "int", "doc": "The input channels.", "sig": "@OpenNN.Flatten4d.get_input_channels() -> int"},
       {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Flatten4d.set(list[int]) -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Flatten4d.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Flatten4d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "MultiHeadAttention", "doc": "An OpenNN opennn::MultiHeadAttention.", "parent": "Layer", "resource": true, "constructor": {"name": "MultiHeadAttention", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "n", "type": "int | list[int]", "optional": true}, {"name": "text", "type": "str | int", "optional": true}, {"name": "text2", "type": "str", "optional": true}], "returns": "MultiHeadAttention", "doc": "A new MultiHeadAttention.", "sig": "@OpenNN.MultiHeadAttention(list[int]?, int | list[int]?, str | int?, str?) -> MultiHeadAttention"}, "methods": [
       {"name": "get_query_sequence_length", "params": [], "returns": "int", "doc": "The query sequence length.", "sig": "@OpenNN.MultiHeadAttention.get_query_sequence_length() -> int"},
       {"name": "get_source_sequence_length", "params": [], "returns": "int", "doc": "The source sequence length.", "sig": "@OpenNN.MultiHeadAttention.get_source_sequence_length() -> int"},
@@ -565,7 +640,9 @@
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.MultiHeadAttention.get_output_shape() -> list[int]"},
       {"name": "set", "params": [{"name": "n", "type": "int", "optional": true}, {"name": "n2", "type": "int", "optional": true}, {"name": "n3", "type": "int", "optional": true}, {"name": "n4", "type": "int", "optional": true}, {"name": "flag", "type": "bool", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.MultiHeadAttention.set(int?, int?, int?, int?, bool?, str?) -> None"},
       {"name": "set_dropout_rate", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the dropout rate.", "sig": "@OpenNN.MultiHeadAttention.set_dropout_rate(float) -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.MultiHeadAttention.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.MultiHeadAttention.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Normalization3d", "doc": "An OpenNN opennn::Normalization3d.", "parent": "Layer", "resource": true, "constructor": {"name": "Normalization3d", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "Normalization3d", "doc": "A new Normalization3d.", "sig": "@OpenNN.Normalization3d(list[int]?, str?) -> Normalization3d"}, "methods": [
       {"name": "get_sequence_length", "params": [], "returns": "int", "doc": "The sequence length.", "sig": "@OpenNN.Normalization3d.get_sequence_length() -> int"},
       {"name": "get_embedding_dimension", "params": [], "returns": "int", "doc": "The embedding dimension.", "sig": "@OpenNN.Normalization3d.get_embedding_dimension() -> int"},
@@ -573,9 +650,11 @@
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Normalization3d.get_output_shape() -> list[int]"},
       {"name": "set", "params": [{"name": "n", "type": "int", "optional": true}, {"name": "n2", "type": "int", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Normalization3d.set(int?, int?, str?) -> None"},
       {"name": "set_parameters_random", "params": [], "returns": "None", "doc": "Set the parameters random.", "sig": "@OpenNN.Normalization3d.set_parameters_random() -> None"},
-      {"name": "set_parameters_glorot", "params": [], "returns": "None", "doc": "Set the parameters glorot.", "sig": "@OpenNN.Normalization3d.set_parameters_glorot() -> None"}]},
-    {"name": "Pooling", "doc": "An OpenNN opennn::Pooling.", "parent": "Layer", "resource": true, "constructor": {"name": "Pooling", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}, {"name": "indices3", "type": "list[int]", "optional": true}, {"name": "indices4", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}, {"name": "text2", "type": "str", "optional": true}], "returns": "Pooling", "doc": "A new Pooling.", "sig": "@OpenNN.Pooling(list[int]?, list[int]?, list[int]?, list[int]?, str?, str?) -> Pooling"}, "methods": [
-      {"name": "set", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}, {"name": "indices3", "type": "list[int]", "optional": true}, {"name": "indices4", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}, {"name": "text2", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Pooling.set(list[int]?, list[int]?, list[int]?, list[int]?, str?, str?) -> None"},
+      {"name": "set_parameters_glorot", "params": [], "returns": "None", "doc": "Set the parameters glorot.", "sig": "@OpenNN.Normalization3d.set_parameters_glorot() -> None"}], "statics": [
+      ], "constants": [
+      ]},
+    {"name": "Pooling", "doc": "An OpenNN opennn::Pooling.", "parent": "Layer", "resource": true, "constructor": {"name": "Pooling", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}, {"name": "indices3", "type": "list[int]", "optional": true}, {"name": "indices4", "type": "list[int]", "optional": true}, {"name": "pooling_method", "type": "PoolingMethod", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "Pooling", "doc": "A new Pooling.", "sig": "@OpenNN.Pooling(list[int]?, list[int]?, list[int]?, list[int]?, PoolingMethod?, str?) -> Pooling"}, "methods": [
+      {"name": "set", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}, {"name": "indices3", "type": "list[int]", "optional": true}, {"name": "indices4", "type": "list[int]", "optional": true}, {"name": "pooling_method", "type": "PoolingMethod", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Pooling.set(list[int]?, list[int]?, list[int]?, list[int]?, PoolingMethod?, str?) -> None"},
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Pooling.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Pooling.get_output_shape() -> list[int]"},
       {"name": "get_input_height", "params": [], "returns": "int", "doc": "The input height.", "sig": "@OpenNN.Pooling.get_input_height() -> int"},
@@ -589,34 +668,40 @@
       {"name": "get_column_stride", "params": [], "returns": "int", "doc": "The column stride.", "sig": "@OpenNN.Pooling.get_column_stride() -> int"},
       {"name": "get_pool_height", "params": [], "returns": "int", "doc": "The pool height.", "sig": "@OpenNN.Pooling.get_pool_height() -> int"},
       {"name": "get_pool_width", "params": [], "returns": "int", "doc": "The pool width.", "sig": "@OpenNN.Pooling.get_pool_width() -> int"},
-      {"name": "get_pooling_method", "params": [], "returns": "str", "doc": "The pooling method.", "sig": "@OpenNN.Pooling.get_pooling_method() -> str"},
+      {"name": "get_pooling_method", "params": [], "returns": "PoolingMethod", "doc": "The pooling method.", "sig": "@OpenNN.Pooling.get_pooling_method() -> PoolingMethod"},
       {"name": "set_input_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Pooling.set_input_shape(list[int]) -> None"},
       {"name": "set_padding_height", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the padding height.", "sig": "@OpenNN.Pooling.set_padding_height(int) -> None"},
       {"name": "set_padding_width", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the padding width.", "sig": "@OpenNN.Pooling.set_padding_width(int) -> None"},
       {"name": "set_row_stride", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the row stride.", "sig": "@OpenNN.Pooling.set_row_stride(int) -> None"},
       {"name": "set_column_stride", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the column stride.", "sig": "@OpenNN.Pooling.set_column_stride(int) -> None"},
       {"name": "set_pool_size", "params": [{"name": "n", "type": "int", "optional": false}, {"name": "n2", "type": "int", "optional": false}], "returns": "None", "doc": "Set the pool size.", "sig": "@OpenNN.Pooling.set_pool_size(int, int) -> None"},
-      {"name": "set_pooling_method", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the pooling method.", "sig": "@OpenNN.Pooling.set_pooling_method(str) -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Pooling.print() -> None"}]},
-    {"name": "Pooling3d", "doc": "An OpenNN opennn::Pooling3d.", "parent": "Layer", "resource": true, "constructor": {"name": "Pooling3d", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}, {"name": "text2", "type": "str", "optional": true}], "returns": "Pooling3d", "doc": "A new Pooling3d.", "sig": "@OpenNN.Pooling3d(list[int]?, str?, str?) -> Pooling3d"}, "methods": [
+      {"name": "set_pooling_method", "params": [{"name": "pooling_method", "type": "PoolingMethod", "optional": false}], "returns": "None", "doc": "Set the pooling method.", "sig": "@OpenNN.Pooling.set_pooling_method(PoolingMethod) -> None"},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Pooling.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
+    {"name": "Pooling3d", "doc": "An OpenNN opennn::Pooling3d.", "parent": "Layer", "resource": true, "constructor": {"name": "Pooling3d", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "pooling_method", "type": "PoolingMethod", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "Pooling3d", "doc": "A new Pooling3d.", "sig": "@OpenNN.Pooling3d(list[int]?, PoolingMethod?, str?) -> Pooling3d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Pooling3d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Pooling3d.get_output_shape() -> list[int]"},
-      {"name": "get_pooling_method", "params": [], "returns": "str", "doc": "The pooling method.", "sig": "@OpenNN.Pooling3d.get_pooling_method() -> str"},
+      {"name": "get_pooling_method", "params": [], "returns": "PoolingMethod", "doc": "The pooling method.", "sig": "@OpenNN.Pooling3d.get_pooling_method() -> PoolingMethod"},
       {"name": "write_pooling_method", "params": [], "returns": "str", "doc": "The pooling method, as text.", "sig": "@OpenNN.Pooling3d.write_pooling_method() -> str"},
-      {"name": "set", "params": [{"name": "indices", "type": "list[int]", "optional": false}, {"name": "text", "type": "str", "optional": false}, {"name": "text2", "type": "str", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Pooling3d.set(list[int], str, str) -> None"},
+      {"name": "set", "params": [{"name": "indices", "type": "list[int]", "optional": false}, {"name": "pooling_method", "type": "PoolingMethod", "optional": false}, {"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Pooling3d.set(list[int], PoolingMethod, str) -> None"},
       {"name": "set_input_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Pooling3d.set_input_shape(list[int]) -> None"},
-      {"name": "set_pooling_method", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the pooling method.", "sig": "@OpenNN.Pooling3d.set_pooling_method(str) -> None"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Pooling3d.print() -> None"}]},
+      {"name": "set_pooling_method", "params": [{"name": "pooling_method", "type": "PoolingMethod", "optional": false}], "returns": "None", "doc": "Set the pooling method.", "sig": "@OpenNN.Pooling3d.set_pooling_method(PoolingMethod) -> None"},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Pooling3d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Recurrent", "doc": "An OpenNN opennn::Recurrent.", "parent": "Layer", "resource": true, "constructor": {"name": "Recurrent", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}], "returns": "Recurrent", "doc": "A new Recurrent.", "sig": "@OpenNN.Recurrent(list[int]?, list[int]?) -> Recurrent"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Recurrent.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Recurrent.get_output_shape() -> list[int]"},
-      {"name": "get_activation_function", "params": [], "returns": "str", "doc": "The activation function.", "sig": "@OpenNN.Recurrent.get_activation_function() -> str"},
+      {"name": "get_activation_function", "params": [], "returns": "ActivationFunction", "doc": "The activation function.", "sig": "@OpenNN.Recurrent.get_activation_function() -> ActivationFunction"},
       {"name": "set", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "indices2", "type": "list[int]", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Recurrent.set(list[int]?, list[int]?) -> None"},
       {"name": "set_input_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Recurrent.set_input_shape(list[int]) -> None"},
       {"name": "set_output_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the output shape.", "sig": "@OpenNN.Recurrent.set_output_shape(list[int]) -> None"},
-      {"name": "set_activation_function", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the activation function.", "sig": "@OpenNN.Recurrent.set_activation_function(str) -> None"},
+      {"name": "set_activation_function", "params": [{"name": "activation_function", "type": "ActivationFunction", "optional": false}], "returns": "None", "doc": "Set the activation function.", "sig": "@OpenNN.Recurrent.set_activation_function(ActivationFunction) -> None"},
       {"name": "get_expression", "params": [{"name": "names", "type": "list[str]", "optional": true}, {"name": "names2", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Recurrent.get_expression(list[str]?, list[str]?) -> str"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Recurrent.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Recurrent.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Scaling2d", "doc": "An OpenNN opennn::Scaling<2>.", "parent": "Layer", "resource": true, "constructor": {"name": "Scaling2d", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "Scaling2d", "doc": "A new Scaling2d.", "sig": "@OpenNN.Scaling2d(list[int]?) -> Scaling2d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Scaling2d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Scaling2d.get_output_shape() -> list[int]"},
@@ -625,19 +710,21 @@
       {"name": "get_maximums", "params": [], "returns": "list[float]", "doc": "The maximums.", "sig": "@OpenNN.Scaling2d.get_maximums() -> list[float]"},
       {"name": "get_means", "params": [], "returns": "list[float]", "doc": "The means.", "sig": "@OpenNN.Scaling2d.get_means() -> list[float]"},
       {"name": "get_standard_deviations", "params": [], "returns": "list[float]", "doc": "The standard deviations.", "sig": "@OpenNN.Scaling2d.get_standard_deviations() -> list[float]"},
-      {"name": "get_scalers", "params": [], "returns": "list[str]", "doc": "The scalers.", "sig": "@OpenNN.Scaling2d.get_scalers() -> list[str]"},
+      {"name": "get_scalers", "params": [], "returns": "list[Scaler]", "doc": "The scalers.", "sig": "@OpenNN.Scaling2d.get_scalers() -> list[Scaler]"},
       {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Scaling2d.set(list[int]?) -> None"},
       {"name": "set_input_shape", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Scaling2d.set_input_shape(list[int]) -> None"},
       {"name": "set_output_shape", "params": [{"name": "new_output_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the output shape.", "sig": "@OpenNN.Scaling2d.set_output_shape(list[int]) -> None"},
       {"name": "set_descriptives", "params": [{"name": "new_descriptives", "type": "list", "optional": false}], "returns": "None", "doc": "Set the descriptives.", "sig": "@OpenNN.Scaling2d.set_descriptives(list) -> None"},
       {"name": "set_min_max_range", "params": [{"name": "min", "type": "float", "optional": false}, {"name": "max", "type": "float", "optional": false}], "returns": "None", "doc": "Set the min max range.", "sig": "@OpenNN.Scaling2d.set_min_max_range(float, float) -> None"},
-      {"name": "set_scalers", "params": [{"name": "new_scalers", "type": "list[str] | str", "optional": false}], "returns": "None", "doc": "Set the scalers.", "sig": "@OpenNN.Scaling2d.set_scalers(list[str] | str) -> None"},
+      {"name": "set_scalers", "params": [{"name": "new_scalers", "type": "list[Scaler] | Scaler", "optional": false}], "returns": "None", "doc": "Set the scalers.", "sig": "@OpenNN.Scaling2d.set_scalers(list[Scaler] | Scaler) -> None"},
       {"name": "write_no_scaling_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The no scaling expression, as text.", "sig": "@OpenNN.Scaling2d.write_no_scaling_expression(list[str], list[str]) -> str"},
       {"name": "write_minimum_maximum_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The minimum maximum expression, as text.", "sig": "@OpenNN.Scaling2d.write_minimum_maximum_expression(list[str], list[str]) -> str"},
       {"name": "write_mean_standard_deviation_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The mean standard deviation expression, as text.", "sig": "@OpenNN.Scaling2d.write_mean_standard_deviation_expression(list[str], list[str]) -> str"},
       {"name": "write_standard_deviation_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The standard deviation expression, as text.", "sig": "@OpenNN.Scaling2d.write_standard_deviation_expression(list[str], list[str]) -> str"},
       {"name": "get_expression", "params": [{"name": "new_input_names", "type": "list[str]", "optional": true}, {"name": "names", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Scaling2d.get_expression(list[str]?, list[str]?) -> str"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Scaling2d.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Scaling2d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Scaling3d", "doc": "An OpenNN opennn::Scaling<3>.", "parent": "Layer", "resource": true, "constructor": {"name": "Scaling3d", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "Scaling3d", "doc": "A new Scaling3d.", "sig": "@OpenNN.Scaling3d(list[int]?) -> Scaling3d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Scaling3d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Scaling3d.get_output_shape() -> list[int]"},
@@ -646,19 +733,21 @@
       {"name": "get_maximums", "params": [], "returns": "list[float]", "doc": "The maximums.", "sig": "@OpenNN.Scaling3d.get_maximums() -> list[float]"},
       {"name": "get_means", "params": [], "returns": "list[float]", "doc": "The means.", "sig": "@OpenNN.Scaling3d.get_means() -> list[float]"},
       {"name": "get_standard_deviations", "params": [], "returns": "list[float]", "doc": "The standard deviations.", "sig": "@OpenNN.Scaling3d.get_standard_deviations() -> list[float]"},
-      {"name": "get_scalers", "params": [], "returns": "list[str]", "doc": "The scalers.", "sig": "@OpenNN.Scaling3d.get_scalers() -> list[str]"},
+      {"name": "get_scalers", "params": [], "returns": "list[Scaler]", "doc": "The scalers.", "sig": "@OpenNN.Scaling3d.get_scalers() -> list[Scaler]"},
       {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Scaling3d.set(list[int]?) -> None"},
       {"name": "set_input_shape", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Scaling3d.set_input_shape(list[int]) -> None"},
       {"name": "set_output_shape", "params": [{"name": "new_output_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the output shape.", "sig": "@OpenNN.Scaling3d.set_output_shape(list[int]) -> None"},
       {"name": "set_descriptives", "params": [{"name": "new_descriptives", "type": "list", "optional": false}], "returns": "None", "doc": "Set the descriptives.", "sig": "@OpenNN.Scaling3d.set_descriptives(list) -> None"},
       {"name": "set_min_max_range", "params": [{"name": "min", "type": "float", "optional": false}, {"name": "max", "type": "float", "optional": false}], "returns": "None", "doc": "Set the min max range.", "sig": "@OpenNN.Scaling3d.set_min_max_range(float, float) -> None"},
-      {"name": "set_scalers", "params": [{"name": "new_scalers", "type": "list[str] | str", "optional": false}], "returns": "None", "doc": "Set the scalers.", "sig": "@OpenNN.Scaling3d.set_scalers(list[str] | str) -> None"},
+      {"name": "set_scalers", "params": [{"name": "new_scalers", "type": "list[Scaler] | Scaler", "optional": false}], "returns": "None", "doc": "Set the scalers.", "sig": "@OpenNN.Scaling3d.set_scalers(list[Scaler] | Scaler) -> None"},
       {"name": "write_no_scaling_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The no scaling expression, as text.", "sig": "@OpenNN.Scaling3d.write_no_scaling_expression(list[str], list[str]) -> str"},
       {"name": "write_minimum_maximum_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The minimum maximum expression, as text.", "sig": "@OpenNN.Scaling3d.write_minimum_maximum_expression(list[str], list[str]) -> str"},
       {"name": "write_mean_standard_deviation_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The mean standard deviation expression, as text.", "sig": "@OpenNN.Scaling3d.write_mean_standard_deviation_expression(list[str], list[str]) -> str"},
       {"name": "write_standard_deviation_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The standard deviation expression, as text.", "sig": "@OpenNN.Scaling3d.write_standard_deviation_expression(list[str], list[str]) -> str"},
       {"name": "get_expression", "params": [{"name": "new_input_names", "type": "list[str]", "optional": true}, {"name": "names", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Scaling3d.get_expression(list[str]?, list[str]?) -> str"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Scaling3d.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Scaling3d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Scaling4d", "doc": "An OpenNN opennn::Scaling<4>.", "parent": "Layer", "resource": true, "constructor": {"name": "Scaling4d", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "Scaling4d", "doc": "A new Scaling4d.", "sig": "@OpenNN.Scaling4d(list[int]?) -> Scaling4d"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Scaling4d.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Scaling4d.get_output_shape() -> list[int]"},
@@ -667,34 +756,38 @@
       {"name": "get_maximums", "params": [], "returns": "list[float]", "doc": "The maximums.", "sig": "@OpenNN.Scaling4d.get_maximums() -> list[float]"},
       {"name": "get_means", "params": [], "returns": "list[float]", "doc": "The means.", "sig": "@OpenNN.Scaling4d.get_means() -> list[float]"},
       {"name": "get_standard_deviations", "params": [], "returns": "list[float]", "doc": "The standard deviations.", "sig": "@OpenNN.Scaling4d.get_standard_deviations() -> list[float]"},
-      {"name": "get_scalers", "params": [], "returns": "list[str]", "doc": "The scalers.", "sig": "@OpenNN.Scaling4d.get_scalers() -> list[str]"},
+      {"name": "get_scalers", "params": [], "returns": "list[Scaler]", "doc": "The scalers.", "sig": "@OpenNN.Scaling4d.get_scalers() -> list[Scaler]"},
       {"name": "set", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Scaling4d.set(list[int]?) -> None"},
       {"name": "set_input_shape", "params": [{"name": "new_input_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Scaling4d.set_input_shape(list[int]) -> None"},
       {"name": "set_output_shape", "params": [{"name": "new_output_shape", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the output shape.", "sig": "@OpenNN.Scaling4d.set_output_shape(list[int]) -> None"},
       {"name": "set_descriptives", "params": [{"name": "new_descriptives", "type": "list", "optional": false}], "returns": "None", "doc": "Set the descriptives.", "sig": "@OpenNN.Scaling4d.set_descriptives(list) -> None"},
       {"name": "set_min_max_range", "params": [{"name": "min", "type": "float", "optional": false}, {"name": "max", "type": "float", "optional": false}], "returns": "None", "doc": "Set the min max range.", "sig": "@OpenNN.Scaling4d.set_min_max_range(float, float) -> None"},
-      {"name": "set_scalers", "params": [{"name": "new_scalers", "type": "list[str] | str", "optional": false}], "returns": "None", "doc": "Set the scalers.", "sig": "@OpenNN.Scaling4d.set_scalers(list[str] | str) -> None"},
+      {"name": "set_scalers", "params": [{"name": "new_scalers", "type": "list[Scaler] | Scaler", "optional": false}], "returns": "None", "doc": "Set the scalers.", "sig": "@OpenNN.Scaling4d.set_scalers(list[Scaler] | Scaler) -> None"},
       {"name": "write_no_scaling_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The no scaling expression, as text.", "sig": "@OpenNN.Scaling4d.write_no_scaling_expression(list[str], list[str]) -> str"},
       {"name": "write_minimum_maximum_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The minimum maximum expression, as text.", "sig": "@OpenNN.Scaling4d.write_minimum_maximum_expression(list[str], list[str]) -> str"},
       {"name": "write_mean_standard_deviation_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The mean standard deviation expression, as text.", "sig": "@OpenNN.Scaling4d.write_mean_standard_deviation_expression(list[str], list[str]) -> str"},
       {"name": "write_standard_deviation_expression", "params": [{"name": "input_names", "type": "list[str]", "optional": false}, {"name": "output_names", "type": "list[str]", "optional": false}], "returns": "str", "doc": "The standard deviation expression, as text.", "sig": "@OpenNN.Scaling4d.write_standard_deviation_expression(list[str], list[str]) -> str"},
       {"name": "get_expression", "params": [{"name": "new_input_names", "type": "list[str]", "optional": true}, {"name": "names", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Scaling4d.get_expression(list[str]?, list[str]?) -> str"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Scaling4d.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Scaling4d.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Unscaling", "doc": "An OpenNN opennn::Unscaling.", "parent": "Layer", "resource": true, "constructor": {"name": "Unscaling", "params": [{"name": "indices", "type": "list[int]", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "Unscaling", "doc": "A new Unscaling.", "sig": "@OpenNN.Unscaling(list[int]?, str?) -> Unscaling"}, "methods": [
       {"name": "get_input_shape", "params": [], "returns": "list[int]", "doc": "The input shape.", "sig": "@OpenNN.Unscaling.get_input_shape() -> list[int]"},
       {"name": "get_output_shape", "params": [], "returns": "list[int]", "doc": "The output shape.", "sig": "@OpenNN.Unscaling.get_output_shape() -> list[int]"},
       {"name": "get_descriptives", "params": [], "returns": "list", "doc": "The descriptives.", "sig": "@OpenNN.Unscaling.get_descriptives() -> list"},
       {"name": "get_minimums", "params": [], "returns": "list[float]", "doc": "The minimums.", "sig": "@OpenNN.Unscaling.get_minimums() -> list[float]"},
       {"name": "get_maximums", "params": [], "returns": "list[float]", "doc": "The maximums.", "sig": "@OpenNN.Unscaling.get_maximums() -> list[float]"},
-      {"name": "get_scalers", "params": [], "returns": "list[str]", "doc": "The scalers.", "sig": "@OpenNN.Unscaling.get_scalers() -> list[str]"},
+      {"name": "get_scalers", "params": [], "returns": "list[Scaler]", "doc": "The scalers.", "sig": "@OpenNN.Unscaling.get_scalers() -> list[Scaler]"},
       {"name": "set", "params": [{"name": "n", "type": "int", "optional": true}, {"name": "text", "type": "str", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Unscaling.set(int?, str?) -> None"},
       {"name": "set_input_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the input shape.", "sig": "@OpenNN.Unscaling.set_input_shape(list[int]) -> None"},
       {"name": "set_output_shape", "params": [{"name": "indices", "type": "list[int]", "optional": false}], "returns": "None", "doc": "Set the output shape.", "sig": "@OpenNN.Unscaling.set_output_shape(list[int]) -> None"},
       {"name": "set_descriptives", "params": [{"name": "data", "type": "list", "optional": false}], "returns": "None", "doc": "Set the descriptives.", "sig": "@OpenNN.Unscaling.set_descriptives(list) -> None"},
       {"name": "set_min_max_range", "params": [{"name": "value", "type": "float", "optional": false}, {"name": "value2", "type": "float", "optional": false}], "returns": "None", "doc": "Set the min max range.", "sig": "@OpenNN.Unscaling.set_min_max_range(float, float) -> None"},
-      {"name": "set_scalers", "params": [{"name": "names", "type": "list[str] | str", "optional": false}], "returns": "None", "doc": "Set the scalers.", "sig": "@OpenNN.Unscaling.set_scalers(list[str] | str) -> None"},
+      {"name": "set_scalers", "params": [{"name": "arg", "type": "list[Scaler] | Scaler", "optional": false}], "returns": "None", "doc": "Set the scalers.", "sig": "@OpenNN.Unscaling.set_scalers(list[Scaler] | Scaler) -> None"},
       {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Unscaling.print() -> None"},
-      {"name": "get_expression", "params": [{"name": "names", "type": "list[str]", "optional": true}, {"name": "names2", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Unscaling.get_expression(list[str]?, list[str]?) -> str"}]},
+      {"name": "get_expression", "params": [{"name": "names", "type": "list[str]", "optional": true}, {"name": "names2", "type": "list[str]", "optional": true}], "returns": "str", "doc": "The expression.", "sig": "@OpenNN.Unscaling.get_expression(list[str]?, list[str]?) -> str"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Loss", "doc": "The error a training minimises, with an optional regularization term. Get it from TrainingStrategy.get_loss, or make one.", "parent": null, "resource": true, "constructor": null, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.Loss.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.Loss.closed() -> bool"},
@@ -704,15 +797,15 @@
       {"name": "get_display", "params": [], "returns": "bool", "doc": "The display.", "sig": "@OpenNN.Loss.get_display() -> bool"},
       {"name": "has_neural_network", "params": [], "returns": "bool", "doc": "True when it has neural network.", "sig": "@OpenNN.Loss.has_neural_network() -> bool"},
       {"name": "has_dataset", "params": [], "returns": "bool", "doc": "True when it has dataset.", "sig": "@OpenNN.Loss.has_dataset() -> bool"},
-      {"name": "get_regularization_method", "params": [], "returns": "str", "doc": "The regularization method.", "sig": "@OpenNN.Loss.get_regularization_method() -> str"},
+      {"name": "get_regularization_method", "params": [], "returns": "RegularizationMethod", "doc": "The regularization method.", "sig": "@OpenNN.Loss.get_regularization_method() -> RegularizationMethod"},
       {"name": "set", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.Loss.set(NeuralNetwork?, Dataset?) -> None"},
       {"name": "set_neural_network", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": false}], "returns": "None", "doc": "Set the neural network.", "sig": "@OpenNN.Loss.set_neural_network(NeuralNetwork) -> None"},
       {"name": "set_dataset", "params": [{"name": "dataset", "type": "Dataset", "optional": false}], "returns": "None", "doc": "Set the dataset.", "sig": "@OpenNN.Loss.set_dataset(Dataset) -> None"},
-      {"name": "set_regularization_method", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the regularization method.", "sig": "@OpenNN.Loss.set_regularization_method(str) -> None"},
+      {"name": "set_regularization_method", "params": [{"name": "regularization_method", "type": "RegularizationMethod", "optional": false}], "returns": "None", "doc": "Set the regularization method.", "sig": "@OpenNN.Loss.set_regularization_method(RegularizationMethod) -> None"},
       {"name": "set_regularization_weight", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the regularization weight.", "sig": "@OpenNN.Loss.set_regularization_weight(float) -> None"},
       {"name": "set_display", "params": [{"name": "flag", "type": "bool", "optional": false}], "returns": "None", "doc": "Print progress on the console (true) or not.", "sig": "@OpenNN.Loss.set_display(bool) -> None"},
       {"name": "set_normalization_coefficient", "params": [], "returns": "None", "doc": "Set the normalization coefficient.", "sig": "@OpenNN.Loss.set_normalization_coefficient() -> None"},
-      {"name": "get_Minkowski_parameter", "params": [], "returns": "float", "doc": "The Minkowski parameter.", "sig": "@OpenNN.Loss.get_Minkowski_parameter() -> float"},
+      {"name": "get_minkowski_parameter", "params": [], "returns": "float", "doc": "The Minkowski parameter.", "sig": "@OpenNN.Loss.get_minkowski_parameter() -> float"},
       {"name": "calculate_regularization", "params": [{"name": "values", "type": "list[float]", "optional": false}], "returns": "float", "doc": "Calculate the regularization.", "sig": "@OpenNN.Loss.calculate_regularization(list[float]) -> float"},
       {"name": "get_name", "params": [], "returns": "str", "doc": "The name.", "sig": "@OpenNN.Loss.get_name() -> str"},
       {"name": "calculate_h", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "float", "doc": "Calculate the h.", "sig": "@OpenNN.Loss.calculate_h(float) -> float"},
@@ -723,23 +816,35 @@
       {"name": "calculate_numerical_jacobian", "params": [], "returns": "list[list[float]]", "doc": "Calculate the numerical jacobian.", "sig": "@OpenNN.Loss.calculate_numerical_jacobian() -> list[list[float]]"},
       {"name": "calculate_numerical_input_gradients", "params": [], "returns": "list[float]", "doc": "Calculate the numerical input gradients.", "sig": "@OpenNN.Loss.calculate_numerical_input_gradients() -> list[float]"},
       {"name": "calculate_numerical_hessian", "params": [], "returns": "list[list[float]]", "doc": "Calculate the numerical hessian.", "sig": "@OpenNN.Loss.calculate_numerical_hessian() -> list[list[float]]"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Loss.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.Loss.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "CrossEntropyError2d", "doc": "An OpenNN opennn::CrossEntropyError2d.", "parent": "Loss", "resource": true, "constructor": {"name": "CrossEntropyError2d", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "CrossEntropyError2d", "doc": "A new CrossEntropyError2d.", "sig": "@OpenNN.CrossEntropyError2d(NeuralNetwork?, Dataset?) -> CrossEntropyError2d"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "CrossEntropyError3d", "doc": "An OpenNN opennn::CrossEntropyError3d.", "parent": "Loss", "resource": true, "constructor": {"name": "CrossEntropyError3d", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "CrossEntropyError3d", "doc": "A new CrossEntropyError3d.", "sig": "@OpenNN.CrossEntropyError3d(NeuralNetwork?, Dataset?) -> CrossEntropyError3d"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "MeanSquaredError", "doc": "An OpenNN opennn::MeanSquaredError.", "parent": "Loss", "resource": true, "constructor": {"name": "MeanSquaredError", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "MeanSquaredError", "doc": "A new MeanSquaredError.", "sig": "@OpenNN.MeanSquaredError(NeuralNetwork?, Dataset?) -> MeanSquaredError"}, "methods": [
+      ], "statics": [
+      ], "constants": [
       ]},
     {"name": "MinkowskiError", "doc": "An OpenNN opennn::MinkowskiError.", "parent": "Loss", "resource": true, "constructor": {"name": "MinkowskiError", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "MinkowskiError", "doc": "A new MinkowskiError.", "sig": "@OpenNN.MinkowskiError(NeuralNetwork?, Dataset?) -> MinkowskiError"}, "methods": [
-      {"name": "get_Minkowski_parameter", "params": [], "returns": "float", "doc": "The Minkowski parameter.", "sig": "@OpenNN.MinkowskiError.get_Minkowski_parameter() -> float"},
+      {"name": "get_minkowski_parameter", "params": [], "returns": "float", "doc": "The Minkowski parameter.", "sig": "@OpenNN.MinkowskiError.get_minkowski_parameter() -> float"},
       {"name": "set_default", "params": [], "returns": "None", "doc": "Set the default.", "sig": "@OpenNN.MinkowskiError.set_default() -> None"},
-      {"name": "set_Minkowski_parameter", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the Minkowski parameter.", "sig": "@OpenNN.MinkowskiError.set_Minkowski_parameter(float) -> None"}]},
+      {"name": "set_minkowski_parameter", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the Minkowski parameter.", "sig": "@OpenNN.MinkowskiError.set_minkowski_parameter(float) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "NormalizedSquaredError", "doc": "An OpenNN opennn::NormalizedSquaredError.", "parent": "Loss", "resource": true, "constructor": {"name": "NormalizedSquaredError", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "NormalizedSquaredError", "doc": "A new NormalizedSquaredError.", "sig": "@OpenNN.NormalizedSquaredError(NeuralNetwork?, Dataset?) -> NormalizedSquaredError"}, "methods": [
       {"name": "set_normalization_coefficient", "params": [], "returns": "None", "doc": "Set the normalization coefficient.", "sig": "@OpenNN.NormalizedSquaredError.set_normalization_coefficient() -> None"},
       {"name": "set_time_series_normalization_coefficient", "params": [], "returns": "None", "doc": "Set the time series normalization coefficient.", "sig": "@OpenNN.NormalizedSquaredError.set_time_series_normalization_coefficient() -> None"},
       {"name": "set_default", "params": [], "returns": "None", "doc": "Set the default.", "sig": "@OpenNN.NormalizedSquaredError.set_default() -> None"},
       {"name": "set_dataset", "params": [{"name": "dataset", "type": "Dataset", "optional": false}], "returns": "None", "doc": "Set the dataset.", "sig": "@OpenNN.NormalizedSquaredError.set_dataset(Dataset) -> None"},
-      {"name": "calculate_normalization_coefficient", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "values", "type": "list[float]", "optional": false}], "returns": "float", "doc": "Calculate the normalization coefficient.", "sig": "@OpenNN.NormalizedSquaredError.calculate_normalization_coefficient(list[list[float]], list[float]) -> float"}]},
+      {"name": "calculate_normalization_coefficient", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "values", "type": "list[float]", "optional": false}], "returns": "float", "doc": "Calculate the normalization coefficient.", "sig": "@OpenNN.NormalizedSquaredError.calculate_normalization_coefficient(list[list[float]], list[float]) -> float"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "WeightedSquaredError", "doc": "An OpenNN opennn::WeightedSquaredError.", "parent": "Loss", "resource": true, "constructor": {"name": "WeightedSquaredError", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "WeightedSquaredError", "doc": "A new WeightedSquaredError.", "sig": "@OpenNN.WeightedSquaredError(NeuralNetwork?, Dataset?) -> WeightedSquaredError"}, "methods": [
       {"name": "get_positives_weight", "params": [], "returns": "float", "doc": "The positives weight.", "sig": "@OpenNN.WeightedSquaredError.get_positives_weight() -> float"},
       {"name": "get_negatives_weight", "params": [], "returns": "float", "doc": "The negatives weight.", "sig": "@OpenNN.WeightedSquaredError.get_negatives_weight() -> float"},
@@ -750,7 +855,9 @@
       {"name": "set_negatives_weight", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the negatives weight.", "sig": "@OpenNN.WeightedSquaredError.set_negatives_weight(float) -> None"},
       {"name": "set_weights", "params": [{"name": "value", "type": "float", "optional": true}, {"name": "value2", "type": "float", "optional": true}], "returns": "None", "doc": "Set the weights.", "sig": "@OpenNN.WeightedSquaredError.set_weights(float?, float?) -> None"},
       {"name": "set_normalization_coefficient", "params": [], "returns": "None", "doc": "Set the normalization coefficient.", "sig": "@OpenNN.WeightedSquaredError.set_normalization_coefficient() -> None"},
-      {"name": "set_dataset", "params": [{"name": "dataset", "type": "Dataset", "optional": false}], "returns": "None", "doc": "Set the dataset.", "sig": "@OpenNN.WeightedSquaredError.set_dataset(Dataset) -> None"}]},
+      {"name": "set_dataset", "params": [{"name": "dataset", "type": "Dataset", "optional": false}], "returns": "None", "doc": "Set the dataset.", "sig": "@OpenNN.WeightedSquaredError.set_dataset(Dataset) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "Optimizer", "doc": "The algorithm that adjusts the network's parameters. Get it from TrainingStrategy.get_optimization_algorithm, or make one.", "parent": null, "resource": true, "constructor": null, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.Optimizer.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.Optimizer.closed() -> bool"},
@@ -778,7 +885,9 @@
       {"name": "get_elapsed_time", "params": [{"name": "beginning_time", "type": "int", "optional": false}], "returns": "float", "doc": "The elapsed time.", "sig": "@OpenNN.Optimizer.get_elapsed_time(int) -> float"},
       {"name": "set_names", "params": [], "returns": "None", "doc": "Set the names.", "sig": "@OpenNN.Optimizer.set_names() -> None"},
       {"name": "set_scaling", "params": [], "returns": "None", "doc": "Set the scaling.", "sig": "@OpenNN.Optimizer.set_scaling() -> None"},
-      {"name": "set_unscaling", "params": [], "returns": "None", "doc": "Set the unscaling.", "sig": "@OpenNN.Optimizer.set_unscaling() -> None"}]},
+      {"name": "set_unscaling", "params": [], "returns": "None", "doc": "Set the unscaling.", "sig": "@OpenNN.Optimizer.set_unscaling() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "AdaptiveMomentEstimation", "doc": "An OpenNN opennn::AdaptiveMomentEstimation.", "parent": "Optimizer", "resource": true, "constructor": {"name": "AdaptiveMomentEstimation", "params": [{"name": "loss", "type": "Loss", "optional": true}], "returns": "AdaptiveMomentEstimation", "doc": "A new AdaptiveMomentEstimation.", "sig": "@OpenNN.AdaptiveMomentEstimation(Loss?) -> AdaptiveMomentEstimation"}, "methods": [
       {"name": "get_learning_rate", "params": [], "returns": "float", "doc": "The learning rate.", "sig": "@OpenNN.AdaptiveMomentEstimation.get_learning_rate() -> float"},
       {"name": "get_beta_1", "params": [], "returns": "float", "doc": "The beta 1.", "sig": "@OpenNN.AdaptiveMomentEstimation.get_beta_1() -> float"},
@@ -797,7 +906,9 @@
       {"name": "set_maximum_time", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the maximum time.", "sig": "@OpenNN.AdaptiveMomentEstimation.set_maximum_time(float) -> None"},
       {"name": "set_gradient_clip_norm", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the gradient clip norm.", "sig": "@OpenNN.AdaptiveMomentEstimation.set_gradient_clip_norm(float) -> None"},
       {"name": "train", "params": [], "returns": "dict", "doc": "Train.", "sig": "@OpenNN.AdaptiveMomentEstimation.train() -> dict"},
-      {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.AdaptiveMomentEstimation.to_string_matrix() -> list"}]},
+      {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.AdaptiveMomentEstimation.to_string_matrix() -> list"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "LevenbergMarquardtAlgorithm", "doc": "An OpenNN opennn::LevenbergMarquardtAlgorithm.", "parent": "Optimizer", "resource": true, "constructor": {"name": "LevenbergMarquardtAlgorithm", "params": [{"name": "loss", "type": "Loss", "optional": true}], "returns": "LevenbergMarquardtAlgorithm", "doc": "A new LevenbergMarquardtAlgorithm.", "sig": "@OpenNN.LevenbergMarquardtAlgorithm(Loss?) -> LevenbergMarquardtAlgorithm"}, "methods": [
       {"name": "get_minimum_loss_decrease", "params": [], "returns": "float", "doc": "The minimum loss decrease.", "sig": "@OpenNN.LevenbergMarquardtAlgorithm.get_minimum_loss_decrease() -> float"},
       {"name": "get_loss_goal", "params": [], "returns": "float", "doc": "The loss goal.", "sig": "@OpenNN.LevenbergMarquardtAlgorithm.get_loss_goal() -> float"},
@@ -818,7 +929,9 @@
       {"name": "set_maximum_time", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the maximum time.", "sig": "@OpenNN.LevenbergMarquardtAlgorithm.set_maximum_time(float) -> None"},
       {"name": "check", "params": [], "returns": "None", "doc": "Check.", "sig": "@OpenNN.LevenbergMarquardtAlgorithm.check() -> None"},
       {"name": "train", "params": [], "returns": "dict", "doc": "Train.", "sig": "@OpenNN.LevenbergMarquardtAlgorithm.train() -> dict"},
-      {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.LevenbergMarquardtAlgorithm.to_string_matrix() -> list"}]},
+      {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.LevenbergMarquardtAlgorithm.to_string_matrix() -> list"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "QuasiNewtonMethod", "doc": "An OpenNN opennn::QuasiNewtonMethod.", "parent": "Optimizer", "resource": true, "constructor": {"name": "QuasiNewtonMethod", "params": [{"name": "loss", "type": "Loss", "optional": true}], "returns": "QuasiNewtonMethod", "doc": "A new QuasiNewtonMethod.", "sig": "@OpenNN.QuasiNewtonMethod(Loss?) -> QuasiNewtonMethod"}, "methods": [
       {"name": "get_minimum_loss_decrease", "params": [], "returns": "float", "doc": "The minimum loss decrease.", "sig": "@OpenNN.QuasiNewtonMethod.get_minimum_loss_decrease() -> float"},
       {"name": "get_loss_goal", "params": [], "returns": "float", "doc": "The loss goal.", "sig": "@OpenNN.QuasiNewtonMethod.get_loss_goal() -> float"},
@@ -832,7 +945,9 @@
       {"name": "set_maximum_epochs", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the maximum epochs.", "sig": "@OpenNN.QuasiNewtonMethod.set_maximum_epochs(int) -> None"},
       {"name": "set_maximum_time", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the maximum time.", "sig": "@OpenNN.QuasiNewtonMethod.set_maximum_time(float) -> None"},
       {"name": "train", "params": [], "returns": "dict", "doc": "Train.", "sig": "@OpenNN.QuasiNewtonMethod.train() -> dict"},
-      {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.QuasiNewtonMethod.to_string_matrix() -> list"}]},
+      {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.QuasiNewtonMethod.to_string_matrix() -> list"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "StochasticGradientDescent", "doc": "An OpenNN opennn::StochasticGradientDescent.", "parent": "Optimizer", "resource": true, "constructor": {"name": "StochasticGradientDescent", "params": [{"name": "loss", "type": "Loss", "optional": true}], "returns": "StochasticGradientDescent", "doc": "A new StochasticGradientDescent.", "sig": "@OpenNN.StochasticGradientDescent(Loss?) -> StochasticGradientDescent"}, "methods": [
       {"name": "get_initial_learning_rate", "params": [], "returns": "float", "doc": "The initial learning rate.", "sig": "@OpenNN.StochasticGradientDescent.get_initial_learning_rate() -> float"},
       {"name": "get_initial_decay", "params": [], "returns": "float", "doc": "The initial decay.", "sig": "@OpenNN.StochasticGradientDescent.get_initial_decay() -> float"},
@@ -852,7 +967,9 @@
       {"name": "set_loss_goal", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the loss goal.", "sig": "@OpenNN.StochasticGradientDescent.set_loss_goal(float) -> None"},
       {"name": "set_maximum_time", "params": [{"name": "value", "type": "float", "optional": false}], "returns": "None", "doc": "Set the maximum time.", "sig": "@OpenNN.StochasticGradientDescent.set_maximum_time(float) -> None"},
       {"name": "train", "params": [], "returns": "dict", "doc": "Train.", "sig": "@OpenNN.StochasticGradientDescent.train() -> dict"},
-      {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.StochasticGradientDescent.to_string_matrix() -> list"}]},
+      {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.StochasticGradientDescent.to_string_matrix() -> list"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "InputsSelection", "doc": "Finds which input variables help: GrowingInputs or GeneticAlgorithm.", "parent": null, "resource": true, "constructor": null, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.InputsSelection.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.InputsSelection.closed() -> bool"},
@@ -876,7 +993,9 @@
       {"name": "perform_input_selection", "params": [], "returns": "dict", "doc": "Perform the input selection.", "sig": "@OpenNN.InputsSelection.perform_input_selection() -> dict"},
       {"name": "get_name", "params": [], "returns": "str", "doc": "The name.", "sig": "@OpenNN.InputsSelection.get_name() -> str"},
       {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.InputsSelection.to_string_matrix() -> list"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.InputsSelection.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.InputsSelection.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "GeneticAlgorithm", "doc": "An OpenNN opennn::GeneticAlgorithm.", "parent": "InputsSelection", "resource": true, "constructor": {"name": "GeneticAlgorithm", "params": [{"name": "trainingstrategy", "type": "TrainingStrategy", "optional": true}], "returns": "GeneticAlgorithm", "doc": "A new GeneticAlgorithm.", "sig": "@OpenNN.GeneticAlgorithm(TrainingStrategy?) -> GeneticAlgorithm"}, "methods": [
       {"name": "get_population", "params": [], "returns": "list[list[bool]]", "doc": "The population.", "sig": "@OpenNN.GeneticAlgorithm.get_population() -> list[list[bool]]"},
       {"name": "get_training_errors", "params": [], "returns": "list[float]", "doc": "The training errors.", "sig": "@OpenNN.GeneticAlgorithm.get_training_errors() -> list[float]"},
@@ -917,7 +1036,9 @@
       {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.GeneticAlgorithm.to_string_matrix() -> list"},
       {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.GeneticAlgorithm.print() -> None"},
       {"name": "save", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Save to an XML file.", "sig": "@OpenNN.GeneticAlgorithm.save(str) -> None"},
-      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.GeneticAlgorithm.load(str) -> None"}]},
+      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.GeneticAlgorithm.load(str) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "GrowingInputs", "doc": "An OpenNN opennn::GrowingInputs.", "parent": "InputsSelection", "resource": true, "constructor": {"name": "GrowingInputs", "params": [{"name": "trainingstrategy", "type": "TrainingStrategy", "optional": true}], "returns": "GrowingInputs", "doc": "A new GrowingInputs.", "sig": "@OpenNN.GrowingInputs(TrainingStrategy?) -> GrowingInputs"}, "methods": [
       {"name": "get_minimum_inputs_number", "params": [], "returns": "int", "doc": "The minimum inputs number.", "sig": "@OpenNN.GrowingInputs.get_minimum_inputs_number() -> int"},
       {"name": "get_maximum_inputs_number", "params": [], "returns": "int", "doc": "The maximum inputs number.", "sig": "@OpenNN.GrowingInputs.get_maximum_inputs_number() -> int"},
@@ -931,7 +1052,9 @@
       {"name": "perform_input_selection", "params": [], "returns": "dict", "doc": "Perform the input selection.", "sig": "@OpenNN.GrowingInputs.perform_input_selection() -> dict"},
       {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.GrowingInputs.to_string_matrix() -> list"},
       {"name": "save", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Save to an XML file.", "sig": "@OpenNN.GrowingInputs.save(str) -> None"},
-      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.GrowingInputs.load(str) -> None"}]},
+      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.GrowingInputs.load(str) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "NeuronSelection", "doc": "Finds the best size of the hidden layer: GrowingNeurons.", "parent": null, "resource": true, "constructor": null, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.NeuronSelection.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.NeuronSelection.closed() -> bool"},
@@ -961,7 +1084,9 @@
       {"name": "perform_neurons_selection", "params": [], "returns": "dict", "doc": "Perform the neurons selection.", "sig": "@OpenNN.NeuronSelection.perform_neurons_selection() -> dict"},
       {"name": "get_name", "params": [], "returns": "str", "doc": "The name.", "sig": "@OpenNN.NeuronSelection.get_name() -> str"},
       {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.NeuronSelection.to_string_matrix() -> list"},
-      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.NeuronSelection.print() -> None"}]},
+      {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.NeuronSelection.print() -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "GrowingNeurons", "doc": "An OpenNN opennn::GrowingNeurons.", "parent": "NeuronSelection", "resource": true, "constructor": {"name": "GrowingNeurons", "params": [{"name": "trainingstrategy", "type": "TrainingStrategy", "optional": true}], "returns": "GrowingNeurons", "doc": "A new GrowingNeurons.", "sig": "@OpenNN.GrowingNeurons(TrainingStrategy?) -> GrowingNeurons"}, "methods": [
       {"name": "get_neurons_increment", "params": [], "returns": "int", "doc": "The neurons increment.", "sig": "@OpenNN.GrowingNeurons.get_neurons_increment() -> int"},
       {"name": "get_maximum_validation_failures", "params": [], "returns": "int", "doc": "The maximum validation failures.", "sig": "@OpenNN.GrowingNeurons.get_maximum_validation_failures() -> int"},
@@ -971,7 +1096,9 @@
       {"name": "perform_neurons_selection", "params": [], "returns": "dict", "doc": "Perform the neurons selection.", "sig": "@OpenNN.GrowingNeurons.perform_neurons_selection() -> dict"},
       {"name": "to_string_matrix", "params": [], "returns": "list", "doc": "To string matrix.", "sig": "@OpenNN.GrowingNeurons.to_string_matrix() -> list"},
       {"name": "save", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Save to an XML file.", "sig": "@OpenNN.GrowingNeurons.save(str) -> None"},
-      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.GrowingNeurons.load(str) -> None"}]},
+      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.GrowingNeurons.load(str) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "TrainingStrategy", "doc": "A network, a dataset, a loss and an optimizer together: train() returns the training results as a dict.", "parent": null, "resource": true, "constructor": {"name": "TrainingStrategy", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "TrainingStrategy", "doc": "A new TrainingStrategy.", "sig": "@OpenNN.TrainingStrategy(NeuralNetwork?, Dataset?) -> TrainingStrategy"}, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.TrainingStrategy.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.TrainingStrategy.closed() -> bool"},
@@ -985,13 +1112,15 @@
       {"name": "set_default", "params": [], "returns": "None", "doc": "Set the default.", "sig": "@OpenNN.TrainingStrategy.set_default() -> None"},
       {"name": "set_dataset", "params": [{"name": "dataset", "type": "Dataset", "optional": false}], "returns": "None", "doc": "Set the dataset.", "sig": "@OpenNN.TrainingStrategy.set_dataset(Dataset) -> None"},
       {"name": "set_neural_network", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": false}], "returns": "None", "doc": "Set the neural network.", "sig": "@OpenNN.TrainingStrategy.set_neural_network(NeuralNetwork) -> None"},
-      {"name": "set_loss", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the loss.", "sig": "@OpenNN.TrainingStrategy.set_loss(str) -> None"},
-      {"name": "set_optimization_algorithm", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the optimization algorithm.", "sig": "@OpenNN.TrainingStrategy.set_optimization_algorithm(str) -> None"},
+      {"name": "set_loss", "params": [{"name": "loss_method", "type": "LossMethod", "optional": false}], "returns": "None", "doc": "Set the loss.", "sig": "@OpenNN.TrainingStrategy.set_loss(LossMethod) -> None"},
+      {"name": "set_optimization_algorithm", "params": [{"name": "optimization_algorithm", "type": "OptimizationAlgorithm", "optional": false}], "returns": "None", "doc": "Set the optimization algorithm.", "sig": "@OpenNN.TrainingStrategy.set_optimization_algorithm(OptimizationAlgorithm) -> None"},
       {"name": "train", "params": [], "returns": "dict", "doc": "Train the network on the dataset. Returns {\"loss\", \"training_error_history\", \"validation_error_history\", \"stopping_condition\", \"elapsed_time\", ...}.", "sig": "@OpenNN.TrainingStrategy.train() -> dict"},
       {"name": "fix_forecasting", "params": [], "returns": "None", "doc": "Fix forecasting.", "sig": "@OpenNN.TrainingStrategy.fix_forecasting() -> None"},
       {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.TrainingStrategy.print() -> None"},
       {"name": "save", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Save to an XML file.", "sig": "@OpenNN.TrainingStrategy.save(str) -> None"},
-      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.TrainingStrategy.load(str) -> None"}]},
+      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.TrainingStrategy.load(str) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "TestingAnalysis", "doc": "Measures a trained network on the testing samples of its dataset: errors, goodness of fit, confusion matrix, ROC curve, lift and gain charts.", "parent": null, "resource": true, "constructor": {"name": "TestingAnalysis", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}, {"name": "dataset", "type": "Dataset", "optional": true}], "returns": "TestingAnalysis", "doc": "A new TestingAnalysis.", "sig": "@OpenNN.TestingAnalysis(NeuralNetwork?, Dataset?) -> TestingAnalysis"}, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.TestingAnalysis.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.TestingAnalysis.closed() -> bool"},
@@ -1021,7 +1150,7 @@
       {"name": "calculate_cross_entropy_error", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "matrix2", "type": "list[list[float]]", "optional": false}], "returns": "float", "doc": "Calculate the cross entropy error.", "sig": "@OpenNN.TestingAnalysis.calculate_cross_entropy_error(list[list[float]], list[list[float]]) -> float"},
       {"name": "calculate_cross_entropy_error_3d", "params": [{"name": "data", "type": "list", "optional": false}, {"name": "matrix", "type": "list[list[float]]", "optional": false}], "returns": "float", "doc": "Calculate the cross entropy error 3d.", "sig": "@OpenNN.TestingAnalysis.calculate_cross_entropy_error_3d(list, list[list[float]]) -> float"},
       {"name": "calculate_weighted_squared_error", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "matrix2", "type": "list[list[float]]", "optional": false}, {"name": "values", "type": "list[float]", "optional": true}], "returns": "float", "doc": "Calculate the weighted squared error.", "sig": "@OpenNN.TestingAnalysis.calculate_weighted_squared_error(list[list[float]], list[list[float]], list[float]?) -> float"},
-      {"name": "calculate_Minkowski_error", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "matrix2", "type": "list[list[float]]", "optional": false}, {"name": "value", "type": "float", "optional": true}], "returns": "float", "doc": "Calculate the Minkowski error.", "sig": "@OpenNN.TestingAnalysis.calculate_Minkowski_error(list[list[float]], list[list[float]], float?) -> float"},
+      {"name": "calculate_minkowski_error", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "matrix2", "type": "list[list[float]]", "optional": false}, {"name": "value", "type": "float", "optional": true}], "returns": "float", "doc": "Calculate the Minkowski error.", "sig": "@OpenNN.TestingAnalysis.calculate_minkowski_error(list[list[float]], list[list[float]], float?) -> float"},
       {"name": "calculate_masked_accuracy", "params": [{"name": "data", "type": "list", "optional": false}, {"name": "matrix", "type": "list[list[float]]", "optional": false}], "returns": "float", "doc": "Calculate the masked accuracy.", "sig": "@OpenNN.TestingAnalysis.calculate_masked_accuracy(list, list[list[float]]) -> float"},
       {"name": "calculate_determination", "params": [{"name": "values", "type": "list[float]", "optional": false}, {"name": "values2", "type": "list[float]", "optional": false}], "returns": "float", "doc": "Calculate the determination.", "sig": "@OpenNN.TestingAnalysis.calculate_determination(list[float], list[float]) -> float"},
       {"name": "linear_correlation", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": true}, {"name": "matrix2", "type": "list[list[float]]", "optional": true}], "returns": "list", "doc": "Linear correlation.", "sig": "@OpenNN.TestingAnalysis.linear_correlation(list[list[float]]?, list[list[float]]?) -> list"},
@@ -1045,7 +1174,7 @@
       {"name": "calculate_negative_cumulative_gain", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "matrix2", "type": "list[list[float]]", "optional": false}], "returns": "list[list[float]]", "doc": "Calculate the negative cumulative gain.", "sig": "@OpenNN.TestingAnalysis.calculate_negative_cumulative_gain(list[list[float]], list[list[float]]) -> list[list[float]]"},
       {"name": "perform_lift_chart_analysis", "params": [], "returns": "list[list[float]]", "doc": "Perform the lift chart analysis.", "sig": "@OpenNN.TestingAnalysis.perform_lift_chart_analysis() -> list[list[float]]"},
       {"name": "calculate_lift_chart", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}], "returns": "list[list[float]]", "doc": "Calculate the lift chart.", "sig": "@OpenNN.TestingAnalysis.calculate_lift_chart(list[list[float]]) -> list[list[float]]"},
-      {"name": "perform_Kolmogorov_Smirnov_analysis", "params": [], "returns": "dict", "doc": "Perform the Kolmogorov Smirnov analysis.", "sig": "@OpenNN.TestingAnalysis.perform_Kolmogorov_Smirnov_analysis() -> dict"},
+      {"name": "perform_kolmogorov_smirnov_analysis", "params": [], "returns": "dict", "doc": "Perform the Kolmogorov Smirnov analysis.", "sig": "@OpenNN.TestingAnalysis.perform_kolmogorov_smirnov_analysis() -> dict"},
       {"name": "calculate_maximum_gain", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "matrix2", "type": "list[list[float]]", "optional": false}], "returns": "list[float]", "doc": "Calculate the maximum gain.", "sig": "@OpenNN.TestingAnalysis.calculate_maximum_gain(list[list[float]], list[list[float]]) -> list[float]"},
       {"name": "calculate_output_histogram", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}, {"name": "n", "type": "int", "optional": true}], "returns": "list", "doc": "Calculate the output histogram.", "sig": "@OpenNN.TestingAnalysis.calculate_output_histogram(list[list[float]], int?) -> list"},
       {"name": "calculate_binary_classification_rates", "params": [{"name": "value", "type": "float", "optional": true}], "returns": "dict", "doc": "Calculate the binary classification rates.", "sig": "@OpenNN.TestingAnalysis.calculate_binary_classification_rates(float?) -> dict"},
@@ -1069,7 +1198,9 @@
       {"name": "calculate_error_autocorrelation", "params": [{"name": "n", "type": "int", "optional": true}], "returns": "list[list[float]]", "doc": "Calculate the error autocorrelation.", "sig": "@OpenNN.TestingAnalysis.calculate_error_autocorrelation(int?) -> list[list[float]]"},
       {"name": "calculate_inputs_errors_cross_correlation", "params": [{"name": "n", "type": "int", "optional": true}], "returns": "list[list[float]]", "doc": "Calculate the inputs errors cross correlation.", "sig": "@OpenNN.TestingAnalysis.calculate_inputs_errors_cross_correlation(int?) -> list[list[float]]"},
       {"name": "save", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Save to an XML file.", "sig": "@OpenNN.TestingAnalysis.save(str) -> None"},
-      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.TestingAnalysis.load(str) -> None"}]},
+      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.TestingAnalysis.load(str) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "ModelSelection", "doc": "Searches for the best number of neurons (neurons selection) and the best inputs (inputs selection).", "parent": null, "resource": true, "constructor": {"name": "ModelSelection", "params": [{"name": "trainingstrategy", "type": "TrainingStrategy", "optional": true}], "returns": "ModelSelection", "doc": "A new ModelSelection.", "sig": "@OpenNN.ModelSelection(TrainingStrategy?) -> ModelSelection"}, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.ModelSelection.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.ModelSelection.closed() -> bool"},
@@ -1079,22 +1210,24 @@
       {"name": "get_inputs_selection", "params": [], "returns": "InputsSelection", "doc": "The inputs selection.", "sig": "@OpenNN.ModelSelection.get_inputs_selection() -> InputsSelection"},
       {"name": "set", "params": [{"name": "trainingstrategy", "type": "TrainingStrategy", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.ModelSelection.set(TrainingStrategy?) -> None"},
       {"name": "set_default", "params": [], "returns": "None", "doc": "Set the default.", "sig": "@OpenNN.ModelSelection.set_default() -> None"},
-      {"name": "set_neurons_selection", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the neurons selection.", "sig": "@OpenNN.ModelSelection.set_neurons_selection(str) -> None"},
-      {"name": "set_inputs_selection", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Set the inputs selection.", "sig": "@OpenNN.ModelSelection.set_inputs_selection(str) -> None"},
+      {"name": "set_neurons_selection", "params": [{"name": "neurons_selection_method", "type": "NeuronsSelectionMethod", "optional": false}], "returns": "None", "doc": "Set the neurons selection.", "sig": "@OpenNN.ModelSelection.set_neurons_selection(NeuronsSelectionMethod) -> None"},
+      {"name": "set_inputs_selection", "params": [{"name": "inputs_selection_method", "type": "InputsSelectionMethod", "optional": false}], "returns": "None", "doc": "Set the inputs selection.", "sig": "@OpenNN.ModelSelection.set_inputs_selection(InputsSelectionMethod) -> None"},
       {"name": "check", "params": [], "returns": "None", "doc": "Check.", "sig": "@OpenNN.ModelSelection.check() -> None"},
       {"name": "perform_neurons_selection", "params": [], "returns": "dict", "doc": "Perform the neurons selection.", "sig": "@OpenNN.ModelSelection.perform_neurons_selection() -> dict"},
       {"name": "perform_input_selection", "params": [], "returns": "dict", "doc": "Perform the input selection.", "sig": "@OpenNN.ModelSelection.perform_input_selection() -> dict"},
       {"name": "print", "params": [], "returns": "None", "doc": "Print.", "sig": "@OpenNN.ModelSelection.print() -> None"},
       {"name": "save", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Save to an XML file.", "sig": "@OpenNN.ModelSelection.save(str) -> None"},
-      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.ModelSelection.load(str) -> None"}]},
+      {"name": "load", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "None", "doc": "Load from an XML file.", "sig": "@OpenNN.ModelSelection.load(str) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "ResponseOptimization", "doc": "Searches the inputs of a trained network that best satisfy conditions on inputs and outputs (minimize, maximize, keep between bounds).", "parent": null, "resource": true, "constructor": {"name": "ResponseOptimization", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}], "returns": "ResponseOptimization", "doc": "A new ResponseOptimization.", "sig": "@OpenNN.ResponseOptimization(NeuralNetwork?) -> ResponseOptimization"}, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.ResponseOptimization.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.ResponseOptimization.closed() -> bool"},
       {"name": "set", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": true}], "returns": "None", "doc": "Set.", "sig": "@OpenNN.ResponseOptimization.set(NeuralNetwork?) -> None"},
       {"name": "clear_conditions", "params": [{"name": "name", "type": "str", "optional": true}], "returns": "None", "doc": "Clear conditions.", "sig": "@OpenNN.ResponseOptimization.clear_conditions(str?) -> None"},
       {"name": "get_condition", "params": [{"name": "name", "type": "str", "optional": false}], "returns": "dict", "doc": "The condition.", "sig": "@OpenNN.ResponseOptimization.get_condition(str) -> dict"},
-      {"name": "set_condition", "params": [{"name": "name", "type": "str", "optional": false}, {"name": "condition", "type": "str", "optional": true}, {"name": "low", "type": "float", "optional": true}, {"name": "up", "type": "float", "optional": true}], "returns": "None", "doc": "Set the condition.", "sig": "@OpenNN.ResponseOptimization.set_condition(str, str?, float?, float?) -> None"},
-      {"name": "set_formula_constraint", "params": [{"name": "expression", "type": "str | function", "optional": false}, {"name": "op", "type": "str", "optional": false}, {"name": "low", "type": "float", "optional": true}, {"name": "up", "type": "float", "optional": true}], "returns": "None", "doc": "Set the formula constraint.", "sig": "@OpenNN.ResponseOptimization.set_formula_constraint(str | function, str, float?, float?) -> None"},
+      {"name": "set_condition", "params": [{"name": "name", "type": "str", "optional": false}, {"name": "condition", "type": "ConditionType", "optional": true}, {"name": "low", "type": "float", "optional": true}, {"name": "up", "type": "float", "optional": true}], "returns": "None", "doc": "Set the condition.", "sig": "@OpenNN.ResponseOptimization.set_condition(str, ConditionType?, float?, float?) -> None"},
+      {"name": "set_formula_constraint", "params": [{"name": "expression", "type": "str | function", "optional": false}, {"name": "op", "type": "ConditionType", "optional": false}, {"name": "low", "type": "float", "optional": true}, {"name": "up", "type": "float", "optional": true}], "returns": "None", "doc": "Set the formula constraint.", "sig": "@OpenNN.ResponseOptimization.set_formula_constraint(str | function, ConditionType, float?, float?) -> None"},
       {"name": "clear_formula_constraints", "params": [], "returns": "None", "doc": "Clear formula constraints.", "sig": "@OpenNN.ResponseOptimization.clear_formula_constraints() -> None"},
       {"name": "set_min_feasible_ratio", "params": [{"name": "new_ratio", "type": "float", "optional": false}], "returns": "None", "doc": "Set the min feasible ratio.", "sig": "@OpenNN.ResponseOptimization.set_min_feasible_ratio(float) -> None"},
       {"name": "set_max_oversample_factor", "params": [{"name": "new_factor", "type": "int", "optional": false}], "returns": "None", "doc": "Set the max oversample factor.", "sig": "@OpenNN.ResponseOptimization.set_max_oversample_factor(int) -> None"},
@@ -1106,7 +1239,7 @@
       {"name": "set_deformation_domain_factor", "params": [{"name": "new_deformation_domain_factor", "type": "float", "optional": false}], "returns": "None", "doc": "Set the deformation domain factor.", "sig": "@OpenNN.ResponseOptimization.set_deformation_domain_factor(float) -> None"},
       {"name": "get_deformation_domain_factor", "params": [], "returns": "float", "doc": "The deformation domain factor.", "sig": "@OpenNN.ResponseOptimization.get_deformation_domain_factor() -> float"},
       {"name": "get_descriptives", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "list", "doc": "The descriptives.", "sig": "@OpenNN.ResponseOptimization.get_descriptives(str) -> list"},
-      {"name": "get_variables_and_descriptives", "params": [{"name": "role", "type": "str", "optional": false}], "returns": "list", "doc": "The variables and descriptives.", "sig": "@OpenNN.ResponseOptimization.get_variables_and_descriptives(str) -> list"},
+      {"name": "get_variables_and_descriptives", "params": [{"name": "role", "type": "VariableRole", "optional": false}], "returns": "list", "doc": "The variables and descriptives.", "sig": "@OpenNN.ResponseOptimization.get_variables_and_descriptives(VariableRole) -> list"},
       {"name": "get_utopian_point", "params": [], "returns": "list[float]", "doc": "The utopian point.", "sig": "@OpenNN.ResponseOptimization.get_utopian_point() -> list[float]"},
       {"name": "get_advised_point", "params": [{"name": "pareto_front", "type": "list[list[float]]", "optional": false}, {"name": "importance_scale", "type": "list[float]", "optional": true}], "returns": "list", "doc": "The advised point.", "sig": "@OpenNN.ResponseOptimization.get_advised_point(list[list[float]], list[float]?) -> list"},
       {"name": "combine_input", "params": [{"name": "present_random_values", "type": "list[list[float]]", "optional": false}], "returns": "list", "doc": "Combine input.", "sig": "@OpenNN.ResponseOptimization.combine_input(list[list[float]]) -> list"},
@@ -1115,7 +1248,9 @@
       {"name": "perform_single_objective_optimization", "params": [], "returns": "list[list[float]]", "doc": "Perform the single objective optimization.", "sig": "@OpenNN.ResponseOptimization.perform_single_objective_optimization() -> list[list[float]]"},
       {"name": "perform_multiobjective_optimization", "params": [], "returns": "list[list[float]]", "doc": "Perform the multiobjective optimization.", "sig": "@OpenNN.ResponseOptimization.perform_multiobjective_optimization() -> list[list[float]]"},
       {"name": "perform_response_optimization", "params": [], "returns": "list[list[float]]", "doc": "Perform the response optimization.", "sig": "@OpenNN.ResponseOptimization.perform_response_optimization() -> list[list[float]]"},
-      {"name": "get_objectives_number", "params": [], "returns": "int", "doc": "The objectives number.", "sig": "@OpenNN.ResponseOptimization.get_objectives_number() -> int"}]},
+      {"name": "get_objectives_number", "params": [], "returns": "int", "doc": "The objectives number.", "sig": "@OpenNN.ResponseOptimization.get_objectives_number() -> int"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "ModelExpression", "doc": "Writes a trained network as source code in C, Python or JavaScript.", "parent": null, "resource": true, "constructor": {"name": "ModelExpression", "params": [{"name": "neuralnetwork", "type": "NeuralNetwork", "optional": false}], "returns": "ModelExpression", "doc": "A new ModelExpression.", "sig": "@OpenNN.ModelExpression(NeuralNetwork) -> ModelExpression"}, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.ModelExpression.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.ModelExpression.closed() -> bool"},
@@ -1142,13 +1277,15 @@
       {"name": "subheader_javascript", "params": [], "returns": "str", "doc": "Subheader javascript.", "sig": "@OpenNN.ModelExpression.subheader_javascript() -> str"},
       {"name": "get_expression_javascript", "params": [{"name": "data", "type": "list", "optional": false}], "returns": "str", "doc": "The expression javascript.", "sig": "@OpenNN.ModelExpression.get_expression_javascript(list) -> str"},
       {"name": "replace_reserved_keywords", "params": [{"name": "text", "type": "str", "optional": false}], "returns": "str", "doc": "Replace reserved keywords.", "sig": "@OpenNN.ModelExpression.replace_reserved_keywords(str) -> str"},
-      {"name": "fix_get_expression_outputs", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "names", "type": "list[str]", "optional": false}, {"name": "text2", "type": "str", "optional": false}], "returns": "list[str]", "doc": "Fix get expression outputs.", "sig": "@OpenNN.ModelExpression.fix_get_expression_outputs(str, list[str], str) -> list[str]"},
+      {"name": "fix_get_expression_outputs", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "names", "type": "list[str]", "optional": false}, {"name": "programming_language", "type": "ProgrammingLanguage", "optional": false}], "returns": "list[str]", "doc": "Fix get expression outputs.", "sig": "@OpenNN.ModelExpression.fix_get_expression_outputs(str, list[str], ProgrammingLanguage) -> list[str]"},
       {"name": "fix_feature_names", "params": [{"name": "names", "type": "list[str]", "optional": false}], "returns": "list[str]", "doc": "Fix feature names.", "sig": "@OpenNN.ModelExpression.fix_feature_names(list[str]) -> list[str]"},
       {"name": "fix_output_names", "params": [{"name": "names", "type": "list[str]", "optional": false}], "returns": "list[str]", "doc": "Fix output names.", "sig": "@OpenNN.ModelExpression.fix_output_names(list[str]) -> list[str]"},
       {"name": "save_python", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "data", "type": "list", "optional": false}], "returns": "None", "doc": "Save the python.", "sig": "@OpenNN.ModelExpression.save_python(str, list) -> None"},
       {"name": "save_c", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "data", "type": "list", "optional": false}], "returns": "None", "doc": "Save the c.", "sig": "@OpenNN.ModelExpression.save_c(str, list) -> None"},
       {"name": "save_javascript", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "data", "type": "list", "optional": false}], "returns": "None", "doc": "Save the javascript.", "sig": "@OpenNN.ModelExpression.save_javascript(str, list) -> None"},
-      {"name": "save_api", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "data", "type": "list", "optional": false}], "returns": "None", "doc": "Save the api.", "sig": "@OpenNN.ModelExpression.save_api(str, list) -> None"}]},
+      {"name": "save_api", "params": [{"name": "text", "type": "str", "optional": false}, {"name": "data", "type": "list", "optional": false}], "returns": "None", "doc": "Save the api.", "sig": "@OpenNN.ModelExpression.save_api(str, list) -> None"}], "statics": [
+      ], "constants": [
+      ]},
     {"name": "KMeans", "doc": "K-means clustering of the rows of a matrix.", "parent": null, "resource": true, "constructor": {"name": "KMeans", "params": [{"name": "clusters", "type": "int", "optional": true}, {"name": "n", "type": "int", "optional": true}], "returns": "KMeans", "doc": "A new KMeans.", "sig": "@OpenNN.KMeans(int?, int?) -> KMeans"}, "methods": [
       {"name": "close", "params": [], "returns": "None", "doc": "Release the resource now. Safe to call twice.", "sig": "@OpenNN.KMeans.close() -> None"},
       {"name": "closed", "params": [], "returns": "bool", "doc": "True once the resource was released.", "sig": "@OpenNN.KMeans.closed() -> bool"},
@@ -1160,4 +1297,6 @@
       {"name": "get_clusters_number", "params": [], "returns": "int", "doc": "The clusters number.", "sig": "@OpenNN.KMeans.get_clusters_number() -> int"},
       {"name": "fit", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}], "returns": "None", "doc": "Fit.", "sig": "@OpenNN.KMeans.fit(list[list[float]]) -> None"},
       {"name": "set_cluster_number", "params": [{"name": "n", "type": "int", "optional": false}], "returns": "None", "doc": "Set the cluster number.", "sig": "@OpenNN.KMeans.set_cluster_number(int) -> None"},
-      {"name": "set_centers_random", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}], "returns": "None", "doc": "Set the centers random.", "sig": "@OpenNN.KMeans.set_centers_random(list[list[float]]) -> None"}]}]}
+      {"name": "set_centers_random", "params": [{"name": "matrix", "type": "list[list[float]]", "optional": false}], "returns": "None", "doc": "Set the centers random.", "sig": "@OpenNN.KMeans.set_centers_random(list[list[float]]) -> None"}], "statics": [
+      ], "constants": [
+      ]}]}

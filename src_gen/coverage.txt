@@ -14,7 +14,7 @@ skipped, by reason:
      7  parameter 1: XML plumbing
      7  internal: one batch of the training loop
      6  internal: optimizer state
-     5  same call as another form that takes the name as text
+     5  same call as another form
      5  internal step
      4  internal step of read_csv
      4  parameter 1: type not mapped: ifstream
@@ -37,8 +37,8 @@ skipped, by reason:
 
 every skipped declaration:
   Dataset.get_batches: internal: batches of the training loop
-  Dataset.set_codification: same call as another form that takes the name as text
-  Dataset.set_missing_values_method: same call as another form that takes the name as text
+  Dataset.set_codification: same call as another form
+  Dataset.set_missing_values_method: same call as another form
   Dataset.from_XML: XML plumbing: use save and load
   Dataset.to_XML: XML plumbing: use save and load
   Dataset.split_samples: internal
@@ -67,7 +67,7 @@ every skipped declaration:
   NeuralNetwork.get_layer_parameter_views: internal: raw buffers
   NeuralNetwork.reference_all_layers: internal
   NeuralNetwork.set_layer_input_indices: parameter 2: C++ initializer list (initializer_list<string>)
-  NeuralNetwork.calculate_outputs: same call as another form that takes the name as text
+  NeuralNetwork.calculate_outputs: same call as another form
   NeuralNetwork.from_XML: XML plumbing: use save and load
   NeuralNetwork.inputs_from_XML: parameter 1: XML plumbing (XMLElement*)
   NeuralNetwork.layers_from_XML: parameter 1: XML plumbing (XMLElement*)
@@ -86,7 +86,7 @@ every skipped declaration:
   Addition3d.back_propagate: internal training step
   Addition3d.from_XML: XML plumbing: use save and load
   Addition3d.to_XML: XML plumbing: use save and load
-  Bounding.set_bounding_method: same call as another form that takes the name as text
+  Bounding.set_bounding_method: same call as another form
   Bounding.forward_propagate: internal training step
   Bounding.from_XML: XML plumbing: use save and load
   Bounding.to_XML: XML plumbing: use save and load
@@ -137,7 +137,7 @@ every skipped declaration:
   Pooling.back_propagate_average_pooling: internal
   Pooling.from_XML: XML plumbing: use save and load
   Pooling.to_XML: XML plumbing: use save and load
-  Pooling3d.set_pooling_method: same call as another form that takes the name as text
+  Pooling3d.set_pooling_method: same call as another form
   Pooling3d.forward_propagate: internal training step
   Pooling3d.back_propagate: internal training step
   Pooling3d.from_XML: XML plumbing: use save and load

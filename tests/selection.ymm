@@ -57,8 +57,8 @@ define function main(): {
 
     ~ the same through a model selection
     let ms = OpenNN.ModelSelection(ts)
-    ms.set_neurons_selection("GrowingNeurons")
-    ms.set_inputs_selection("GrowingInputs")
+    ms.set_neurons_selection(OpenNN.NeuronsSelectionMethod.GROWING_NEURONS)
+    ms.set_inputs_selection(OpenNN.InputsSelectionMethod.GROWING_INPUTS)
     let ns = ms.get_neurons_selection()
     let insel = ms.get_inputs_selection()
     println(ns.get_name(), insel.get_name(), ms.has_training_strategy())
@@ -69,7 +69,7 @@ define function main(): {
     insel.set_trials_number(1)
     insel.set_maximum_epochs(3)
     println(ms.perform_neurons_selection()["optimal_neurons_number"] >= 1)
-    ms.set_inputs_selection("GeneticAlgorithm")
+    ms.set_inputs_selection(OpenNN.InputsSelectionMethod.GENETIC_ALGORITHM)
     try: { insel.get_name() } catch Error as e do: { println("replaced:", e.message.startswith("OpenNN: this InputsSelection was replaced")) }
     println(ms.get_inputs_selection().get_name())
     ms.save("selection.xml")

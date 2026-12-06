@@ -18,15 +18,15 @@ void reg_functions_random(Module &m) {
 	m.fn("random_uniform", {{"value?", "float"}, {"value2?", "float"}}, "float", "Random uniform.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 0) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_uniform());  return r; }
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_uniform(fromV<type>(a.v(0), a)));  return r; }
-		if (n == 2 && fits(a.v(0), T7) && fits(a.v(1), T7)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_uniform(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_uniform(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T17) && fits(a.v(1), T17)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_uniform(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.random_uniform");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.random_uniform", e); } });
 	m.fn("random_normal", {{"value?", "float"}, {"value2?", "float"}}, "float", "Random normal.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 0) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_normal());  return r; }
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_normal(fromV<type>(a.v(0), a)));  return r; }
-		if (n == 2 && fits(a.v(0), T7) && fits(a.v(1), T7)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_normal(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_normal(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T17) && fits(a.v(1), T17)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_normal(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.random_normal");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.random_normal", e); } });
 	m.fn("random_integer", {{"n", "int"}, {"n2", "int"}}, "int", "Random integer.", [=](Args &a) -> Value { try {
@@ -37,27 +37,27 @@ void reg_functions_random(Module &m) {
 	m.fn("random_bool", {{"value?", "float"}}, "bool", "Random bool.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 0) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_bool());  return r; }
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_bool(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::random_bool(fromV<type>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.random_bool");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.random_bool", e); } });
 	m.fn("set_random_uniform", {{"values", "list[float] | list[list[float]]"}, {"value?", "float"}, {"value2?", "float"}}, "None", "Set the random uniform.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T8)) { auto out0 = fromV<VectorR>(a.v(0), a); opennn::set_random_uniform(out0); writeBack(a, 0, out0); return Value::None(); }
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T7)) { auto out0 = fromV<VectorR>(a.v(0), a); opennn::set_random_uniform(out0, fromV<type>(a.v(1), a)); writeBack(a, 0, out0); return Value::None(); }
-		if (n == 3 && fits(a.v(0), T8) && fits(a.v(1), T7) && fits(a.v(2), T7)) { auto out0 = fromV<VectorR>(a.v(0), a); opennn::set_random_uniform(out0, fromV<type>(a.v(1), a), fromV<type>(a.v(2), a)); writeBack(a, 0, out0); return Value::None(); }
-		if (n == 1 && fits(a.v(0), T6)) { auto out0 = fromV<MatrixR>(a.v(0), a); opennn::set_random_uniform(out0); writeBack(a, 0, out0); return Value::None(); }
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T7)) { auto out0 = fromV<MatrixR>(a.v(0), a); opennn::set_random_uniform(out0, fromV<type>(a.v(1), a)); writeBack(a, 0, out0); return Value::None(); }
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T7) && fits(a.v(2), T7)) { auto out0 = fromV<MatrixR>(a.v(0), a); opennn::set_random_uniform(out0, fromV<type>(a.v(1), a), fromV<type>(a.v(2), a)); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 1 && fits(a.v(0), T18)) { auto out0 = fromV<VectorR>(a.v(0), a); opennn::set_random_uniform(out0); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T17)) { auto out0 = fromV<VectorR>(a.v(0), a); opennn::set_random_uniform(out0, fromV<type>(a.v(1), a)); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 3 && fits(a.v(0), T18) && fits(a.v(1), T17) && fits(a.v(2), T17)) { auto out0 = fromV<VectorR>(a.v(0), a); opennn::set_random_uniform(out0, fromV<type>(a.v(1), a), fromV<type>(a.v(2), a)); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 1 && fits(a.v(0), T14)) { auto out0 = fromV<MatrixR>(a.v(0), a); opennn::set_random_uniform(out0); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T17)) { auto out0 = fromV<MatrixR>(a.v(0), a); opennn::set_random_uniform(out0, fromV<type>(a.v(1), a)); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T17) && fits(a.v(2), T17)) { auto out0 = fromV<MatrixR>(a.v(0), a); opennn::set_random_uniform(out0, fromV<type>(a.v(1), a), fromV<type>(a.v(2), a)); writeBack(a, 0, out0); return Value::None(); }
 		throw noMatch(a, "OpenNN.set_random_uniform");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.set_random_uniform", e); } });
 	m.fn("set_random_integer", {{"matrix", "list[list[float]]"}, {"n", "int"}, {"n2", "int"}}, "None", "Set the random integer.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T0) && fits(a.v(2), T0)) { auto out0 = fromV<MatrixR>(a.v(0), a); opennn::set_random_integer(out0, fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a)); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T0) && fits(a.v(2), T0)) { auto out0 = fromV<MatrixR>(a.v(0), a); opennn::set_random_integer(out0, fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a)); writeBack(a, 0, out0); return Value::None(); }
 		throw noMatch(a, "OpenNN.set_random_integer");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.set_random_integer", e); } });
 	m.fn("shuffle", {{"v", "list[bool]"}}, "None", "Shuffle.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T18)) { auto out0 = fromV<VectorB>(a.v(0), a); opennn::shuffle(out0); writeBack(a, 0, out0); return Value::None(); }
+		if (n == 1 && fits(a.v(0), T33)) { auto out0 = fromV<VectorB>(a.v(0), a); opennn::shuffle(out0); writeBack(a, 0, out0); return Value::None(); }
 		throw noMatch(a, "OpenNN.shuffle");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.shuffle", e); } });
 	m.fn("shuffle_vector_blocks", {{"indices", "list[int]"}, {"n?", "int"}}, "None", "Shuffle vector blocks.", [=](Args &a) -> Value { try {

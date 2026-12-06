@@ -22,7 +22,7 @@ define function main(): {
     OpenNN.set_seed(3)
     let d = line()
     ~ every optimizer, on the same problem
-    for name in ["QuasiNewtonMethod", "LevenbergMarquardt", "AdaptiveMomentEstimation", "StochasticGradientDescent"] do: {
+    for name in [OpenNN.OptimizationAlgorithm.QUASI_NEWTON_METHOD, OpenNN.OptimizationAlgorithm.LEVENBERG_MARQUARDT, OpenNN.OptimizationAlgorithm.ADAPTIVE_MOMENT_ESTIMATION, OpenNN.OptimizationAlgorithm.STOCHASTIC_GRADIENT_DESCENT] do: {
         let net = OpenNN.ApproximationNetwork([1], [6], [1])
         net.set_display(false)
         let ts = OpenNN.TrainingStrategy(net, d)
@@ -35,13 +35,13 @@ define function main(): {
     }
 
     ~ every loss for approximation, with and without regularization
-    for lossName in ["MeanSquaredError", "NormalizedSquaredError", "MinkowskiError"] do: {
+    for lossName in [OpenNN.LossMethod.MEAN_SQUARED_ERROR, OpenNN.LossMethod.NORMALIZED_SQUARED_ERROR, OpenNN.LossMethod.MINKOWSKI_ERROR] do: {
         let net = OpenNN.ApproximationNetwork([1], [4], [1])
         net.set_display(false)
         let ts = OpenNN.TrainingStrategy(net, d)
         ts.set_loss(lossName)
         let loss = ts.get_loss()
-        loss.set_regularization_method("L2")
+        loss.set_regularization_method(OpenNN.RegularizationMethod.L2)
         loss.set_regularization_weight(0.001)
         println(lossName, loss.get_name(), loss.get_regularization_method(), loss.get_regularization_weight() > 0.0)
         ts.get_optimization_algorithm().set_display(false)
@@ -49,8 +49,8 @@ define function main(): {
         println(improved(ts.train()))
     }
     let mink = OpenNN.MinkowskiError()
-    mink.set_Minkowski_parameter(1.5)
-    println(mink.get_Minkowski_parameter())
+    mink.set_minkowski_parameter(1.5)
+    println(mink.get_minkowski_parameter())
 
     ~ an optimizer made apart from a training strategy
     let adam = OpenNN.AdaptiveMomentEstimation()
@@ -64,10 +64,10 @@ define function main(): {
     c.set_display(false)
     c.impute_missing_values_mean()
     c.split_samples_random(0.6, 0.2, 0.2)
-    let cn = OpenNN.ClassificationNetwork([c.get_features_number("Input")], [6], [1])
+    let cn = OpenNN.ClassificationNetwork([c.get_features_number(OpenNN.VariableRole.INPUT)], [6], [1])
     cn.set_display(false)
     let cts = OpenNN.TrainingStrategy(cn, c)
-    cts.set_loss("CrossEntropyError2d")
+    cts.set_loss(OpenNN.LossMethod.CROSS_ENTROPY_ERROR_2D)
     cts.get_optimization_algorithm().set_display(false)
     cts.get_optimization_algorithm().set_maximum_epochs(100)
     println(improved(cts.train()), cts.get_loss().get_name())
@@ -109,7 +109,7 @@ define function main(): {
     ts2.load("strategy.xml")
     println(ts2.get_optimization_algorithm().get_name() === ts.get_optimization_algorithm().get_name())
 
-    try: { ts.set_loss("NoSuchLoss") } catch Error as e do: { println(e.message.startswith("OpenNN.TrainingStrategy.set_loss:")) }
-    try: { ts.set_optimization_algorithm("Magic") } catch Error as e do: { println(e.message.startswith("OpenNN.TrainingStrategy.set_optimization_algorithm:")) }
-    try: { ts.get_loss().set_regularization_method("L7") } catch Error as e do: { println(typeof(e.message)) }
+    try: { ts.set_loss(99) } catch Error as e do: { println(e.message.startswith("OpenNN.TrainingStrategy.set_loss:")) }
+    try: { ts.set_optimization_algorithm(99) } catch Error as e do: { println(e.message.startswith("OpenNN.TrainingStrategy.set_optimization_algorithm:")) }
+    try: { ts.get_loss().set_regularization_method(99) } catch Error as e do: { println(typeof(e.message)) }
 }

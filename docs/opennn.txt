@@ -294,11 +294,107 @@ FUNCTION: OpenNN.get_random_element(indices: list[int]) -> int
     The random element.
 
 ----------------------------------------------------------------------------
+ENUM: OpenNN.ActivationFunction
+    An activation function of a layer. LOGISTIC is the same as SIGMOID; SOFTMAX is for the last layer of a classifier (Dense2d only). Members: SIGMOID = 0, HYPERBOLIC_TANGENT = 1, LINEAR = 2, RECTIFIED_LINEAR = 3, SCALED_EXPONENTIAL_LINEAR = 4, SOFTMAX = 5, LOGISTIC = 6
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.LossMethod
+    A loss for TrainingStrategy.set_loss. Members: MEAN_SQUARED_ERROR = 0, NORMALIZED_SQUARED_ERROR = 1, WEIGHTED_SQUARED_ERROR = 2, MINKOWSKI_ERROR = 3, CROSS_ENTROPY_ERROR_2D = 4, CROSS_ENTROPY_ERROR_3D = 5
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.OptimizationAlgorithm
+    An optimizer for TrainingStrategy.set_optimization_algorithm. Members: ADAPTIVE_MOMENT_ESTIMATION = 0, STOCHASTIC_GRADIENT_DESCENT = 1, QUASI_NEWTON_METHOD = 2, LEVENBERG_MARQUARDT = 3
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.InputsSelectionMethod
+    An inputs selection algorithm for ModelSelection.set_inputs_selection. Members: GROWING_INPUTS = 0, GENETIC_ALGORITHM = 1
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.NeuronsSelectionMethod
+    A neurons selection algorithm for ModelSelection.set_neurons_selection. Members: GROWING_NEURONS = 0
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.VariableRole
+    What a variable is used for. INPUT_TARGET and DECODER are set by OpenNN's own algorithms. Members: INPUT = 0, TARGET = 1, TIME = 2, DECODER = 3, INPUT_TARGET = 4, NONE = 5
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.SampleRole
+    The set a sample belongs to; NONE leaves it out. Members: TRAINING = 0, VALIDATION = 1, TESTING = 2, NONE = 3
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.Scaler
+    How a variable is scaled. Members: NONE = 0, MINIMUM_MAXIMUM = 1, MEAN_STANDARD_DEVIATION = 2, STANDARD_DEVIATION = 3, LOGARITHM = 4, IMAGE_MIN_MAX = 5
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.ConvolutionType
+    The padding of a Convolutional layer. Members: VALID = 0, SAME = 1
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.BoundingMethod
+    OpenNN's Bounding.BoundingMethod. Members: NO_BOUNDING = 0, BOUNDING = 1
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.CorrelationMethod
+    OpenNN's Correlation.Method. Members: PEARSON = 0, SPEARMAN = 1
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.CorrelationForm
+    OpenNN's Correlation.Form. Members: LINEAR = 0, SIGMOID = 1, LOGARITHMIC = 2, EXPONENTIAL = 3, POWER = 4
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.Codification
+    OpenNN's Dataset.Codification. Members: UTF8 = 0, SHIFT_JIS = 1
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.Separator
+    OpenNN's Dataset.Separator. Members: NONE = 0, SPACE = 1, TAB = 2, COMMA = 3, SEMICOLON = 4
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.MissingValuesMethod
+    OpenNN's Dataset.MissingValuesMethod. Members: UNUSE = 0, MEAN = 1, MEDIAN = 2, INTERPOLATION = 3
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.InputsSelectionStoppingCondition
+    OpenNN's InputsSelection.StoppingCondition. Members: MAXIMUM_TIME = 0, SELECTION_ERROR_GOAL = 1, MAXIMUM_INPUTS = 2, MINIMUM_INPUTS = 3, MAXIMUM_EPOCHS = 4, MAXIMUM_SELECTION_FAILURES = 5
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.RegularizationMethod
+    OpenNN's Loss.RegularizationMethod. Members: L1 = 0, L2 = 1, ELASTIC_NET = 2, NO_REGULARIZATION = 3
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.ProgrammingLanguage
+    OpenNN's ModelExpression.ProgrammingLanguage. Members: C = 0, PYTHON = 1, JAVA_SCRIPT = 2, PHP = 3
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.NeuronSelectionStoppingCondition
+    OpenNN's NeuronSelection.StoppingCondition. Members: MAXIMUM_TIME = 0, SELECTION_ERROR_GOAL = 1, MAXIMUM_EPOCHS = 2, MAXIMUM_SELECTION_FAILURES = 3, MAXIMUM_NEURONS = 4
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.OptimizerStoppingCondition
+    OpenNN's Optimizer.StoppingCondition. Members: NONE = 0, MINIMUM_LOSS_DECREASE = 1, LOSS_GOAL = 2, MAXIMUM_SELECTION_ERROR_INCREASES = 3, MAXIMUM_EPOCHS_NUMBER = 4, MAXIMUM_TIME = 5
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.PoolingMethod
+    OpenNN's Pooling3d.PoolingMethod. Members: MAX_POOLING = 0, AVERAGE_POOLING = 1
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.ConditionType
+    OpenNN's ResponseOptimization.ConditionType. Members: NONE = 0, BETWEEN = 1, EQUAL_TO = 2, LESS_EQUAL_TO = 3, GREATER_EQUAL_TO = 4, LESS_THAN = 5, GREATER_THAN = 6, MINIMIZE = 7, MAXIMIZE = 8, PAST = 9
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.DateFormat
+    OpenNN's DateFormat. Members: AUTO = 0, DMY = 1, MDY = 2, YMD = 3
+
+----------------------------------------------------------------------------
+ENUM: OpenNN.VariableType
+    OpenNN's VariableType. Members: NONE = 0, NUMERIC = 1, BINARY = 2, CATEGORICAL = 3, DATE_TIME = 4, CONSTANT = 5
+
+----------------------------------------------------------------------------
 CLASS: OpenNN.Dataset
-    A table of samples (rows) and variables (columns), with a role for each: "Input", "Target", "Time" or "None" for variables, "Training", "Validation", "Testing" or "None" for samples. Read from a CSV file or filled with set_data. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+    A table of samples (rows) and variables (columns), with a role for each: a VariableRole (INPUT, TARGET, TIME, ...) for variables, a SampleRole (TRAINING, VALIDATION, TESTING, NONE) for samples. Read from a CSV file or filled with set_data. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Dataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) -> Dataset
+CONSTRUCTOR: OpenNN.Dataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) -> Dataset
     A new Dataset.
 
 
@@ -310,7 +406,7 @@ METHOD: Dataset.closed() -> bool
     True once the resource was released.
 
 
-METHOD: Dataset.get_samples_number(text?: str) -> int
+METHOD: Dataset.get_samples_number(sample_role?: SampleRole) -> int
     The samples number.
 
 
@@ -318,7 +414,7 @@ METHOD: Dataset.get_used_samples_number() -> int
     The used samples number.
 
 
-METHOD: Dataset.get_sample_indices(text: str) -> list[int]
+METHOD: Dataset.get_sample_indices(sample_role: SampleRole) -> list[int]
     The sample indices.
 
 
@@ -326,11 +422,11 @@ METHOD: Dataset.get_used_sample_indices() -> list[int]
     The used sample indices.
 
 
-METHOD: Dataset.get_sample_role(n: int) -> str
+METHOD: Dataset.get_sample_role(n: int) -> SampleRole
     The sample role.
 
 
-METHOD: Dataset.get_sample_roles() -> list[str]
+METHOD: Dataset.get_sample_roles() -> list[SampleRole]
     The sample roles.
 
 
@@ -342,7 +438,7 @@ METHOD: Dataset.get_sample_role_numbers() -> list[int]
     The sample role numbers.
 
 
-METHOD: Dataset.get_variables_number(text?: str) -> int
+METHOD: Dataset.get_variables_number(variable_role?: VariableRole) -> int
     The variables number.
 
 
@@ -350,7 +446,7 @@ METHOD: Dataset.get_used_variables_number() -> int
     The used variables number.
 
 
-METHOD: Dataset.get_variables(text?: str) -> list
+METHOD: Dataset.get_variables(variable_role?: VariableRole) -> list
     The variables.
 
 
@@ -358,7 +454,7 @@ METHOD: Dataset.get_variable_index(text: str | int) -> int
     The variable index.
 
 
-METHOD: Dataset.get_variable_indices(text: str) -> list[int]
+METHOD: Dataset.get_variable_indices(variable_role: VariableRole) -> list[int]
     The variable indices.
 
 
@@ -366,19 +462,19 @@ METHOD: Dataset.get_used_variables_indices() -> list[int]
     The used variables indices.
 
 
-METHOD: Dataset.get_variable_names(text?: str) -> list[str]
+METHOD: Dataset.get_variable_names(variable_role?: VariableRole) -> list[str]
     The variable names.
 
 
-METHOD: Dataset.get_variable_type(index: int) -> str
+METHOD: Dataset.get_variable_type(index: int) -> VariableType
     The variable type.
 
 
-METHOD: Dataset.get_variable_types(indices: list[int]) -> list[str]
+METHOD: Dataset.get_variable_types(indices: list[int]) -> list[VariableType]
     The variable types.
 
 
-METHOD: Dataset.get_features_number(text?: str) -> int
+METHOD: Dataset.get_features_number(variable_role?: VariableRole) -> int
     The features number.
 
 
@@ -386,11 +482,11 @@ METHOD: Dataset.get_used_features_number() -> int
     The used features number.
 
 
-METHOD: Dataset.get_feature_names(text?: str) -> list[str]
+METHOD: Dataset.get_feature_names(variable_role?: VariableRole) -> list[str]
     The feature names.
 
 
-METHOD: Dataset.get_feature_indices(n?: int | str) -> list[list[int]] | list[int]
+METHOD: Dataset.get_feature_indices(n?: int | VariableRole) -> list[list[int]] | list[int]
     The feature indices.
 
 
@@ -402,23 +498,23 @@ METHOD: Dataset.get_feature_dimensions() -> list[int]
     The feature dimensions.
 
 
-METHOD: Dataset.get_shape(text: str) -> list[int]
+METHOD: Dataset.get_shape(variable_role: VariableRole) -> list[int]
     The shape.
 
 
-METHOD: Dataset.get_feature_scalers(text: str) -> list[str]
+METHOD: Dataset.get_feature_scalers(variable_role: VariableRole) -> list[Scaler]
     The feature scalers.
 
 
-METHOD: Dataset.get_data(text?: str, text2?: str) -> list[list[float]]
+METHOD: Dataset.get_data(sample_role?: SampleRole, variable_role?: VariableRole) -> list[list[float]]
     The data.
 
 
-METHOD: Dataset.get_data_samples(text: str) -> list[list[float]]
+METHOD: Dataset.get_data_samples(sample_role: SampleRole) -> list[list[float]]
     The data samples.
 
 
-METHOD: Dataset.get_feature_data(text: str) -> list[list[float]]
+METHOD: Dataset.get_feature_data(variable_role: VariableRole) -> list[list[float]]
     The feature data.
 
 
@@ -462,11 +558,11 @@ METHOD: Dataset.get_negative_words() -> list[str]
     The negative words.
 
 
-METHOD: Dataset.get_missing_values_method() -> str
+METHOD: Dataset.get_missing_values_method() -> MissingValuesMethod
     The missing values method.
 
 
-METHOD: Dataset.get_missing_values_method_string() -> str
+METHOD: Dataset.get_missing_values_method_string() -> MissingValuesMethod
     The missing values method string.
 
 
@@ -486,7 +582,7 @@ METHOD: Dataset.get_sample_ids() -> list[str]
     The sample ids.
 
 
-METHOD: Dataset.get_separator() -> str
+METHOD: Dataset.get_separator() -> Separator
     The separator.
 
 
@@ -494,11 +590,11 @@ METHOD: Dataset.get_separator_string() -> str
     The separator string.
 
 
-METHOD: Dataset.get_separator_name() -> str
+METHOD: Dataset.get_separator_name() -> Separator
     The separator name.
 
 
-METHOD: Dataset.get_codification() -> str
+METHOD: Dataset.get_codification() -> Codification
     The codification.
 
 
@@ -530,7 +626,7 @@ METHOD: Dataset.get_target_shape() -> list[int]
     The target shape.
 
 
-METHOD: Dataset.set(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) -> None
+METHOD: Dataset.set(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) -> None
     Set.
 
 
@@ -538,15 +634,15 @@ METHOD: Dataset.set_default() -> None
     Set the default.
 
 
-METHOD: Dataset.set_sample_roles(text: str | list[str] | list[int], text2?: str) -> None
+METHOD: Dataset.set_sample_roles(sample_role: SampleRole | list[SampleRole] | list[int], sample_role2?: SampleRole) -> None
     Set the sample roles.
 
 
-METHOD: Dataset.set_sample_role(n: int, text: str) -> None
+METHOD: Dataset.set_sample_role(n: int, sample_role: SampleRole) -> None
     Set the sample role.
 
 
-METHOD: Dataset.set_variables(data: list | str) -> None
+METHOD: Dataset.set_variables(data: list | VariableRole) -> None
     Set the variables.
 
 
@@ -562,7 +658,7 @@ METHOD: Dataset.set_default_variable_roles_forecasting() -> None
     Set the default variable roles forecasting.
 
 
-METHOD: Dataset.set_variable_roles(names: list[str] | str) -> None
+METHOD: Dataset.set_variable_roles(arg: list[VariableRole] | VariableRole) -> None
     Set the variable roles.
 
 
@@ -574,15 +670,15 @@ METHOD: Dataset.set_input_variables_unused() -> None
     Set the input variables unused.
 
 
-METHOD: Dataset.set_variable_role(n: int | str, text: str) -> None
+METHOD: Dataset.set_variable_role(n: int | str, variable_role: VariableRole) -> None
     Set the variable role.
 
 
-METHOD: Dataset.set_variable_type(n: int | str, text: str) -> None
+METHOD: Dataset.set_variable_type(n: int | str, variable_type: VariableType) -> None
     Set the variable type.
 
 
-METHOD: Dataset.set_variable_types(text: str) -> None
+METHOD: Dataset.set_variable_types(variable_type: VariableType) -> None
     Set the variable types.
 
 
@@ -594,7 +690,7 @@ METHOD: Dataset.set_variables_number(n: int) -> None
     Set the variables number.
 
 
-METHOD: Dataset.set_variable_scalers(text: str | list[str]) -> None
+METHOD: Dataset.set_variable_scalers(scaler: Scaler | list[Scaler]) -> None
     Set the variable scalers.
 
 
@@ -610,7 +706,7 @@ METHOD: Dataset.set_feature_names(names: list[str]) -> None
     Set the feature names.
 
 
-METHOD: Dataset.set_shape(text: str, indices: list[int]) -> None
+METHOD: Dataset.set_shape(variable_role: VariableRole, indices: list[int]) -> None
     Set the shape.
 
 
@@ -630,7 +726,7 @@ METHOD: Dataset.set_has_ids(flag: bool) -> None
     Set the has ids.
 
 
-METHOD: Dataset.set_separator(text: str) -> None
+METHOD: Dataset.set_separator(separator: Separator) -> None
     Set the separator.
 
 
@@ -638,11 +734,11 @@ METHOD: Dataset.set_separator_string(text: str) -> None
     Set the separator string.
 
 
-METHOD: Dataset.set_separator_name(text: str) -> None
+METHOD: Dataset.set_separator_name(separator: Separator) -> None
     Set the separator name.
 
 
-METHOD: Dataset.set_codification(text: str) -> None
+METHOD: Dataset.set_codification(codification: Codification) -> None
     Set the codification.
 
 
@@ -650,7 +746,7 @@ METHOD: Dataset.set_missing_values_label(text: str) -> None
     Set the missing values label.
 
 
-METHOD: Dataset.set_missing_values_method(text: str) -> None
+METHOD: Dataset.set_missing_values_method(missing_values_method: MissingValuesMethod) -> None
     Set the missing values method.
 
 
@@ -710,7 +806,7 @@ METHOD: Dataset.set_data_constant(value: float) -> None
     Set the data constant.
 
 
-METHOD: Dataset.calculate_feature_descriptives(text?: str) -> list
+METHOD: Dataset.calculate_feature_descriptives(variable_role?: VariableRole) -> list
     Calculate the feature descriptives.
 
 
@@ -730,7 +826,7 @@ METHOD: Dataset.calculate_testing_target_variable_descriptives() -> list
     Calculate the testing target variable descriptives.
 
 
-METHOD: Dataset.calculate_means(text: str, text2: str) -> list[float]
+METHOD: Dataset.calculate_means(sample_role: SampleRole, variable_role: VariableRole) -> list[float]
     Calculate the means.
 
 
@@ -738,7 +834,7 @@ METHOD: Dataset.calculate_used_negatives(n: int) -> int
     Calculate the used negatives.
 
 
-METHOD: Dataset.calculate_negatives(n: int, text: str) -> int
+METHOD: Dataset.calculate_negatives(n: int, sample_role: SampleRole) -> int
     Calculate the negatives.
 
 
@@ -798,11 +894,11 @@ METHOD: Dataset.scale_data() -> list
     Scale the data.
 
 
-METHOD: Dataset.scale_features(text: str) -> list
+METHOD: Dataset.scale_features(variable_role: VariableRole) -> list
     Scale the features.
 
 
-METHOD: Dataset.unscale_features(text: str, data: list) -> None
+METHOD: Dataset.unscale_features(variable_role: VariableRole, data: list) -> None
     Undo the scaling of the features.
 
 
@@ -810,15 +906,15 @@ METHOD: Dataset.calculate_target_distribution() -> list[int]
     Calculate the target distribution.
 
 
-METHOD: Dataset.calculate_Tukey_outliers(value?: float) -> list[list[int]]
+METHOD: Dataset.calculate_tukey_outliers(value?: float) -> list[list[int]]
     Calculate the Tukey outliers.
 
 
-METHOD: Dataset.replace_Tukey_outliers_with_NaN(value?: float) -> list[list[int]]
+METHOD: Dataset.replace_tukey_outliers_with_nan(value?: float) -> list[list[int]]
     Replace Tukey outliers with NaN.
 
 
-METHOD: Dataset.unuse_Tukey_outliers(value?: float) -> None
+METHOD: Dataset.unuse_tukey_outliers(value?: float) -> None
     Mark as unused: Tukey outliers.
 
 
@@ -1066,11 +1162,11 @@ METHOD: ImageDataset.set_random_vertical_translation_maximum(value: float) -> No
     Set the random vertical translation maximum.
 
 
-METHOD: ImageDataset.scale_features(text: str) -> list
+METHOD: ImageDataset.scale_features(variable_role: VariableRole) -> list
     Scale the features.
 
 
-METHOD: ImageDataset.unscale_features(text: str) -> None
+METHOD: ImageDataset.unscale_features(variable_role: VariableRole) -> None
     Undo the scaling of the features.
 
 
@@ -1158,7 +1254,7 @@ CLASS: OpenNN.TimeSeriesDataset
     A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.TimeSeriesDataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) -> TimeSeriesDataset
+CONSTRUCTOR: OpenNN.TimeSeriesDataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) -> TimeSeriesDataset
     A new TimeSeriesDataset.
 
 
@@ -1178,7 +1274,7 @@ METHOD: TimeSeriesDataset.get_multi_target() -> bool
     The multi target.
 
 
-METHOD: TimeSeriesDataset.get_data(sample_role: str, feature_role: str) -> list
+METHOD: TimeSeriesDataset.get_data(sample_role: SampleRole, feature_role: VariableRole) -> list
     The data.
 
 
@@ -1738,11 +1834,11 @@ METHOD: Bounding.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Bounding.get_bounding_method() -> str
+METHOD: Bounding.get_bounding_method() -> BoundingMethod
     The bounding method.
 
 
-METHOD: Bounding.get_bounding_method_string() -> str
+METHOD: Bounding.get_bounding_method_string() -> BoundingMethod
     The bounding method string.
 
 
@@ -1774,7 +1870,7 @@ METHOD: Bounding.set_output_shape(indices: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Bounding.set_bounding_method(text: str) -> None
+METHOD: Bounding.set_bounding_method(bounding_method: BoundingMethod) -> None
     Set the bounding method.
 
 
@@ -1806,7 +1902,7 @@ CLASS: OpenNN.Convolutional
     An OpenNN opennn::Convolutional. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Convolutional(indices?: list[int], indices2?: list[int], text?: str, indices3?: list[int], text2?: str, flag?: bool, text3?: str) -> Convolutional
+CONSTRUCTOR: OpenNN.Convolutional(indices?: list[int], indices2?: list[int], activation_function?: ActivationFunction, indices3?: list[int], convolution_type?: ConvolutionType, flag?: bool, text?: str) -> Convolutional
     A new Convolutional.
 
 
@@ -1814,7 +1910,7 @@ METHOD: Convolutional.get_batch_normalization() -> bool
     The batch normalization.
 
 
-METHOD: Convolutional.get_activation_function() -> str
+METHOD: Convolutional.get_activation_function() -> ActivationFunction
     The activation function.
 
 
@@ -1842,7 +1938,7 @@ METHOD: Convolutional.get_output_width() -> int
     The output width.
 
 
-METHOD: Convolutional.get_convolution_type() -> str
+METHOD: Convolutional.get_convolution_type() -> ConvolutionType
     The convolution type.
 
 
@@ -1890,11 +1986,11 @@ METHOD: Convolutional.get_input_width() -> int
     The input width.
 
 
-METHOD: Convolutional.set(indices?: list[int], indices2?: list[int], text?: str, indices3?: list[int], text2?: str, flag?: bool, text3?: str) -> None
+METHOD: Convolutional.set(indices?: list[int], indices2?: list[int], activation_function?: ActivationFunction, indices3?: list[int], convolution_type?: ConvolutionType, flag?: bool, text?: str) -> None
     Set.
 
 
-METHOD: Convolutional.set_activation_function(text: str) -> None
+METHOD: Convolutional.set_activation_function(activation_function: ActivationFunction) -> None
     Set the activation function.
 
 
@@ -1902,7 +1998,7 @@ METHOD: Convolutional.set_batch_normalization(flag: bool) -> None
     Set the batch normalization.
 
 
-METHOD: Convolutional.set_convolution_type(text: str) -> None
+METHOD: Convolutional.set_convolution_type(convolution_type: ConvolutionType) -> None
     Set the convolution type.
 
 
@@ -1934,7 +2030,7 @@ CLASS: OpenNN.Dense2d
     An OpenNN opennn::Dense<2>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Dense2d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: str | int, new_batch_normalization?: bool | str, new_label?: str) -> Dense2d
+CONSTRUCTOR: OpenNN.Dense2d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: ActivationFunction | int, new_batch_normalization?: bool | ActivationFunction, new_label?: str) -> Dense2d
     A new Dense2d.
 
 
@@ -1978,11 +2074,11 @@ METHOD: Dense2d.get_batch_normalization() -> bool
     The batch normalization.
 
 
-METHOD: Dense2d.get_activation_function() -> str
+METHOD: Dense2d.get_activation_function() -> ActivationFunction
     The activation function.
 
 
-METHOD: Dense2d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: str, new_batch_normalization?: bool, new_label?: str) -> None
+METHOD: Dense2d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: ActivationFunction, new_batch_normalization?: bool, new_label?: str) -> None
     Set.
 
 
@@ -2002,7 +2098,7 @@ METHOD: Dense2d.set_output_shape(new_output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Dense2d.set_activation_function(new_activation_function: str) -> None
+METHOD: Dense2d.set_activation_function(new_activation_function: ActivationFunction) -> None
     Set the activation function.
 
 
@@ -2026,7 +2122,7 @@ CLASS: OpenNN.Dense3d
     An OpenNN opennn::Dense<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Dense3d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: str | int, new_batch_normalization?: bool | str, new_label?: str) -> Dense3d
+CONSTRUCTOR: OpenNN.Dense3d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: ActivationFunction | int, new_batch_normalization?: bool | ActivationFunction, new_label?: str) -> Dense3d
     A new Dense3d.
 
 
@@ -2070,11 +2166,11 @@ METHOD: Dense3d.get_batch_normalization() -> bool
     The batch normalization.
 
 
-METHOD: Dense3d.get_activation_function() -> str
+METHOD: Dense3d.get_activation_function() -> ActivationFunction
     The activation function.
 
 
-METHOD: Dense3d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: str, new_batch_normalization?: bool, new_label?: str) -> None
+METHOD: Dense3d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: ActivationFunction, new_batch_normalization?: bool, new_label?: str) -> None
     Set.
 
 
@@ -2094,7 +2190,7 @@ METHOD: Dense3d.set_output_shape(new_output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Dense3d.set_activation_function(new_activation_function: str) -> None
+METHOD: Dense3d.set_activation_function(new_activation_function: ActivationFunction) -> None
     Set the activation function.
 
 
@@ -2370,11 +2466,11 @@ CLASS: OpenNN.Pooling
     An OpenNN opennn::Pooling. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Pooling(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], text?: str, text2?: str) -> Pooling
+CONSTRUCTOR: OpenNN.Pooling(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], pooling_method?: PoolingMethod, text?: str) -> Pooling
     A new Pooling.
 
 
-METHOD: Pooling.set(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], text?: str, text2?: str) -> None
+METHOD: Pooling.set(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], pooling_method?: PoolingMethod, text?: str) -> None
     Set.
 
 
@@ -2430,7 +2526,7 @@ METHOD: Pooling.get_pool_width() -> int
     The pool width.
 
 
-METHOD: Pooling.get_pooling_method() -> str
+METHOD: Pooling.get_pooling_method() -> PoolingMethod
     The pooling method.
 
 
@@ -2458,7 +2554,7 @@ METHOD: Pooling.set_pool_size(n: int, n2: int) -> None
     Set the pool size.
 
 
-METHOD: Pooling.set_pooling_method(text: str) -> None
+METHOD: Pooling.set_pooling_method(pooling_method: PoolingMethod) -> None
     Set the pooling method.
 
 
@@ -2470,7 +2566,7 @@ CLASS: OpenNN.Pooling3d
     An OpenNN opennn::Pooling3d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Pooling3d(indices?: list[int], text?: str, text2?: str) -> Pooling3d
+CONSTRUCTOR: OpenNN.Pooling3d(indices?: list[int], pooling_method?: PoolingMethod, text?: str) -> Pooling3d
     A new Pooling3d.
 
 
@@ -2482,7 +2578,7 @@ METHOD: Pooling3d.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Pooling3d.get_pooling_method() -> str
+METHOD: Pooling3d.get_pooling_method() -> PoolingMethod
     The pooling method.
 
 
@@ -2490,7 +2586,7 @@ METHOD: Pooling3d.write_pooling_method() -> str
     The pooling method, as text.
 
 
-METHOD: Pooling3d.set(indices: list[int], text: str, text2: str) -> None
+METHOD: Pooling3d.set(indices: list[int], pooling_method: PoolingMethod, text: str) -> None
     Set.
 
 
@@ -2498,7 +2594,7 @@ METHOD: Pooling3d.set_input_shape(indices: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Pooling3d.set_pooling_method(text: str) -> None
+METHOD: Pooling3d.set_pooling_method(pooling_method: PoolingMethod) -> None
     Set the pooling method.
 
 
@@ -2522,7 +2618,7 @@ METHOD: Recurrent.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Recurrent.get_activation_function() -> str
+METHOD: Recurrent.get_activation_function() -> ActivationFunction
     The activation function.
 
 
@@ -2538,7 +2634,7 @@ METHOD: Recurrent.set_output_shape(indices: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Recurrent.set_activation_function(text: str) -> None
+METHOD: Recurrent.set_activation_function(activation_function: ActivationFunction) -> None
     Set the activation function.
 
 
@@ -2586,7 +2682,7 @@ METHOD: Scaling2d.get_standard_deviations() -> list[float]
     The standard deviations.
 
 
-METHOD: Scaling2d.get_scalers() -> list[str]
+METHOD: Scaling2d.get_scalers() -> list[Scaler]
     The scalers.
 
 
@@ -2610,7 +2706,7 @@ METHOD: Scaling2d.set_min_max_range(min: float, max: float) -> None
     Set the min max range.
 
 
-METHOD: Scaling2d.set_scalers(new_scalers: list[str] | str) -> None
+METHOD: Scaling2d.set_scalers(new_scalers: list[Scaler] | Scaler) -> None
     Set the scalers.
 
 
@@ -2674,7 +2770,7 @@ METHOD: Scaling3d.get_standard_deviations() -> list[float]
     The standard deviations.
 
 
-METHOD: Scaling3d.get_scalers() -> list[str]
+METHOD: Scaling3d.get_scalers() -> list[Scaler]
     The scalers.
 
 
@@ -2698,7 +2794,7 @@ METHOD: Scaling3d.set_min_max_range(min: float, max: float) -> None
     Set the min max range.
 
 
-METHOD: Scaling3d.set_scalers(new_scalers: list[str] | str) -> None
+METHOD: Scaling3d.set_scalers(new_scalers: list[Scaler] | Scaler) -> None
     Set the scalers.
 
 
@@ -2762,7 +2858,7 @@ METHOD: Scaling4d.get_standard_deviations() -> list[float]
     The standard deviations.
 
 
-METHOD: Scaling4d.get_scalers() -> list[str]
+METHOD: Scaling4d.get_scalers() -> list[Scaler]
     The scalers.
 
 
@@ -2786,7 +2882,7 @@ METHOD: Scaling4d.set_min_max_range(min: float, max: float) -> None
     Set the min max range.
 
 
-METHOD: Scaling4d.set_scalers(new_scalers: list[str] | str) -> None
+METHOD: Scaling4d.set_scalers(new_scalers: list[Scaler] | Scaler) -> None
     Set the scalers.
 
 
@@ -2842,7 +2938,7 @@ METHOD: Unscaling.get_maximums() -> list[float]
     The maximums.
 
 
-METHOD: Unscaling.get_scalers() -> list[str]
+METHOD: Unscaling.get_scalers() -> list[Scaler]
     The scalers.
 
 
@@ -2866,7 +2962,7 @@ METHOD: Unscaling.set_min_max_range(value: float, value2: float) -> None
     Set the min max range.
 
 
-METHOD: Unscaling.set_scalers(names: list[str] | str) -> None
+METHOD: Unscaling.set_scalers(arg: list[Scaler] | Scaler) -> None
     Set the scalers.
 
 
@@ -2914,7 +3010,7 @@ METHOD: Loss.has_dataset() -> bool
     True when it has dataset.
 
 
-METHOD: Loss.get_regularization_method() -> str
+METHOD: Loss.get_regularization_method() -> RegularizationMethod
     The regularization method.
 
 
@@ -2930,7 +3026,7 @@ METHOD: Loss.set_dataset(dataset: Dataset) -> None
     Set the dataset.
 
 
-METHOD: Loss.set_regularization_method(text: str) -> None
+METHOD: Loss.set_regularization_method(regularization_method: RegularizationMethod) -> None
     Set the regularization method.
 
 
@@ -2946,7 +3042,7 @@ METHOD: Loss.set_normalization_coefficient() -> None
     Set the normalization coefficient.
 
 
-METHOD: Loss.get_Minkowski_parameter() -> float
+METHOD: Loss.get_minkowski_parameter() -> float
     The Minkowski parameter.
 
 
@@ -3026,7 +3122,7 @@ CONSTRUCTOR: OpenNN.MinkowskiError(neuralnetwork?: NeuralNetwork, dataset?: Data
     A new MinkowskiError.
 
 
-METHOD: MinkowskiError.get_Minkowski_parameter() -> float
+METHOD: MinkowskiError.get_minkowski_parameter() -> float
     The Minkowski parameter.
 
 
@@ -3034,7 +3130,7 @@ METHOD: MinkowskiError.set_default() -> None
     Set the default.
 
 
-METHOD: MinkowskiError.set_Minkowski_parameter(value: float) -> None
+METHOD: MinkowskiError.set_minkowski_parameter(value: float) -> None
     Set the Minkowski parameter.
 
 ----------------------------------------------------------------------------
@@ -4082,11 +4178,11 @@ METHOD: TrainingStrategy.set_neural_network(neuralnetwork: NeuralNetwork) -> Non
     Set the neural network.
 
 
-METHOD: TrainingStrategy.set_loss(text: str) -> None
+METHOD: TrainingStrategy.set_loss(loss_method: LossMethod) -> None
     Set the loss.
 
 
-METHOD: TrainingStrategy.set_optimization_algorithm(text: str) -> None
+METHOD: TrainingStrategy.set_optimization_algorithm(optimization_algorithm: OptimizationAlgorithm) -> None
     Set the optimization algorithm.
 
 
@@ -4230,7 +4326,7 @@ METHOD: TestingAnalysis.calculate_weighted_squared_error(matrix: list[list[float
     Calculate the weighted squared error.
 
 
-METHOD: TestingAnalysis.calculate_Minkowski_error(matrix: list[list[float]], matrix2: list[list[float]], value?: float) -> float
+METHOD: TestingAnalysis.calculate_minkowski_error(matrix: list[list[float]], matrix2: list[list[float]], value?: float) -> float
     Calculate the Minkowski error.
 
 
@@ -4326,7 +4422,7 @@ METHOD: TestingAnalysis.calculate_lift_chart(matrix: list[list[float]]) -> list[
     Calculate the lift chart.
 
 
-METHOD: TestingAnalysis.perform_Kolmogorov_Smirnov_analysis() -> dict
+METHOD: TestingAnalysis.perform_kolmogorov_smirnov_analysis() -> dict
     Perform the Kolmogorov Smirnov analysis.
 
 
@@ -4466,11 +4562,11 @@ METHOD: ModelSelection.set_default() -> None
     Set the default.
 
 
-METHOD: ModelSelection.set_neurons_selection(text: str) -> None
+METHOD: ModelSelection.set_neurons_selection(neurons_selection_method: NeuronsSelectionMethod) -> None
     Set the neurons selection.
 
 
-METHOD: ModelSelection.set_inputs_selection(text: str) -> None
+METHOD: ModelSelection.set_inputs_selection(inputs_selection_method: InputsSelectionMethod) -> None
     Set the inputs selection.
 
 
@@ -4526,11 +4622,11 @@ METHOD: ResponseOptimization.get_condition(name: str) -> dict
     The condition.
 
 
-METHOD: ResponseOptimization.set_condition(name: str, condition?: str, low?: float, up?: float) -> None
+METHOD: ResponseOptimization.set_condition(name: str, condition?: ConditionType, low?: float, up?: float) -> None
     Set the condition.
 
 
-METHOD: ResponseOptimization.set_formula_constraint(expression: str | function, op: str, low?: float, up?: float) -> None
+METHOD: ResponseOptimization.set_formula_constraint(expression: str | function, op: ConditionType, low?: float, up?: float) -> None
     Set the formula constraint.
 
 
@@ -4578,7 +4674,7 @@ METHOD: ResponseOptimization.get_descriptives(text: str) -> list
     The descriptives.
 
 
-METHOD: ResponseOptimization.get_variables_and_descriptives(role: str) -> list
+METHOD: ResponseOptimization.get_variables_and_descriptives(role: VariableRole) -> list
     The variables and descriptives.
 
 
@@ -4726,7 +4822,7 @@ METHOD: ModelExpression.replace_reserved_keywords(text: str) -> str
     Replace reserved keywords.
 
 
-METHOD: ModelExpression.fix_get_expression_outputs(text: str, names: list[str], text2: str) -> list[str]
+METHOD: ModelExpression.fix_get_expression_outputs(text: str, names: list[str], programming_language: ProgrammingLanguage) -> list[str]
     Fix get expression outputs.
 
 

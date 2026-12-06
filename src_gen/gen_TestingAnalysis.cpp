@@ -10,8 +10,8 @@ void reg_TestingAnalysis(Module &m) {
 		C.ctor({{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "A new TestingAnalysis.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::TestingAnalysis, opennn::TestingAnalysis>(new opennn::TestingAnalysis(), "TestingAnalysis");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) { void *made = own<opennn::TestingAnalysis, opennn::TestingAnalysis>(new opennn::TestingAnalysis(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "TestingAnalysis"); keep(a, 0, "TestingAnalysis"); return made; }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) { void *made = own<opennn::TestingAnalysis, opennn::TestingAnalysis>(new opennn::TestingAnalysis(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "TestingAnalysis"); keep(a, 0, "TestingAnalysis");keep(a, 1, "TestingAnalysis"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::TestingAnalysis, opennn::TestingAnalysis>(new opennn::TestingAnalysis(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "TestingAnalysis"); keep(a, 0, "TestingAnalysis"); return made; }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) { void *made = own<opennn::TestingAnalysis, opennn::TestingAnalysis>(new opennn::TestingAnalysis(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "TestingAnalysis"); keep(a, 0, "TestingAnalysis");keep(a, 1, "TestingAnalysis"); return made; }
 		throw noMatch(a, "OpenNN.TestingAnalysis");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis", e); } });
 		C.method("get_neural_network", {}, "NeuralNetwork", "The neural network.", [=](Args &a) -> Value { try {
@@ -36,12 +36,12 @@ void reg_TestingAnalysis(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.get_batch_size", e); } });
 		C.method("set_neural_network", {{"neuralnetwork", "NeuralNetwork"}}, "None", "Set the neural network.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) {  self->set_neural_network(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set_neural_network"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) {  self->set_neural_network(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set_neural_network"); return Value::None(); }
 		throw noMatch(a, "OpenNN.TestingAnalysis.set_neural_network");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.set_neural_network", e); } });
 		C.method("set_dataset", {{"dataset", "Dataset"}}, "None", "Set the dataset.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T13))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T27))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
 		throw noMatch(a, "OpenNN.TestingAnalysis.set_dataset");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.set_dataset", e); } });
 		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
@@ -83,13 +83,13 @@ void reg_TestingAnalysis(Module &m) {
 		C.method("calculate_absolute_errors_descriptives", {{"matrix?", "list[list[float]]"}, {"matrix2?", "list[list[float]]"}}, "list", "Calculate the absolute errors descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_absolute_errors_descriptives());  return r; }
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_absolute_errors_descriptives(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_absolute_errors_descriptives(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_absolute_errors_descriptives");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_absolute_errors_descriptives", e); } });
 		C.method("calculate_percentage_errors_descriptives", {{"matrix?", "list[list[float]]"}, {"matrix2?", "list[list[float]]"}}, "list", "Calculate the percentage errors descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_percentage_errors_descriptives());  return r; }
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_percentage_errors_descriptives(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_percentage_errors_descriptives(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_percentage_errors_descriptives");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_percentage_errors_descriptives", e); } });
 		C.method("calculate_error_data_descriptives", {}, "list", "Calculate the error data descriptives.", [=](Args &a) -> Value { try {
@@ -120,7 +120,7 @@ void reg_TestingAnalysis(Module &m) {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_errors());  return r; }
 		if (n == 1 && fits(a.v(0), T2)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_errors(fromV<string>(a.v(0), a)));  return r; }
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_errors(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_errors(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_errors");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_errors", e); } });
 		C.method("calculate_binary_classification_errors", {{"text?", "str"}}, "list[list[float]] | list[float]", "Calculate the binary classification errors.", [=](Args &a) -> Value { try {
@@ -137,45 +137,45 @@ void reg_TestingAnalysis(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_multiple_classification_errors", e); } });
 		C.method("calculate_normalized_squared_error", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "float", "Calculate the normalized squared error.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_normalized_squared_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_normalized_squared_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_normalized_squared_error");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_normalized_squared_error", e); } });
 		C.method("calculate_cross_entropy_error", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "float", "Calculate the cross entropy error.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_cross_entropy_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_cross_entropy_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_cross_entropy_error");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_cross_entropy_error", e); } });
 		C.method("calculate_cross_entropy_error_3d", {{"data", "list"}, {"matrix", "list[list[float]]"}}, "float", "Calculate the cross entropy error 3d.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T5) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_cross_entropy_error_3d(fromV<Tensor3>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_cross_entropy_error_3d(fromV<Tensor3>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_cross_entropy_error_3d");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_cross_entropy_error_3d", e); } });
 		C.method("calculate_weighted_squared_error", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"values?", "list[float]"}}, "float", "Calculate the weighted squared error.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_weighted_squared_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_weighted_squared_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<VectorR>(a.v(2), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_weighted_squared_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T18)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_weighted_squared_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<VectorR>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_weighted_squared_error");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_weighted_squared_error", e); } });
-		C.method("calculate_Minkowski_error", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"value?", "float"}}, "float", "Calculate the Minkowski error.", [=](Args &a) -> Value { try {
+		C.method("calculate_minkowski_error", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"value?", "float"}}, "float", "Calculate the Minkowski error.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_Minkowski_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_Minkowski_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<type>(a.v(2), a)));  return r; }
-		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_Minkowski_error");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_Minkowski_error", e); } });
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_Minkowski_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_Minkowski_error(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<type>(a.v(2), a)));  return r; }
+		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_minkowski_error");
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_minkowski_error", e); } });
 		C.method("calculate_masked_accuracy", {{"data", "list"}, {"matrix", "list[list[float]]"}}, "float", "Calculate the masked accuracy.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T5) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_masked_accuracy(fromV<Tensor3>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_masked_accuracy(fromV<Tensor3>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_masked_accuracy");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_masked_accuracy", e); } });
 		C.method("calculate_determination", {{"values", "list[float]"}, {"values2", "list[float]"}}, "float", "Calculate the determination.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_determination(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_determination(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_determination");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_determination", e); } });
 		C.method("linear_correlation", {{"matrix?", "list[list[float]]"}, {"matrix2?", "list[list[float]]"}}, "list", "Linear correlation.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->linear_correlation());  return r; }
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->linear_correlation(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->linear_correlation(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.linear_correlation");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.linear_correlation", e); } });
 		C.method("print_linear_correlations", {}, "None", "Print the linear correlations on the console.", [=](Args &a) -> Value { try {
@@ -196,7 +196,7 @@ void reg_TestingAnalysis(Module &m) {
 		C.method("calculate_binary_classification_tests", {{"value?", "float"}}, "list[float]", "Calculate the binary classification tests.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_binary_classification_tests());  return r; }
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_binary_classification_tests(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_binary_classification_tests(fromV<type>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_binary_classification_tests");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_binary_classification_tests", e); } });
 		C.method("print_binary_classification_tests", {}, "None", "Print the binary classification tests on the console.", [=](Args &a) -> Value { try {
@@ -206,30 +206,30 @@ void reg_TestingAnalysis(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.print_binary_classification_tests", e); } });
 		C.method("calculate_confusion_binary_classification", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"value", "float"}}, "list[list[int]]", "Calculate the confusion binary classification.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion_binary_classification(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<type>(a.v(2), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion_binary_classification(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<type>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_confusion_binary_classification");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_confusion_binary_classification", e); } });
 		C.method("calculate_confusion_multiple_classification", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "list[list[int]]", "Calculate the confusion multiple classification.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion_multiple_classification(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion_multiple_classification(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_confusion_multiple_classification");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_confusion_multiple_classification", e); } });
 		C.method("calculate_multilabel_confusion", {{"value", "float"}}, "list[list[list[int]]]", "Calculate the multilabel confusion.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_multilabel_confusion(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_multilabel_confusion(fromV<type>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_multilabel_confusion");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_multilabel_confusion", e); } });
 		C.method("calculate_confusion", {{"matrix?", "list[list[float]] | float"}, {"matrix2?", "list[list[float]]"}, {"value?", "float"}}, "list[list[int]]", "Calculate the confusion.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion());  return r; }
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion(fromV<type>(a.v(0), a)));  return r; }
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<type>(a.v(2), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_confusion(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<type>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_confusion");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_confusion", e); } });
 		C.method("calculate_positives_negatives_rate", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "list[int]", "Calculate the positives negatives rate.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_positives_negatives_rate(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_positives_negatives_rate(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_positives_negatives_rate");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_positives_negatives_rate", e); } });
 		C.method("perform_roc_analysis", {}, "dict", "Perform the roc analysis.", [=](Args &a) -> Value { try {
@@ -239,22 +239,22 @@ void reg_TestingAnalysis(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.perform_roc_analysis", e); } });
 		C.method("calculate_roc_curve", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "list[list[float]]", "Calculate the roc curve.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_roc_curve(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_roc_curve(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_roc_curve");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_roc_curve", e); } });
 		C.method("calculate_area_under_curve", {{"matrix", "list[list[float]]"}}, "float", "Calculate the area under curve.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_area_under_curve(fromV<MatrixR>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_area_under_curve(fromV<MatrixR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_area_under_curve");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_area_under_curve", e); } });
 		C.method("calculate_area_under_curve_confidence_limit", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "float", "Calculate the area under curve confidence limit.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_area_under_curve_confidence_limit(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_area_under_curve_confidence_limit(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_area_under_curve_confidence_limit");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_area_under_curve_confidence_limit", e); } });
 		C.method("calculate_optimal_threshold", {{"matrix", "list[list[float]]"}}, "float", "Calculate the optimal threshold.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_optimal_threshold(fromV<MatrixR>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_optimal_threshold(fromV<MatrixR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_optimal_threshold");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_optimal_threshold", e); } });
 		C.method("perform_cumulative_gain_analysis", {}, "list[list[float]]", "Perform the cumulative gain analysis.", [=](Args &a) -> Value { try {
@@ -264,12 +264,12 @@ void reg_TestingAnalysis(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.perform_cumulative_gain_analysis", e); } });
 		C.method("calculate_cumulative_gain", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "list[list[float]]", "Calculate the cumulative gain.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_cumulative_gain(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_cumulative_gain(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_cumulative_gain");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_cumulative_gain", e); } });
 		C.method("calculate_negative_cumulative_gain", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "list[list[float]]", "Calculate the negative cumulative gain.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_negative_cumulative_gain(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_negative_cumulative_gain(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_negative_cumulative_gain");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_negative_cumulative_gain", e); } });
 		C.method("perform_lift_chart_analysis", {}, "list[list[float]]", "Perform the lift chart analysis.", [=](Args &a) -> Value { try {
@@ -279,54 +279,54 @@ void reg_TestingAnalysis(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.perform_lift_chart_analysis", e); } });
 		C.method("calculate_lift_chart", {{"matrix", "list[list[float]]"}}, "list[list[float]]", "Calculate the lift chart.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_lift_chart(fromV<MatrixR>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_lift_chart(fromV<MatrixR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_lift_chart");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_lift_chart", e); } });
-		C.method("perform_Kolmogorov_Smirnov_analysis", {}, "dict", "Perform the Kolmogorov Smirnov analysis.", [=](Args &a) -> Value { try {
+		C.method("perform_kolmogorov_smirnov_analysis", {}, "dict", "Perform the Kolmogorov Smirnov analysis.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->perform_Kolmogorov_Smirnov_analysis());  return r; }
-		throw noMatch(a, "OpenNN.TestingAnalysis.perform_Kolmogorov_Smirnov_analysis");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.perform_Kolmogorov_Smirnov_analysis", e); } });
+		throw noMatch(a, "OpenNN.TestingAnalysis.perform_kolmogorov_smirnov_analysis");
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.perform_kolmogorov_smirnov_analysis", e); } });
 		C.method("calculate_maximum_gain", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "list[float]", "Calculate the maximum gain.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_maximum_gain(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_maximum_gain(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_maximum_gain");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_maximum_gain", e); } });
 		C.method("calculate_output_histogram", {{"matrix", "list[list[float]]"}, {"n?", "int"}}, "list", "Calculate the output histogram.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(1)) { checkAtLeast(a, 1, 1); }
-		if (n == 1 && fits(a.v(0), T6)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_output_histogram(fromV<MatrixR>(a.v(0), a)));  return r; }
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_output_histogram(fromV<MatrixR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_output_histogram(fromV<MatrixR>(a.v(0), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_output_histogram(fromV<MatrixR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_output_histogram");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_output_histogram", e); } });
 		C.method("calculate_binary_classification_rates", {{"value?", "float"}}, "dict", "Calculate the binary classification rates.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_binary_classification_rates());  return r; }
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_binary_classification_rates(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_binary_classification_rates(fromV<type>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_binary_classification_rates");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_binary_classification_rates", e); } });
 		C.method("calculate_true_positive_samples", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"indices", "list[int]"}, {"value", "float"}}, "list[int]", "Calculate the true positive samples.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(2)) { checkIndices(a, 2, (Index)elementsOf(a.v(0), a).size(), "row"); }
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T1) && fits(a.v(3), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_true_positive_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a), fromV<type>(a.v(3), a)));  return r; }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T1) && fits(a.v(3), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_true_positive_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a), fromV<type>(a.v(3), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_true_positive_samples");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_true_positive_samples", e); } });
 		C.method("calculate_false_positive_samples", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"indices", "list[int]"}, {"value", "float"}}, "list[int]", "Calculate the false positive samples.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(2)) { checkIndices(a, 2, (Index)elementsOf(a.v(0), a).size(), "row"); }
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T1) && fits(a.v(3), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_false_positive_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a), fromV<type>(a.v(3), a)));  return r; }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T1) && fits(a.v(3), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_false_positive_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a), fromV<type>(a.v(3), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_false_positive_samples");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_false_positive_samples", e); } });
 		C.method("calculate_false_negative_samples", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"indices", "list[int]"}, {"value", "float"}}, "list[int]", "Calculate the false negative samples.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(2)) { checkIndices(a, 2, (Index)elementsOf(a.v(0), a).size(), "row"); }
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T1) && fits(a.v(3), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_false_negative_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a), fromV<type>(a.v(3), a)));  return r; }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T1) && fits(a.v(3), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_false_negative_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a), fromV<type>(a.v(3), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_false_negative_samples");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_false_negative_samples", e); } });
 		C.method("calculate_true_negative_samples", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"indices", "list[int]"}, {"value", "float"}}, "list[int]", "Calculate the true negative samples.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(2)) { checkIndices(a, 2, (Index)elementsOf(a.v(0), a).size(), "row"); }
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T1) && fits(a.v(3), T7)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_true_negative_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a), fromV<type>(a.v(3), a)));  return r; }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T1) && fits(a.v(3), T17)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_true_negative_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a), fromV<type>(a.v(3), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_true_negative_samples");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_true_negative_samples", e); } });
 		C.method("calculate_multiple_classification_precision", {}, "list[float]", "Calculate the multiple classification precision.", [=](Args &a) -> Value { try {
@@ -343,17 +343,17 @@ void reg_TestingAnalysis(Module &m) {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(2)) { checkIndices(a, 2, (Index)elementsOf(a.v(0), a).size(), "row"); }
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_multiple_classification_rates());  return r; }
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T1)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_multiple_classification_rates(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T1)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_multiple_classification_rates(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<Index>>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_multiple_classification_rates");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_multiple_classification_rates", e); } });
 		C.method("calculate_well_classified_samples", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"names", "list[str]"}}, "list", "Calculate the well classified samples.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T4)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_well_classified_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_well_classified_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_well_classified_samples");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_well_classified_samples", e); } });
 		C.method("calculate_misclassified_samples", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"names", "list[str]"}}, "list", "Calculate the misclassified samples.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 3 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T4)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_misclassified_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->calculate_misclassified_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.TestingAnalysis.calculate_misclassified_samples");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.calculate_misclassified_samples", e); } });
 		C.method("save_confusion", {{"text", "str"}}, "None", "Save the confusion.", [=](Args &a) -> Value { try {
@@ -368,34 +368,34 @@ void reg_TestingAnalysis(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.save_multiple_classification_tests", e); } });
 		C.method("save_well_classified_samples", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"names", "list[str]"}, {"text", "str"}}, "None", "Save the well classified samples.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T4) && fits(a.v(3), T2)) {  self->save_well_classified_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T11) && fits(a.v(3), T2)) {  self->save_well_classified_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TestingAnalysis.save_well_classified_samples");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.save_well_classified_samples", e); } });
 		C.method("save_misclassified_samples", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"names", "list[str]"}, {"text", "str"}}, "None", "Save the misclassified samples.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T4) && fits(a.v(3), T2)) {  self->save_misclassified_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T11) && fits(a.v(3), T2)) {  self->save_misclassified_samples(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TestingAnalysis.save_misclassified_samples");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.save_misclassified_samples", e); } });
 		C.method("save_well_classified_samples_statistics", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"names", "list[str]"}, {"text", "str"}}, "None", "Save the well classified samples statistics.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T4) && fits(a.v(3), T2)) {  self->save_well_classified_samples_statistics(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T11) && fits(a.v(3), T2)) {  self->save_well_classified_samples_statistics(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TestingAnalysis.save_well_classified_samples_statistics");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.save_well_classified_samples_statistics", e); } });
 		C.method("save_misclassified_samples_statistics", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}, {"names", "list[str]"}, {"text", "str"}}, "None", "Save the misclassified samples statistics.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T4) && fits(a.v(3), T2)) {  self->save_misclassified_samples_statistics(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T11) && fits(a.v(3), T2)) {  self->save_misclassified_samples_statistics(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TestingAnalysis.save_misclassified_samples_statistics");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.save_misclassified_samples_statistics", e); } });
 		C.method("save_well_classified_samples_probability_histogram", {{"matrix", "list[list[float]] | list"}, {"matrix2", "list[list[float]] | str"}, {"names?", "list[str]"}, {"text?", "str"}}, "None", "Save the well classified samples probability histogram.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T5) && fits(a.v(1), T2)) {  self->save_well_classified_samples_probability_histogram(fromV<Tensor<string,2>>(a.v(0), a), fromV<filesystem::path>(a.v(1), a));  return Value::None(); }
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T4) && fits(a.v(3), T2)) {  self->save_well_classified_samples_probability_histogram(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
+		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T2)) {  self->save_well_classified_samples_probability_histogram(fromV<Tensor<string,2>>(a.v(0), a), fromV<filesystem::path>(a.v(1), a));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T11) && fits(a.v(3), T2)) {  self->save_well_classified_samples_probability_histogram(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TestingAnalysis.save_well_classified_samples_probability_histogram");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.save_well_classified_samples_probability_histogram", e); } });
 		C.method("save_misclassified_samples_probability_histogram", {{"matrix", "list[list[float]] | list"}, {"matrix2", "list[list[float]] | str"}, {"names?", "list[str]"}, {"text?", "str"}}, "None", "Save the misclassified samples probability histogram.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TestingAnalysis, opennn::TestingAnalysis>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T5) && fits(a.v(1), T2)) {  self->save_misclassified_samples_probability_histogram(fromV<Tensor<string,2>>(a.v(0), a), fromV<filesystem::path>(a.v(1), a));  return Value::None(); }
-		if (n == 4 && fits(a.v(0), T6) && fits(a.v(1), T6) && fits(a.v(2), T4) && fits(a.v(3), T2)) {  self->save_misclassified_samples_probability_histogram(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
+		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T2)) {  self->save_misclassified_samples_probability_histogram(fromV<Tensor<string,2>>(a.v(0), a), fromV<filesystem::path>(a.v(1), a));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T14) && fits(a.v(1), T14) && fits(a.v(2), T11) && fits(a.v(3), T2)) {  self->save_misclassified_samples_probability_histogram(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a), fromV<vector<string>>(a.v(2), a), fromV<filesystem::path>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TestingAnalysis.save_misclassified_samples_probability_histogram");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TestingAnalysis.save_misclassified_samples_probability_histogram", e); } });
 		C.method("calculate_error_autocorrelation", {{"n?", "int"}}, "list[list[float]]", "Calculate the error autocorrelation.", [=](Args &a) -> Value { try {

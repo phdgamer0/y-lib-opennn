@@ -1,12 +1,12 @@
-QuasiNewtonMethod QuasiNewtonMethod true string true
-LevenbergMarquardt LevenbergMarquardt true string true
-AdaptiveMomentEstimation AdaptiveMomentEstimation true string true
-StochasticGradientDescent StochasticGradientDescent true string true
-MeanSquaredError MeanSquaredError L2 true
+2 QuasiNewtonMethod true integer true
+3 LevenbergMarquardt true integer true
+0 AdaptiveMomentEstimation true integer true
+1 StochasticGradientDescent true integer true
+0 MeanSquaredError 1 true
 true
-NormalizedSquaredError NormalizedSquaredError L2 true
+1 NormalizedSquaredError 1 true
 true
-MinkowskiError MinkowskiError L2 true
+3 MinkowskiError 1 true
 true
 1.5
 true true AdaptiveMomentEstimation
@@ -24,3 +24,4 @@ true
 true
 true
 true
+string

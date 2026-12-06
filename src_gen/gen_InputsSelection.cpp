@@ -55,7 +55,7 @@ void reg_InputsSelection(Module &m) {
 		C.method("set", {{"trainingstrategy?", "TrainingStrategy"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::InputsSelection, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T15))) {  self->set(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy"));  keep(a, 0, "set"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T30))) {  self->set(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy"));  keep(a, 0, "set"); return Value::None(); }
 		throw noMatch(a, "OpenNN.InputsSelection.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.InputsSelection.set", e); } });
 		C.method("set_trials_number", {{"n", "int"}}, "None", "Set the trials number.", [=](Args &a) -> Value { try {
@@ -70,7 +70,7 @@ void reg_InputsSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.InputsSelection.set_display", e); } });
 		C.method("set_validation_error_goal", {{"value", "float"}}, "None", "Set the validation error goal.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::InputsSelection, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_validation_error_goal(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_validation_error_goal(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.InputsSelection.set_validation_error_goal");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.InputsSelection.set_validation_error_goal", e); } });
 		C.method("set_maximum_epochs", {{"n", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
@@ -80,12 +80,12 @@ void reg_InputsSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.InputsSelection.set_maximum_epochs", e); } });
 		C.method("set_maximum_time", {{"value", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::InputsSelection, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_maximum_time(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_maximum_time(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.InputsSelection.set_maximum_time");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.InputsSelection.set_maximum_time", e); } });
 		C.method("write_stopping_condition", {{"info", "dict"}}, "str", "The stopping condition, as text.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::InputsSelection, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T16)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_stopping_condition(fromV<opennn::TrainingResults>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T31)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_stopping_condition(fromV<opennn::TrainingResults>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.InputsSelection.write_stopping_condition");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.InputsSelection.write_stopping_condition", e); } });
 		C.method("check", {}, "None", "Check.", [=](Args &a) -> Value { try {
@@ -119,7 +119,7 @@ void reg_InputsSelection(Module &m) {
 		C.ctor({{"trainingstrategy?", "TrainingStrategy"}}, "A new GeneticAlgorithm.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::GeneticAlgorithm, opennn::InputsSelection>(new opennn::GeneticAlgorithm(), "InputsSelection");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T15))) { void *made = own<opennn::GeneticAlgorithm, opennn::InputsSelection>(new opennn::GeneticAlgorithm(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy")), "InputsSelection"); keep(a, 0, "GeneticAlgorithm"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T30))) { void *made = own<opennn::GeneticAlgorithm, opennn::InputsSelection>(new opennn::GeneticAlgorithm(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy")), "InputsSelection"); keep(a, 0, "GeneticAlgorithm"); return made; }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm", e); } });
 		C.method("get_population", {}, "list[list[bool]]", "The population.", [=](Args &a) -> Value { try {
@@ -201,7 +201,7 @@ void reg_InputsSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.set_maximum_inputs_number", e); } });
 		C.method("set_population", {{"arg", "list[list[bool]]"}}, "None", "Set the population.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GeneticAlgorithm, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T17)) {  self->set_population(fromV<MatrixB>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T32)) {  self->set_population(fromV<MatrixB>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.set_population");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.set_population", e); } });
 		C.method("set_individuals_number", {{"new_individuals_number?", "int"}}, "None", "Set the individuals number.", [=](Args &a) -> Value { try {
@@ -218,7 +218,7 @@ void reg_InputsSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.set_initialization_method", e); } });
 		C.method("set_mutation_rate", {{"value", "float"}}, "None", "Set the mutation rate.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GeneticAlgorithm, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_mutation_rate(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_mutation_rate(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.set_mutation_rate");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.set_mutation_rate", e); } });
 		C.method("set_elitism_size", {{"n", "int"}}, "None", "Set the elitism size.", [=](Args &a) -> Value { try {
@@ -234,12 +234,12 @@ void reg_InputsSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.set_maximum_epochs", e); } });
 		C.method("set_fitness", {{"values", "list[float]"}}, "None", "Set the fitness.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GeneticAlgorithm, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T8)) {  self->set_fitness(fromV<VectorR>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T18)) {  self->set_fitness(fromV<VectorR>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.set_fitness");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.set_fitness", e); } });
 		C.method("set_selection", {{"arg", "list[bool]"}}, "None", "Set the selection.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GeneticAlgorithm, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T18)) {  self->set_selection(fromV<VectorB>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T33)) {  self->set_selection(fromV<VectorB>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.set_selection");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.set_selection", e); } });
 		C.method("initialize_population", {}, "None", "Initialize population.", [=](Args &a) -> Value { try {
@@ -274,7 +274,7 @@ void reg_InputsSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.perform_selection", e); } });
 		C.method("cross", {{"arg", "list[bool]"}, {"arg2", "list[bool]"}}, "list[bool]", "Cross.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GeneticAlgorithm, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->cross(fromV<VectorB>(a.v(0), a), fromV<VectorB>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T33) && fits(a.v(1), T33)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->cross(fromV<VectorB>(a.v(0), a), fromV<VectorB>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.cross");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.cross", e); } });
 		C.method("perform_crossover", {}, "None", "Perform the crossover.", [=](Args &a) -> Value { try {
@@ -299,7 +299,7 @@ void reg_InputsSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.get_selected_individual_indices", e); } });
 		C.method("get_variable_indices", {{"arg", "list[bool]"}}, "list[int]", "The variable indices.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GeneticAlgorithm, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_variable_indices(fromV<VectorB>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T33)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_variable_indices(fromV<VectorB>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.GeneticAlgorithm.get_variable_indices");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GeneticAlgorithm.get_variable_indices", e); } });
 		C.method("perform_input_selection", {}, "dict", "Perform the input selection.", [=](Args &a) -> Value { try {
@@ -333,7 +333,7 @@ void reg_InputsSelection(Module &m) {
 		C.ctor({{"trainingstrategy?", "TrainingStrategy"}}, "A new GrowingInputs.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::GrowingInputs, opennn::InputsSelection>(new opennn::GrowingInputs(), "InputsSelection");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T15))) { void *made = own<opennn::GrowingInputs, opennn::InputsSelection>(new opennn::GrowingInputs(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy")), "InputsSelection"); keep(a, 0, "GrowingInputs"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T30))) { void *made = own<opennn::GrowingInputs, opennn::InputsSelection>(new opennn::GrowingInputs(objArg<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, 0, true, "TrainingStrategy")), "InputsSelection"); keep(a, 0, "GrowingInputs"); return made; }
 		throw noMatch(a, "OpenNN.GrowingInputs");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingInputs", e); } });
 		C.method("get_minimum_inputs_number", {}, "int", "The minimum inputs number.", [=](Args &a) -> Value { try {
@@ -368,12 +368,12 @@ void reg_InputsSelection(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingInputs.set_minimum_inputs_number", e); } });
 		C.method("set_maximum_correlation", {{"value", "float"}}, "None", "Set the maximum correlation.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GrowingInputs, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_maximum_correlation(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_maximum_correlation(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GrowingInputs.set_maximum_correlation");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingInputs.set_maximum_correlation", e); } });
 		C.method("set_minimum_correlation", {{"value", "float"}}, "None", "Set the minimum correlation.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::GrowingInputs, opennn::InputsSelection>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T7)) {  self->set_minimum_correlation(fromV<type>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T17)) {  self->set_minimum_correlation(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.GrowingInputs.set_minimum_correlation");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.GrowingInputs.set_minimum_correlation", e); } });
 		C.method("set_maximum_validation_failures", {{"n", "int"}}, "None", "Set the maximum validation failures.", [=](Args &a) -> Value { try {

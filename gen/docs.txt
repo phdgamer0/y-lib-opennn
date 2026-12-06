@@ -1,6 +1,6 @@
 # Doc lines for the OpenNN binding. "Class#class" documents a class, "Class.method" a method, "*.method" a method
 # of every class, "function" a module function. Everything else gets a line made from its name.
-Dataset#class | A table of samples (rows) and variables (columns), with a role for each: "Input", "Target", "Time" or "None" for variables, "Training", "Validation", "Testing" or "None" for samples. Read from a CSV file or filled with set_data.
+Dataset#class | A table of samples (rows) and variables (columns), with a role for each: a VariableRole (INPUT, TARGET, TIME, ...) for variables, a SampleRole (TRAINING, VALIDATION, TESTING, NONE) for samples. Read from a CSV file or filled with set_data.
 ImageDataset#class | A Dataset of images: one folder per class, read from BMP files.
 LanguageDataset#class | A Dataset of text: sequences of words with input and target vocabularies.
 TimeSeriesDataset#class | A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones.

@@ -10,8 +10,8 @@ void reg_TrainingStrategy(Module &m) {
 		C.ctor({{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "A new TrainingStrategy.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::TrainingStrategy, opennn::TrainingStrategy>(new opennn::TrainingStrategy(), "TrainingStrategy");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) { void *made = own<opennn::TrainingStrategy, opennn::TrainingStrategy>(new opennn::TrainingStrategy(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "TrainingStrategy"); keep(a, 0, "TrainingStrategy"); return made; }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) { void *made = own<opennn::TrainingStrategy, opennn::TrainingStrategy>(new opennn::TrainingStrategy(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "TrainingStrategy"); keep(a, 0, "TrainingStrategy");keep(a, 1, "TrainingStrategy"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::TrainingStrategy, opennn::TrainingStrategy>(new opennn::TrainingStrategy(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "TrainingStrategy"); keep(a, 0, "TrainingStrategy"); return made; }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) { void *made = own<opennn::TrainingStrategy, opennn::TrainingStrategy>(new opennn::TrainingStrategy(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset")), "TrainingStrategy"); keep(a, 0, "TrainingStrategy");keep(a, 1, "TrainingStrategy"); return made; }
 		throw noMatch(a, "OpenNN.TrainingStrategy");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy", e); } });
 		C.method("get_dataset", {}, "Dataset", "The dataset.", [=](Args &a) -> Value { try {
@@ -47,8 +47,8 @@ void reg_TrainingStrategy(Module &m) {
 		C.method("set", {{"neuralnetwork?", "NeuralNetwork"}, {"dataset?", "Dataset"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set"); return Value::None(); }
-		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T13))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset"));  keep(a, 0, "set"); keep(a, 1, "set"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set"); return Value::None(); }
+		if (n == 2 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26)) && (a.v(1).type == ValueType::NONE || fits(a.v(1), T27))) {  self->set(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"), objArg<opennn::Dataset, opennn::Dataset>(a, 1, true, "Dataset"));  keep(a, 0, "set"); keep(a, 1, "set"); return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.set", e); } });
 		C.method("set_default", {}, "None", "Set the default.", [=](Args &a) -> Value { try {
@@ -58,22 +58,22 @@ void reg_TrainingStrategy(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.set_default", e); } });
 		C.method("set_dataset", {{"dataset", "Dataset"}}, "None", "Set the dataset.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T13))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T27))) {  self->set_dataset(objArg<opennn::Dataset, opennn::Dataset>(a, 0, true, "Dataset"));  keep(a, 0, "set_dataset"); return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.set_dataset");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.set_dataset", e); } });
 		C.method("set_neural_network", {{"neuralnetwork", "NeuralNetwork"}}, "None", "Set the neural network.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T12))) {  self->set_neural_network(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set_neural_network"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) {  self->set_neural_network(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork"));  keep(a, 0, "set_neural_network"); return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.set_neural_network");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.set_neural_network", e); } });
-		C.method("set_loss", {{"text", "str"}}, "None", "Set the loss.", [=](Args &a) -> Value { try {
+		C.method("set_loss", {{"loss_method", "LossMethod"}}, "None", "Set the loss.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T2)) {  self->set_loss(fromV<string>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T34)) {  self->set_loss(vocabArg(a, 0, VOC_LossMethod));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.set_loss");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.set_loss", e); } });
-		C.method("set_optimization_algorithm", {{"text", "str"}}, "None", "Set the optimization algorithm.", [=](Args &a) -> Value { try {
+		C.method("set_optimization_algorithm", {{"optimization_algorithm", "OptimizationAlgorithm"}}, "None", "Set the optimization algorithm.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::TrainingStrategy, opennn::TrainingStrategy>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T2)) {  self->set_optimization_algorithm(fromV<string>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T35)) {  self->set_optimization_algorithm(vocabArg(a, 0, VOC_OptimizationAlgorithm));  return Value::None(); }
 		throw noMatch(a, "OpenNN.TrainingStrategy.set_optimization_algorithm");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.TrainingStrategy.set_optimization_algorithm", e); } });
 		C.method("train", {}, "dict", "Train the network on the dataset. Returns {\"loss\", \"training_error_history\", \"validation_error_history\", \"stopping_condition\", \"elapsed_time\", ...}.", [=](Args &a) -> Value { try {

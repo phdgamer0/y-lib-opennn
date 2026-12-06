@@ -7,108 +7,108 @@ void reg_functions_correlations(Module &m) {
 	(void)m;
 	m.fn("linear_correlation", {{"values", "list[float]"}, {"values2", "list[float]"}}, "dict", "Linear correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::linear_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::linear_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.linear_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.linear_correlation", e); } });
 	m.fn("logarithmic_correlation", {{"values", "list[float]"}, {"values2", "list[float]"}}, "dict", "Logarithmic correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logarithmic_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logarithmic_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.logarithmic_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.logarithmic_correlation", e); } });
 	m.fn("exponential_correlation", {{"values", "list[float]"}, {"values2", "list[float]"}}, "dict", "Exponential correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::exponential_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::exponential_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.exponential_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.exponential_correlation", e); } });
 	m.fn("power_correlation", {{"values", "list[float]"}, {"values2", "list[float]"}}, "dict", "Power correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::power_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::power_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.power_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.power_correlation", e); } });
 	m.fn("logistic_correlation_vector_vector", {{"values", "list[float]"}, {"values2", "list[float]"}}, "dict", "Logistic correlation vector vector.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_vector_vector(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_vector_vector(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.logistic_correlation_vector_vector");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.logistic_correlation_vector_vector", e); } });
 	m.fn("logistic_correlation_vector_matrix", {{"values", "list[float]"}, {"matrix", "list[list[float]]"}}, "dict", "Logistic correlation vector matrix.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T6)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_vector_matrix(fromV<VectorR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_vector_matrix(fromV<VectorR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.logistic_correlation_vector_matrix");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.logistic_correlation_vector_matrix", e); } });
 	m.fn("logistic_correlation_matrix_vector", {{"matrix", "list[list[float]]"}, {"values", "list[float]"}}, "dict", "Logistic correlation matrix vector.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_matrix_vector(fromV<MatrixR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_matrix_vector(fromV<MatrixR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.logistic_correlation_matrix_vector");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.logistic_correlation_matrix_vector", e); } });
 	m.fn("logistic_correlation_matrix_matrix", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "dict", "Logistic correlation matrix matrix.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_matrix_matrix(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_matrix_matrix(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.logistic_correlation_matrix_matrix");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.logistic_correlation_matrix_matrix", e); } });
 	m.fn("point_biserial_correlation", {{"continuous", "list[float]"}, {"binary", "list[float]"}}, "dict", "Point biserial correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::point_biserial_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::point_biserial_correlation(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.point_biserial_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.point_biserial_correlation", e); } });
 	m.fn("eta_squared_correlation", {{"continuous", "list[float]"}, {"categorical", "list[list[float]]"}}, "dict", "Eta squared correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T6)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::eta_squared_correlation(fromV<VectorR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::eta_squared_correlation(fromV<VectorR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.eta_squared_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.eta_squared_correlation", e); } });
 	m.fn("correlation", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "dict", "Correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::correlation(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::correlation(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.correlation", e); } });
 	m.fn("linear_correlation_spearman", {{"values", "list[float]"}, {"values2", "list[float]"}}, "dict", "Linear correlation spearman.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::linear_correlation_spearman(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::linear_correlation_spearman(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.linear_correlation_spearman");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.linear_correlation_spearman", e); } });
 	m.fn("calculate_spearman_ranks", {{"values", "list[float]"}}, "list[float]", "Calculate the spearman ranks.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::calculate_spearman_ranks(fromV<VectorR>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::calculate_spearman_ranks(fromV<VectorR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.calculate_spearman_ranks");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.calculate_spearman_ranks", e); } });
 	m.fn("logistic_correlation_vector_vector_spearman", {{"values", "list[float]"}, {"values2", "list[float]"}}, "dict", "Logistic correlation vector vector spearman.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_vector_vector_spearman(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::logistic_correlation_vector_vector_spearman(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.logistic_correlation_vector_vector_spearman");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.logistic_correlation_vector_vector_spearman", e); } });
 	m.fn("correlation_spearman", {{"matrix", "list[list[float]]"}, {"matrix2", "list[list[float]]"}}, "dict", "Correlation spearman.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T6) && fits(a.v(1), T6)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::correlation_spearman(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::correlation_spearman(fromV<MatrixR>(a.v(0), a), fromV<MatrixR>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.correlation_spearman");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.correlation_spearman", e); } });
 	m.fn("r_correlation_to_z_correlation", {{"value", "float"}}, "float", "R correlation to z correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::r_correlation_to_z_correlation(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::r_correlation_to_z_correlation(fromV<type>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.r_correlation_to_z_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.r_correlation_to_z_correlation", e); } });
 	m.fn("z_correlation_to_r_correlation", {{"value", "float"}}, "float", "Z correlation to r correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T7)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::z_correlation_to_r_correlation(fromV<type>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T17)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::z_correlation_to_r_correlation(fromV<type>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.z_correlation_to_r_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.z_correlation_to_r_correlation", e); } });
 	m.fn("confidence_interval_z_correlation", {{"value", "float"}, {"n", "int"}}, "list[float]", "Confidence interval z correlation.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 2 && fits(a.v(0), T7) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::confidence_interval_z_correlation(fromV<type>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T17) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::confidence_interval_z_correlation(fromV<type>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.confidence_interval_z_correlation");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.confidence_interval_z_correlation", e); } });
 	m.fn("autocorrelations", {{"values", "list[float]"}, {"n?", "int"}}, "list[float]", "Autocorrelations.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::autocorrelations(fromV<VectorR>(a.v(0), a)));  return r; }
-		if (n == 2 && fits(a.v(0), T8) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::autocorrelations(fromV<VectorR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::autocorrelations(fromV<VectorR>(a.v(0), a)));  return r; }
+		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::autocorrelations(fromV<VectorR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.autocorrelations");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.autocorrelations", e); } });
 	m.fn("cross_correlations", {{"values", "list[float]"}, {"values2", "list[float]"}, {"n", "int"}}, "list[float]", "Cross correlations.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 3 && fits(a.v(0), T8) && fits(a.v(1), T8) && fits(a.v(2), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::cross_correlations(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a), fromV<Index>(a.v(2), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T18) && fits(a.v(1), T18) && fits(a.v(2), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::cross_correlations(fromV<VectorR>(a.v(0), a), fromV<VectorR>(a.v(1), a), fromV<Index>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.cross_correlations");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.cross_correlations", e); } });
 	m.fn("get_correlation_values", {{"data", "list"}}, "list[list[float]]", "The correlation values.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T5)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::get_correlation_values(fromV<Tensor<Correlation,2>>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::get_correlation_values(fromV<Tensor<Correlation,2>>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.get_correlation_values");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.get_correlation_values", e); } });
 	m.fn("register_optimization_algorithms", {}, "None", "Register optimization algorithms.", [=](Args &a) -> Value { try {

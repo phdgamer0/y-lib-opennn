@@ -1,5 +1,5 @@
 GrowingNeurons 1 4 1
-dictionary true true string
+dictionary true true integer
 GrowingInputs true
 [GI-DIAG] loop exited, beginning cleanup
 [GI-DIAG] history resized (epoch=3)
@@ -21,7 +21,7 @@ GrowingInputs true
 [GI-DIAG] before set_parameters (optimal_parameters.size=40)
 [GI-DIAG] set_parameters done
 [GI-DIAG] returning input_selection_results
-dictionary true string
+dictionary true integer
 GeneticAlgorithm 6 3 2 true
 Selected generation: 0
 true 6 6

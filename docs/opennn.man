@@ -291,12 +291,108 @@ Shuffle vector blocks.
 .B OpenNN.get_random_element(indices: list[int]) \-> int
 .PP
 The random element.
+.SH ENUM
+.B OpenNN.ActivationFunction
+.PP
+An activation function of a layer. LOGISTIC is the same as SIGMOID; SOFTMAX is for the last layer of a classifier (Dense2d only). Members: SIGMOID = 0, HYPERBOLIC_TANGENT = 1, LINEAR = 2, RECTIFIED_LINEAR = 3, SCALED_EXPONENTIAL_LINEAR = 4, SOFTMAX = 5, LOGISTIC = 6
+.SH ENUM
+.B OpenNN.LossMethod
+.PP
+A loss for TrainingStrategy.set_loss. Members: MEAN_SQUARED_ERROR = 0, NORMALIZED_SQUARED_ERROR = 1, WEIGHTED_SQUARED_ERROR = 2, MINKOWSKI_ERROR = 3, CROSS_ENTROPY_ERROR_2D = 4, CROSS_ENTROPY_ERROR_3D = 5
+.SH ENUM
+.B OpenNN.OptimizationAlgorithm
+.PP
+An optimizer for TrainingStrategy.set_optimization_algorithm. Members: ADAPTIVE_MOMENT_ESTIMATION = 0, STOCHASTIC_GRADIENT_DESCENT = 1, QUASI_NEWTON_METHOD = 2, LEVENBERG_MARQUARDT = 3
+.SH ENUM
+.B OpenNN.InputsSelectionMethod
+.PP
+An inputs selection algorithm for ModelSelection.set_inputs_selection. Members: GROWING_INPUTS = 0, GENETIC_ALGORITHM = 1
+.SH ENUM
+.B OpenNN.NeuronsSelectionMethod
+.PP
+A neurons selection algorithm for ModelSelection.set_neurons_selection. Members: GROWING_NEURONS = 0
+.SH ENUM
+.B OpenNN.VariableRole
+.PP
+What a variable is used for. INPUT_TARGET and DECODER are set by OpenNN's own algorithms. Members: INPUT = 0, TARGET = 1, TIME = 2, DECODER = 3, INPUT_TARGET = 4, NONE = 5
+.SH ENUM
+.B OpenNN.SampleRole
+.PP
+The set a sample belongs to; NONE leaves it out. Members: TRAINING = 0, VALIDATION = 1, TESTING = 2, NONE = 3
+.SH ENUM
+.B OpenNN.Scaler
+.PP
+How a variable is scaled. Members: NONE = 0, MINIMUM_MAXIMUM = 1, MEAN_STANDARD_DEVIATION = 2, STANDARD_DEVIATION = 3, LOGARITHM = 4, IMAGE_MIN_MAX = 5
+.SH ENUM
+.B OpenNN.ConvolutionType
+.PP
+The padding of a Convolutional layer. Members: VALID = 0, SAME = 1
+.SH ENUM
+.B OpenNN.BoundingMethod
+.PP
+OpenNN's Bounding.BoundingMethod. Members: NO_BOUNDING = 0, BOUNDING = 1
+.SH ENUM
+.B OpenNN.CorrelationMethod
+.PP
+OpenNN's Correlation.Method. Members: PEARSON = 0, SPEARMAN = 1
+.SH ENUM
+.B OpenNN.CorrelationForm
+.PP
+OpenNN's Correlation.Form. Members: LINEAR = 0, SIGMOID = 1, LOGARITHMIC = 2, EXPONENTIAL = 3, POWER = 4
+.SH ENUM
+.B OpenNN.Codification
+.PP
+OpenNN's Dataset.Codification. Members: UTF8 = 0, SHIFT_JIS = 1
+.SH ENUM
+.B OpenNN.Separator
+.PP
+OpenNN's Dataset.Separator. Members: NONE = 0, SPACE = 1, TAB = 2, COMMA = 3, SEMICOLON = 4
+.SH ENUM
+.B OpenNN.MissingValuesMethod
+.PP
+OpenNN's Dataset.MissingValuesMethod. Members: UNUSE = 0, MEAN = 1, MEDIAN = 2, INTERPOLATION = 3
+.SH ENUM
+.B OpenNN.InputsSelectionStoppingCondition
+.PP
+OpenNN's InputsSelection.StoppingCondition. Members: MAXIMUM_TIME = 0, SELECTION_ERROR_GOAL = 1, MAXIMUM_INPUTS = 2, MINIMUM_INPUTS = 3, MAXIMUM_EPOCHS = 4, MAXIMUM_SELECTION_FAILURES = 5
+.SH ENUM
+.B OpenNN.RegularizationMethod
+.PP
+OpenNN's Loss.RegularizationMethod. Members: L1 = 0, L2 = 1, ELASTIC_NET = 2, NO_REGULARIZATION = 3
+.SH ENUM
+.B OpenNN.ProgrammingLanguage
+.PP
+OpenNN's ModelExpression.ProgrammingLanguage. Members: C = 0, PYTHON = 1, JAVA_SCRIPT = 2, PHP = 3
+.SH ENUM
+.B OpenNN.NeuronSelectionStoppingCondition
+.PP
+OpenNN's NeuronSelection.StoppingCondition. Members: MAXIMUM_TIME = 0, SELECTION_ERROR_GOAL = 1, MAXIMUM_EPOCHS = 2, MAXIMUM_SELECTION_FAILURES = 3, MAXIMUM_NEURONS = 4
+.SH ENUM
+.B OpenNN.OptimizerStoppingCondition
+.PP
+OpenNN's Optimizer.StoppingCondition. Members: NONE = 0, MINIMUM_LOSS_DECREASE = 1, LOSS_GOAL = 2, MAXIMUM_SELECTION_ERROR_INCREASES = 3, MAXIMUM_EPOCHS_NUMBER = 4, MAXIMUM_TIME = 5
+.SH ENUM
+.B OpenNN.PoolingMethod
+.PP
+OpenNN's Pooling3d.PoolingMethod. Members: MAX_POOLING = 0, AVERAGE_POOLING = 1
+.SH ENUM
+.B OpenNN.ConditionType
+.PP
+OpenNN's ResponseOptimization.ConditionType. Members: NONE = 0, BETWEEN = 1, EQUAL_TO = 2, LESS_EQUAL_TO = 3, GREATER_EQUAL_TO = 4, LESS_THAN = 5, GREATER_THAN = 6, MINIMIZE = 7, MAXIMIZE = 8, PAST = 9
+.SH ENUM
+.B OpenNN.DateFormat
+.PP
+OpenNN's DateFormat. Members: AUTO = 0, DMY = 1, MDY = 2, YMD = 3
+.SH ENUM
+.B OpenNN.VariableType
+.PP
+OpenNN's VariableType. Members: NONE = 0, NUMERIC = 1, BINARY = 2, CATEGORICAL = 3, DATE_TIME = 4, CONSTANT = 5
 .SH CLASS
 .B OpenNN.Dataset
 .PP
-A table of samples (rows) and variables (columns), with a role for each: "Input", "Target", "Time" or "None" for variables, "Training", "Validation", "Testing" or "None" for samples. Read from a CSV file or filled with set_data. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+A table of samples (rows) and variables (columns), with a role for each: a VariableRole (INPUT, TARGET, TIME, ...) for variables, a SampleRole (TRAINING, VALIDATION, TESTING, NONE) for samples. Read from a CSV file or filled with set_data. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Dataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) \-> Dataset
+.B OpenNN.Dataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) \-> Dataset
 .PP
 A new Dataset.
 .SH METHOD
@@ -308,7 +404,7 @@ Release the resource now. Safe to call twice.
 .PP
 True once the resource was released.
 .SH METHOD
-.B Dataset.get_samples_number(text?: str) \-> int
+.B Dataset.get_samples_number(sample_role?: SampleRole) \-> int
 .PP
 The samples number.
 .SH METHOD
@@ -316,7 +412,7 @@ The samples number.
 .PP
 The used samples number.
 .SH METHOD
-.B Dataset.get_sample_indices(text: str) \-> list[int]
+.B Dataset.get_sample_indices(sample_role: SampleRole) \-> list[int]
 .PP
 The sample indices.
 .SH METHOD
@@ -324,11 +420,11 @@ The sample indices.
 .PP
 The used sample indices.
 .SH METHOD
-.B Dataset.get_sample_role(n: int) \-> str
+.B Dataset.get_sample_role(n: int) \-> SampleRole
 .PP
 The sample role.
 .SH METHOD
-.B Dataset.get_sample_roles() \-> list[str]
+.B Dataset.get_sample_roles() \-> list[SampleRole]
 .PP
 The sample roles.
 .SH METHOD
@@ -340,7 +436,7 @@ The sample roles vector.
 .PP
 The sample role numbers.
 .SH METHOD
-.B Dataset.get_variables_number(text?: str) \-> int
+.B Dataset.get_variables_number(variable_role?: VariableRole) \-> int
 .PP
 The variables number.
 .SH METHOD
@@ -348,7 +444,7 @@ The variables number.
 .PP
 The used variables number.
 .SH METHOD
-.B Dataset.get_variables(text?: str) \-> list
+.B Dataset.get_variables(variable_role?: VariableRole) \-> list
 .PP
 The variables.
 .SH METHOD
@@ -356,7 +452,7 @@ The variables.
 .PP
 The variable index.
 .SH METHOD
-.B Dataset.get_variable_indices(text: str) \-> list[int]
+.B Dataset.get_variable_indices(variable_role: VariableRole) \-> list[int]
 .PP
 The variable indices.
 .SH METHOD
@@ -364,19 +460,19 @@ The variable indices.
 .PP
 The used variables indices.
 .SH METHOD
-.B Dataset.get_variable_names(text?: str) \-> list[str]
+.B Dataset.get_variable_names(variable_role?: VariableRole) \-> list[str]
 .PP
 The variable names.
 .SH METHOD
-.B Dataset.get_variable_type(index: int) \-> str
+.B Dataset.get_variable_type(index: int) \-> VariableType
 .PP
 The variable type.
 .SH METHOD
-.B Dataset.get_variable_types(indices: list[int]) \-> list[str]
+.B Dataset.get_variable_types(indices: list[int]) \-> list[VariableType]
 .PP
 The variable types.
 .SH METHOD
-.B Dataset.get_features_number(text?: str) \-> int
+.B Dataset.get_features_number(variable_role?: VariableRole) \-> int
 .PP
 The features number.
 .SH METHOD
@@ -384,11 +480,11 @@ The features number.
 .PP
 The used features number.
 .SH METHOD
-.B Dataset.get_feature_names(text?: str) \-> list[str]
+.B Dataset.get_feature_names(variable_role?: VariableRole) \-> list[str]
 .PP
 The feature names.
 .SH METHOD
-.B Dataset.get_feature_indices(n?: int | str) \-> list[list[int]] | list[int]
+.B Dataset.get_feature_indices(n?: int | VariableRole) \-> list[list[int]] | list[int]
 .PP
 The feature indices.
 .SH METHOD
@@ -400,23 +496,23 @@ The used feature indices.
 .PP
 The feature dimensions.
 .SH METHOD
-.B Dataset.get_shape(text: str) \-> list[int]
+.B Dataset.get_shape(variable_role: VariableRole) \-> list[int]
 .PP
 The shape.
 .SH METHOD
-.B Dataset.get_feature_scalers(text: str) \-> list[str]
+.B Dataset.get_feature_scalers(variable_role: VariableRole) \-> list[Scaler]
 .PP
 The feature scalers.
 .SH METHOD
-.B Dataset.get_data(text?: str, text2?: str) \-> list[list[float]]
+.B Dataset.get_data(sample_role?: SampleRole, variable_role?: VariableRole) \-> list[list[float]]
 .PP
 The data.
 .SH METHOD
-.B Dataset.get_data_samples(text: str) \-> list[list[float]]
+.B Dataset.get_data_samples(sample_role: SampleRole) \-> list[list[float]]
 .PP
 The data samples.
 .SH METHOD
-.B Dataset.get_feature_data(text: str) \-> list[list[float]]
+.B Dataset.get_feature_data(variable_role: VariableRole) \-> list[list[float]]
 .PP
 The feature data.
 .SH METHOD
@@ -460,11 +556,11 @@ The positive words.
 .PP
 The negative words.
 .SH METHOD
-.B Dataset.get_missing_values_method() \-> str
+.B Dataset.get_missing_values_method() \-> MissingValuesMethod
 .PP
 The missing values method.
 .SH METHOD
-.B Dataset.get_missing_values_method_string() \-> str
+.B Dataset.get_missing_values_method_string() \-> MissingValuesMethod
 .PP
 The missing values method string.
 .SH METHOD
@@ -484,7 +580,7 @@ The has sample ids.
 .PP
 The sample ids.
 .SH METHOD
-.B Dataset.get_separator() \-> str
+.B Dataset.get_separator() \-> Separator
 .PP
 The separator.
 .SH METHOD
@@ -492,11 +588,11 @@ The separator.
 .PP
 The separator string.
 .SH METHOD
-.B Dataset.get_separator_name() \-> str
+.B Dataset.get_separator_name() \-> Separator
 .PP
 The separator name.
 .SH METHOD
-.B Dataset.get_codification() \-> str
+.B Dataset.get_codification() \-> Codification
 .PP
 The codification.
 .SH METHOD
@@ -528,7 +624,7 @@ The input shape.
 .PP
 The target shape.
 .SH METHOD
-.B Dataset.set(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) \-> None
+.B Dataset.set(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) \-> None
 .PP
 Set.
 .SH METHOD
@@ -536,15 +632,15 @@ Set.
 .PP
 Set the default.
 .SH METHOD
-.B Dataset.set_sample_roles(text: str | list[str] | list[int], text2?: str) \-> None
+.B Dataset.set_sample_roles(sample_role: SampleRole | list[SampleRole] | list[int], sample_role2?: SampleRole) \-> None
 .PP
 Set the sample roles.
 .SH METHOD
-.B Dataset.set_sample_role(n: int, text: str) \-> None
+.B Dataset.set_sample_role(n: int, sample_role: SampleRole) \-> None
 .PP
 Set the sample role.
 .SH METHOD
-.B Dataset.set_variables(data: list | str) \-> None
+.B Dataset.set_variables(data: list | VariableRole) \-> None
 .PP
 Set the variables.
 .SH METHOD
@@ -560,7 +656,7 @@ Set the default variable roles.
 .PP
 Set the default variable roles forecasting.
 .SH METHOD
-.B Dataset.set_variable_roles(names: list[str] | str) \-> None
+.B Dataset.set_variable_roles(arg: list[VariableRole] | VariableRole) \-> None
 .PP
 Set the variable roles.
 .SH METHOD
@@ -572,15 +668,15 @@ Set the variable indices.
 .PP
 Set the input variables unused.
 .SH METHOD
-.B Dataset.set_variable_role(n: int | str, text: str) \-> None
+.B Dataset.set_variable_role(n: int | str, variable_role: VariableRole) \-> None
 .PP
 Set the variable role.
 .SH METHOD
-.B Dataset.set_variable_type(n: int | str, text: str) \-> None
+.B Dataset.set_variable_type(n: int | str, variable_type: VariableType) \-> None
 .PP
 Set the variable type.
 .SH METHOD
-.B Dataset.set_variable_types(text: str) \-> None
+.B Dataset.set_variable_types(variable_type: VariableType) \-> None
 .PP
 Set the variable types.
 .SH METHOD
@@ -592,7 +688,7 @@ Set the variable names.
 .PP
 Set the variables number.
 .SH METHOD
-.B Dataset.set_variable_scalers(text: str | list[str]) \-> None
+.B Dataset.set_variable_scalers(scaler: Scaler | list[Scaler]) \-> None
 .PP
 Set the variable scalers.
 .SH METHOD
@@ -608,7 +704,7 @@ Mark as unused: constant variables.
 .PP
 Set the feature names.
 .SH METHOD
-.B Dataset.set_shape(text: str, indices: list[int]) \-> None
+.B Dataset.set_shape(variable_role: VariableRole, indices: list[int]) \-> None
 .PP
 Set the shape.
 .SH METHOD
@@ -628,7 +724,7 @@ Set the has header.
 .PP
 Set the has ids.
 .SH METHOD
-.B Dataset.set_separator(text: str) \-> None
+.B Dataset.set_separator(separator: Separator) \-> None
 .PP
 Set the separator.
 .SH METHOD
@@ -636,11 +732,11 @@ Set the separator.
 .PP
 Set the separator string.
 .SH METHOD
-.B Dataset.set_separator_name(text: str) \-> None
+.B Dataset.set_separator_name(separator: Separator) \-> None
 .PP
 Set the separator name.
 .SH METHOD
-.B Dataset.set_codification(text: str) \-> None
+.B Dataset.set_codification(codification: Codification) \-> None
 .PP
 Set the codification.
 .SH METHOD
@@ -648,7 +744,7 @@ Set the codification.
 .PP
 Set the missing values label.
 .SH METHOD
-.B Dataset.set_missing_values_method(text: str) \-> None
+.B Dataset.set_missing_values_method(missing_values_method: MissingValuesMethod) \-> None
 .PP
 Set the missing values method.
 .SH METHOD
@@ -708,7 +804,7 @@ Mark as unused: collinear variables.
 .PP
 Set the data constant.
 .SH METHOD
-.B Dataset.calculate_feature_descriptives(text?: str) \-> list
+.B Dataset.calculate_feature_descriptives(variable_role?: VariableRole) \-> list
 .PP
 Calculate the feature descriptives.
 .SH METHOD
@@ -728,7 +824,7 @@ Calculate the variable descriptives categories.
 .PP
 Calculate the testing target variable descriptives.
 .SH METHOD
-.B Dataset.calculate_means(text: str, text2: str) \-> list[float]
+.B Dataset.calculate_means(sample_role: SampleRole, variable_role: VariableRole) \-> list[float]
 .PP
 Calculate the means.
 .SH METHOD
@@ -736,7 +832,7 @@ Calculate the means.
 .PP
 Calculate the used negatives.
 .SH METHOD
-.B Dataset.calculate_negatives(n: int, text: str) \-> int
+.B Dataset.calculate_negatives(n: int, sample_role: SampleRole) \-> int
 .PP
 Calculate the negatives.
 .SH METHOD
@@ -796,11 +892,11 @@ Set the default variable scalers.
 .PP
 Scale the data.
 .SH METHOD
-.B Dataset.scale_features(text: str) \-> list
+.B Dataset.scale_features(variable_role: VariableRole) \-> list
 .PP
 Scale the features.
 .SH METHOD
-.B Dataset.unscale_features(text: str, data: list) \-> None
+.B Dataset.unscale_features(variable_role: VariableRole, data: list) \-> None
 .PP
 Undo the scaling of the features.
 .SH METHOD
@@ -808,15 +904,15 @@ Undo the scaling of the features.
 .PP
 Calculate the target distribution.
 .SH METHOD
-.B Dataset.calculate_Tukey_outliers(value?: float) \-> list[list[int]]
+.B Dataset.calculate_tukey_outliers(value?: float) \-> list[list[int]]
 .PP
 Calculate the Tukey outliers.
 .SH METHOD
-.B Dataset.replace_Tukey_outliers_with_NaN(value?: float) \-> list[list[int]]
+.B Dataset.replace_tukey_outliers_with_nan(value?: float) \-> list[list[int]]
 .PP
 Replace Tukey outliers with NaN.
 .SH METHOD
-.B Dataset.unuse_Tukey_outliers(value?: float) \-> None
+.B Dataset.unuse_tukey_outliers(value?: float) \-> None
 .PP
 Mark as unused: Tukey outliers.
 .SH METHOD
@@ -1064,11 +1160,11 @@ Set the random vertical translation minimum.
 .PP
 Set the random vertical translation maximum.
 .SH METHOD
-.B ImageDataset.scale_features(text: str) \-> list
+.B ImageDataset.scale_features(variable_role: VariableRole) \-> list
 .PP
 Scale the features.
 .SH METHOD
-.B ImageDataset.unscale_features(text: str) \-> None
+.B ImageDataset.unscale_features(variable_role: VariableRole) \-> None
 .PP
 Undo the scaling of the features.
 .SH METHOD
@@ -1156,7 +1252,7 @@ Print.
 .PP
 A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.TimeSeriesDataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, text?: str) \-> TimeSeriesDataset
+.B OpenNN.TimeSeriesDataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) \-> TimeSeriesDataset
 .PP
 A new TimeSeriesDataset.
 .SH METHOD
@@ -1176,7 +1272,7 @@ The time variable index.
 .PP
 The multi target.
 .SH METHOD
-.B TimeSeriesDataset.get_data(sample_role: str, feature_role: str) \-> list
+.B TimeSeriesDataset.get_data(sample_role: SampleRole, feature_role: VariableRole) \-> list
 .PP
 The data.
 .SH METHOD
@@ -1736,11 +1832,11 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Bounding.get_bounding_method() \-> str
+.B Bounding.get_bounding_method() \-> BoundingMethod
 .PP
 The bounding method.
 .SH METHOD
-.B Bounding.get_bounding_method_string() \-> str
+.B Bounding.get_bounding_method_string() \-> BoundingMethod
 .PP
 The bounding method string.
 .SH METHOD
@@ -1772,7 +1868,7 @@ Set the input shape.
 .PP
 Set the output shape.
 .SH METHOD
-.B Bounding.set_bounding_method(text: str) \-> None
+.B Bounding.set_bounding_method(bounding_method: BoundingMethod) \-> None
 .PP
 Set the bounding method.
 .SH METHOD
@@ -1804,7 +1900,7 @@ Print.
 .PP
 An OpenNN opennn::Convolutional. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Convolutional(indices?: list[int], indices2?: list[int], text?: str, indices3?: list[int], text2?: str, flag?: bool, text3?: str) \-> Convolutional
+.B OpenNN.Convolutional(indices?: list[int], indices2?: list[int], activation_function?: ActivationFunction, indices3?: list[int], convolution_type?: ConvolutionType, flag?: bool, text?: str) \-> Convolutional
 .PP
 A new Convolutional.
 .SH METHOD
@@ -1812,7 +1908,7 @@ A new Convolutional.
 .PP
 The batch normalization.
 .SH METHOD
-.B Convolutional.get_activation_function() \-> str
+.B Convolutional.get_activation_function() \-> ActivationFunction
 .PP
 The activation function.
 .SH METHOD
@@ -1840,7 +1936,7 @@ The output height.
 .PP
 The output width.
 .SH METHOD
-.B Convolutional.get_convolution_type() \-> str
+.B Convolutional.get_convolution_type() \-> ConvolutionType
 .PP
 The convolution type.
 .SH METHOD
@@ -1888,11 +1984,11 @@ The input height.
 .PP
 The input width.
 .SH METHOD
-.B Convolutional.set(indices?: list[int], indices2?: list[int], text?: str, indices3?: list[int], text2?: str, flag?: bool, text3?: str) \-> None
+.B Convolutional.set(indices?: list[int], indices2?: list[int], activation_function?: ActivationFunction, indices3?: list[int], convolution_type?: ConvolutionType, flag?: bool, text?: str) \-> None
 .PP
 Set.
 .SH METHOD
-.B Convolutional.set_activation_function(text: str) \-> None
+.B Convolutional.set_activation_function(activation_function: ActivationFunction) \-> None
 .PP
 Set the activation function.
 .SH METHOD
@@ -1900,7 +1996,7 @@ Set the activation function.
 .PP
 Set the batch normalization.
 .SH METHOD
-.B Convolutional.set_convolution_type(text: str) \-> None
+.B Convolutional.set_convolution_type(convolution_type: ConvolutionType) \-> None
 .PP
 Set the convolution type.
 .SH METHOD
@@ -1932,7 +2028,7 @@ Print.
 .PP
 An OpenNN opennn::Dense<2>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Dense2d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: str | int, new_batch_normalization?: bool | str, new_label?: str) \-> Dense2d
+.B OpenNN.Dense2d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: ActivationFunction | int, new_batch_normalization?: bool | ActivationFunction, new_label?: str) \-> Dense2d
 .PP
 A new Dense2d.
 .SH METHOD
@@ -1976,11 +2072,11 @@ The dropout rate.
 .PP
 The batch normalization.
 .SH METHOD
-.B Dense2d.get_activation_function() \-> str
+.B Dense2d.get_activation_function() \-> ActivationFunction
 .PP
 The activation function.
 .SH METHOD
-.B Dense2d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: str, new_batch_normalization?: bool, new_label?: str) \-> None
+.B Dense2d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: ActivationFunction, new_batch_normalization?: bool, new_label?: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2000,7 +2096,7 @@ Set the input shape.
 .PP
 Set the output shape.
 .SH METHOD
-.B Dense2d.set_activation_function(new_activation_function: str) \-> None
+.B Dense2d.set_activation_function(new_activation_function: ActivationFunction) \-> None
 .PP
 Set the activation function.
 .SH METHOD
@@ -2024,7 +2120,7 @@ Print.
 .PP
 An OpenNN opennn::Dense<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Dense3d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: str | int, new_batch_normalization?: bool | str, new_label?: str) \-> Dense3d
+.B OpenNN.Dense3d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: ActivationFunction | int, new_batch_normalization?: bool | ActivationFunction, new_label?: str) \-> Dense3d
 .PP
 A new Dense3d.
 .SH METHOD
@@ -2068,11 +2164,11 @@ The dropout rate.
 .PP
 The batch normalization.
 .SH METHOD
-.B Dense3d.get_activation_function() \-> str
+.B Dense3d.get_activation_function() \-> ActivationFunction
 .PP
 The activation function.
 .SH METHOD
-.B Dense3d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: str, new_batch_normalization?: bool, new_label?: str) \-> None
+.B Dense3d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: ActivationFunction, new_batch_normalization?: bool, new_label?: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2092,7 +2188,7 @@ Set the input shape.
 .PP
 Set the output shape.
 .SH METHOD
-.B Dense3d.set_activation_function(new_activation_function: str) \-> None
+.B Dense3d.set_activation_function(new_activation_function: ActivationFunction) \-> None
 .PP
 Set the activation function.
 .SH METHOD
@@ -2368,11 +2464,11 @@ Set the parameters glorot.
 .PP
 An OpenNN opennn::Pooling. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Pooling(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], text?: str, text2?: str) \-> Pooling
+.B OpenNN.Pooling(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], pooling_method?: PoolingMethod, text?: str) \-> Pooling
 .PP
 A new Pooling.
 .SH METHOD
-.B Pooling.set(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], text?: str, text2?: str) \-> None
+.B Pooling.set(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], pooling_method?: PoolingMethod, text?: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2428,7 +2524,7 @@ The pool height.
 .PP
 The pool width.
 .SH METHOD
-.B Pooling.get_pooling_method() \-> str
+.B Pooling.get_pooling_method() \-> PoolingMethod
 .PP
 The pooling method.
 .SH METHOD
@@ -2456,7 +2552,7 @@ Set the column stride.
 .PP
 Set the pool size.
 .SH METHOD
-.B Pooling.set_pooling_method(text: str) \-> None
+.B Pooling.set_pooling_method(pooling_method: PoolingMethod) \-> None
 .PP
 Set the pooling method.
 .SH METHOD
@@ -2468,7 +2564,7 @@ Print.
 .PP
 An OpenNN opennn::Pooling3d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Pooling3d(indices?: list[int], text?: str, text2?: str) \-> Pooling3d
+.B OpenNN.Pooling3d(indices?: list[int], pooling_method?: PoolingMethod, text?: str) \-> Pooling3d
 .PP
 A new Pooling3d.
 .SH METHOD
@@ -2480,7 +2576,7 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Pooling3d.get_pooling_method() \-> str
+.B Pooling3d.get_pooling_method() \-> PoolingMethod
 .PP
 The pooling method.
 .SH METHOD
@@ -2488,7 +2584,7 @@ The pooling method.
 .PP
 The pooling method, as text.
 .SH METHOD
-.B Pooling3d.set(indices: list[int], text: str, text2: str) \-> None
+.B Pooling3d.set(indices: list[int], pooling_method: PoolingMethod, text: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2496,7 +2592,7 @@ Set.
 .PP
 Set the input shape.
 .SH METHOD
-.B Pooling3d.set_pooling_method(text: str) \-> None
+.B Pooling3d.set_pooling_method(pooling_method: PoolingMethod) \-> None
 .PP
 Set the pooling method.
 .SH METHOD
@@ -2520,7 +2616,7 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Recurrent.get_activation_function() \-> str
+.B Recurrent.get_activation_function() \-> ActivationFunction
 .PP
 The activation function.
 .SH METHOD
@@ -2536,7 +2632,7 @@ Set the input shape.
 .PP
 Set the output shape.
 .SH METHOD
-.B Recurrent.set_activation_function(text: str) \-> None
+.B Recurrent.set_activation_function(activation_function: ActivationFunction) \-> None
 .PP
 Set the activation function.
 .SH METHOD
@@ -2584,7 +2680,7 @@ The means.
 .PP
 The standard deviations.
 .SH METHOD
-.B Scaling2d.get_scalers() \-> list[str]
+.B Scaling2d.get_scalers() \-> list[Scaler]
 .PP
 The scalers.
 .SH METHOD
@@ -2608,7 +2704,7 @@ Set the descriptives.
 .PP
 Set the min max range.
 .SH METHOD
-.B Scaling2d.set_scalers(new_scalers: list[str] | str) \-> None
+.B Scaling2d.set_scalers(new_scalers: list[Scaler] | Scaler) \-> None
 .PP
 Set the scalers.
 .SH METHOD
@@ -2672,7 +2768,7 @@ The means.
 .PP
 The standard deviations.
 .SH METHOD
-.B Scaling3d.get_scalers() \-> list[str]
+.B Scaling3d.get_scalers() \-> list[Scaler]
 .PP
 The scalers.
 .SH METHOD
@@ -2696,7 +2792,7 @@ Set the descriptives.
 .PP
 Set the min max range.
 .SH METHOD
-.B Scaling3d.set_scalers(new_scalers: list[str] | str) \-> None
+.B Scaling3d.set_scalers(new_scalers: list[Scaler] | Scaler) \-> None
 .PP
 Set the scalers.
 .SH METHOD
@@ -2760,7 +2856,7 @@ The means.
 .PP
 The standard deviations.
 .SH METHOD
-.B Scaling4d.get_scalers() \-> list[str]
+.B Scaling4d.get_scalers() \-> list[Scaler]
 .PP
 The scalers.
 .SH METHOD
@@ -2784,7 +2880,7 @@ Set the descriptives.
 .PP
 Set the min max range.
 .SH METHOD
-.B Scaling4d.set_scalers(new_scalers: list[str] | str) \-> None
+.B Scaling4d.set_scalers(new_scalers: list[Scaler] | Scaler) \-> None
 .PP
 Set the scalers.
 .SH METHOD
@@ -2840,7 +2936,7 @@ The minimums.
 .PP
 The maximums.
 .SH METHOD
-.B Unscaling.get_scalers() \-> list[str]
+.B Unscaling.get_scalers() \-> list[Scaler]
 .PP
 The scalers.
 .SH METHOD
@@ -2864,7 +2960,7 @@ Set the descriptives.
 .PP
 Set the min max range.
 .SH METHOD
-.B Unscaling.set_scalers(names: list[str] | str) \-> None
+.B Unscaling.set_scalers(arg: list[Scaler] | Scaler) \-> None
 .PP
 Set the scalers.
 .SH METHOD
@@ -2912,7 +3008,7 @@ True when it has neural network.
 .PP
 True when it has dataset.
 .SH METHOD
-.B Loss.get_regularization_method() \-> str
+.B Loss.get_regularization_method() \-> RegularizationMethod
 .PP
 The regularization method.
 .SH METHOD
@@ -2928,7 +3024,7 @@ Set the neural network.
 .PP
 Set the dataset.
 .SH METHOD
-.B Loss.set_regularization_method(text: str) \-> None
+.B Loss.set_regularization_method(regularization_method: RegularizationMethod) \-> None
 .PP
 Set the regularization method.
 .SH METHOD
@@ -2944,7 +3040,7 @@ Print progress on the console (true) or not.
 .PP
 Set the normalization coefficient.
 .SH METHOD
-.B Loss.get_Minkowski_parameter() \-> float
+.B Loss.get_minkowski_parameter() \-> float
 .PP
 The Minkowski parameter.
 .SH METHOD
@@ -3024,7 +3120,7 @@ An OpenNN opennn::MinkowskiError. Owns a resource: released by close(), by `dele
 .PP
 A new MinkowskiError.
 .SH METHOD
-.B MinkowskiError.get_Minkowski_parameter() \-> float
+.B MinkowskiError.get_minkowski_parameter() \-> float
 .PP
 The Minkowski parameter.
 .SH METHOD
@@ -3032,7 +3128,7 @@ The Minkowski parameter.
 .PP
 Set the default.
 .SH METHOD
-.B MinkowskiError.set_Minkowski_parameter(value: float) \-> None
+.B MinkowskiError.set_minkowski_parameter(value: float) \-> None
 .PP
 Set the Minkowski parameter.
 .SH CLASS
@@ -4080,11 +4176,11 @@ Set the dataset.
 .PP
 Set the neural network.
 .SH METHOD
-.B TrainingStrategy.set_loss(text: str) \-> None
+.B TrainingStrategy.set_loss(loss_method: LossMethod) \-> None
 .PP
 Set the loss.
 .SH METHOD
-.B TrainingStrategy.set_optimization_algorithm(text: str) \-> None
+.B TrainingStrategy.set_optimization_algorithm(optimization_algorithm: OptimizationAlgorithm) \-> None
 .PP
 Set the optimization algorithm.
 .SH METHOD
@@ -4228,7 +4324,7 @@ Calculate the cross entropy error 3d.
 .PP
 Calculate the weighted squared error.
 .SH METHOD
-.B TestingAnalysis.calculate_Minkowski_error(matrix: list[list[float]], matrix2: list[list[float]], value?: float) \-> float
+.B TestingAnalysis.calculate_minkowski_error(matrix: list[list[float]], matrix2: list[list[float]], value?: float) \-> float
 .PP
 Calculate the Minkowski error.
 .SH METHOD
@@ -4324,7 +4420,7 @@ Perform the lift chart analysis.
 .PP
 Calculate the lift chart.
 .SH METHOD
-.B TestingAnalysis.perform_Kolmogorov_Smirnov_analysis() \-> dict
+.B TestingAnalysis.perform_kolmogorov_smirnov_analysis() \-> dict
 .PP
 Perform the Kolmogorov Smirnov analysis.
 .SH METHOD
@@ -4464,11 +4560,11 @@ Set.
 .PP
 Set the default.
 .SH METHOD
-.B ModelSelection.set_neurons_selection(text: str) \-> None
+.B ModelSelection.set_neurons_selection(neurons_selection_method: NeuronsSelectionMethod) \-> None
 .PP
 Set the neurons selection.
 .SH METHOD
-.B ModelSelection.set_inputs_selection(text: str) \-> None
+.B ModelSelection.set_inputs_selection(inputs_selection_method: InputsSelectionMethod) \-> None
 .PP
 Set the inputs selection.
 .SH METHOD
@@ -4524,11 +4620,11 @@ Clear conditions.
 .PP
 The condition.
 .SH METHOD
-.B ResponseOptimization.set_condition(name: str, condition?: str, low?: float, up?: float) \-> None
+.B ResponseOptimization.set_condition(name: str, condition?: ConditionType, low?: float, up?: float) \-> None
 .PP
 Set the condition.
 .SH METHOD
-.B ResponseOptimization.set_formula_constraint(expression: str | function, op: str, low?: float, up?: float) \-> None
+.B ResponseOptimization.set_formula_constraint(expression: str | function, op: ConditionType, low?: float, up?: float) \-> None
 .PP
 Set the formula constraint.
 .SH METHOD
@@ -4576,7 +4672,7 @@ The deformation domain factor.
 .PP
 The descriptives.
 .SH METHOD
-.B ResponseOptimization.get_variables_and_descriptives(role: str) \-> list
+.B ResponseOptimization.get_variables_and_descriptives(role: VariableRole) \-> list
 .PP
 The variables and descriptives.
 .SH METHOD
@@ -4724,7 +4820,7 @@ The expression javascript.
 .PP
 Replace reserved keywords.
 .SH METHOD
-.B ModelExpression.fix_get_expression_outputs(text: str, names: list[str], text2: str) \-> list[str]
+.B ModelExpression.fix_get_expression_outputs(text: str, names: list[str], programming_language: ProgrammingLanguage) \-> list[str]
 .PP
 Fix get expression outputs.
 .SH METHOD

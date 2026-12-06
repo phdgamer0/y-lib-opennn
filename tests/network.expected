@@ -8,24 +8,24 @@ Dense2d in=[3] out=[4] params=16 trainable=true
 Dense2d in=[4] out=[2] params=10 trainable=true
 Unscaling in=[2] out=[2] params=0 trainable=false
 Bounding in=[2] out=[2] params=0 trainable=false
-RectifiedLinear 4 4
-HyperbolicTangent
+3 4 4
+1
 26 40
 2 2 true
 ["a", "b", "c"] ["p", "q"]
 5 true
-Convolutional in=[8, 8, 1] out=[6, 6, 2] params=20 trainable=true 2 3 6 RectifiedLinear
-Pooling in=[6, 6, 2] out=[3, 3, 2] params=0 trainable=true MaxPooling 3
+Convolutional in=[8, 8, 1] out=[6, 6, 2] params=20 trainable=true 2 3 6 3
+Pooling in=[6, 6, 2] out=[3, 3, 2] params=0 trainable=true 0 3
 Flatten4d in=[3, 3, 2] out=[18] params=0 trainable=true
-Recurrent in=[4, 3] out=[5] params=45 trainable=true HyperbolicTangent
+Recurrent in=[4, 3] out=[5] params=45 trainable=true 1
 Embedding in=[6] out=[6, 4] params=40 trainable=true 10 6 4
 MultiHeadAttention in=[6, 8] out=[6, 8] params=288 trainable=true 2 4
 Normalization3d in=[6, 8] out=[6, 8] params=16 trainable=true
 Addition3d in=[6, 8] out=[6, 8] params=0 trainable=true
-Pooling3d in=[6, 8] out=[8] params=0 trainable=true MaxPooling
+Pooling3d in=[6, 8] out=[8] params=0 trainable=true 0
 Dense3d in=[6, 8] out=[6, 4] params=36 trainable=true
 Scaling4d in=[8, 8, 1] out=[8, 8, 1] params=0 trainable=false
-5 a Target
+5 a true
 true true true
 saved
 true

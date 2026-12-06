@@ -8,34 +8,34 @@ define function main(): {
     println(d.get_separator_string(), d.get_separator_name(), d.get_codification_string(), d.get_missing_values_label())
     let types = []
     for v in d.get_variables() do: {
-        types.append(v["name"] + ":" + string(v["type"]) + ":" + v["role"])
+        types.append(v["name"] + ":" + string(v["type"]) + ":" + string(v["role"]))
     }
     println(types)
     println(d.get_feature_names(), d.get_features_number(), d.get_feature_dimensions())
     println(d.has_categorical_variables(), d.has_binary_variables(), d.has_missing_values(["Input"]), d.get_missing_values_number(), d.count_nan(), d.count_rows_with_nan())
 
     ~ roles: the last variable is the target
-    d.set_variable_role("label", "Target")
-    println(d.get_variable_names("Input"), d.get_variable_names("Target"), d.get_input_shape(), d.get_target_shape())
+    d.set_variable_role("label", OpenNN.VariableRole.TARGET)
+    println(d.get_variable_names(OpenNN.VariableRole.INPUT), d.get_variable_names(OpenNN.VariableRole.TARGET), d.get_input_shape(), d.get_target_shape())
 
     ~ missing values
-    d.set_missing_values_method("Mean")
+    d.set_missing_values_method(OpenNN.MissingValuesMethod.MEAN)
     println(d.get_missing_values_method_string())
     d.impute_missing_values_mean()
     println(d.count_nan())
 
     ~ samples
     d.split_samples_sequential(0.5, 0.25, 0.25)
-    println(d.get_samples_number("Training"), d.get_samples_number("Validation"), d.get_samples_number("Testing"), d.get_sample_role(0), d.get_sample_role(39))
-    d.set_sample_role(0, "None")
+    println(d.get_samples_number(OpenNN.SampleRole.TRAINING), d.get_samples_number(OpenNN.SampleRole.VALIDATION), d.get_samples_number(OpenNN.SampleRole.TESTING), d.get_sample_role(0) === OpenNN.SampleRole.TRAINING, d.get_sample_role(39) === OpenNN.SampleRole.TESTING)
+    d.set_sample_role(0, OpenNN.SampleRole.NONE)
     println(d.get_used_samples_number(), d.is_sample_used(0), d.is_sample_used(1))
-    d.set_sample_roles("Training")
-    println(d.get_samples_number("Training"))
+    d.set_sample_roles(OpenNN.SampleRole.TRAINING)
+    println(d.get_samples_number(OpenNN.SampleRole.TRAINING))
 
     ~ data access
     let m = d.get_data()
     println(length(m), length(m[0]), d.get_sample_data(2) === m[2])
-    println(length(d.get_data("Training", "Input")), length(d.get_data("Training", "Input")[0]))
+    println(length(d.get_data(OpenNN.SampleRole.TRAINING, OpenNN.VariableRole.INPUT)), length(d.get_data(OpenNN.SampleRole.TRAINING, OpenNN.VariableRole.INPUT)[0]))
 
     ~ statistics
     let desc = d.calculate_feature_descriptives()
@@ -48,14 +48,14 @@ define function main(): {
 
     ~ scaling and back
     let before = d.get_data()
-    let used = d.scale_features("Input")
+    let used = d.scale_features(OpenNN.VariableRole.INPUT)
     let after = d.get_data()
-    d.unscale_features("Input", used)
+    d.unscale_features(OpenNN.VariableRole.INPUT, used)
     let back = d.get_data()
     println(after[1][0] === before[1][0], (back[1][0] - before[1][0]) < 0.0001 and (back[1][0] - before[1][0]) > -0.0001)
 
     ~ outliers, constant data, save and load
-    println(length(d.calculate_Tukey_outliers(1.5)))
+    println(length(d.calculate_tukey_outliers(1.5)))
     d.save("dataset.xml")
     let e = OpenNN.Dataset()
     e.set_display(false)
@@ -71,7 +71,7 @@ define function main(): {
     println(g.get_variable_names(), g.get_variable_index("b"))
 
     try: { OpenNN.Dataset("no_such_file.csv", ",", true, false) } catch Error as err do: { println(typeof(err)) }
-    try: { d.set_variable_role("nope", "Target") } catch Error as err do: { println(err.message.startswith("OpenNN.Dataset.set_variable_role:")) }
-    try: { d.set_missing_values_method("Guess") } catch Error as err do: { println(err.message.startswith("OpenNN.Dataset.set_missing_values_method:")) }
+    try: { d.set_variable_role("nope", OpenNN.VariableRole.TARGET) } catch Error as err do: { println(err.message.startswith("OpenNN.Dataset.set_variable_role:")) }
+    try: { d.set_missing_values_method(99) } catch Error as err do: { println(err.message.startswith("OpenNN.Dataset.set_missing_values_method:")) }
     try: { g.set_data([[1.0, 2.0], [3.0]]) } catch Error as err do: { println(err.message) }
 }
