@@ -618,7 +618,7 @@ def emit_files(families, em, cov):
         fields = [f for f in c["fields"] if field_ok(f, outer)]
         D.append("Value toV(const Ctx &cx, const opennn::%s &s);\ntemplate <> struct From<opennn::%s>;" % (d, d))
         H.append("inline Value toV(const Ctx &cx, const opennn::%s &s) {" % d)
-        H.append("\tstd::unordered_map<Value, Value, ValueHash, ValueEqual> m;")
+        H.append("\tValueMap m;")
         for f in fields:
             sv = STR_FIELDS.get((d, f["name"]))
             H.append("\tm[Value::String(\"%s\")] = %s;" % (f["name"], ("vocabValue(VOC_%s, s.%s)" % (sv, f["name"])) if sv else "toV(cx, s.%s)" % f["name"]))

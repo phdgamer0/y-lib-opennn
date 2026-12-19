@@ -340,7 +340,7 @@ template <> struct From<opennn::VariableType> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::Descriptives &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("name")] = toV(cx, s.name);
 	m[Value::String("minimum")] = toV(cx, s.minimum);
 	m[Value::String("maximum")] = toV(cx, s.maximum);
@@ -365,7 +365,7 @@ template <> struct From<opennn::Descriptives> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::BoxPlot &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("minimum")] = toV(cx, s.minimum);
 	m[Value::String("first_quartile")] = toV(cx, s.first_quartile);
 	m[Value::String("median")] = toV(cx, s.median);
@@ -390,7 +390,7 @@ template <> struct From<opennn::BoxPlot> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::Histogram &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("minimums")] = toV(cx, s.minimums);
 	m[Value::String("maximums")] = toV(cx, s.maximums);
 	m[Value::String("centers")] = toV(cx, s.centers);
@@ -413,7 +413,7 @@ template <> struct From<opennn::Histogram> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::Correlation &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("a")] = toV(cx, s.a);
 	m[Value::String("b")] = toV(cx, s.b);
 	m[Value::String("r")] = toV(cx, s.r);
@@ -442,7 +442,7 @@ template <> struct From<opennn::Correlation> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::TrainingResults &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("stopping_condition")] = toV(cx, s.stopping_condition);
 	m[Value::String("training_error_history")] = toV(cx, s.training_error_history);
 	m[Value::String("validation_error_history")] = toV(cx, s.validation_error_history);
@@ -471,7 +471,7 @@ template <> struct From<opennn::TrainingResults> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::InputsSelectionResults &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("optimal_parameters")] = toV(cx, s.optimal_parameters);
 	m[Value::String("training_error_history")] = toV(cx, s.training_error_history);
 	m[Value::String("validation_error_history")] = toV(cx, s.validation_error_history);
@@ -510,7 +510,7 @@ template <> struct From<opennn::InputsSelectionResults> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::NeuronsSelectionResults &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("neurons_number_history")] = toV(cx, s.neurons_number_history);
 	m[Value::String("optimal_neurons_number")] = toV(cx, s.optimal_neurons_number);
 	m[Value::String("optimal_parameters")] = toV(cx, s.optimal_parameters);
@@ -543,7 +543,7 @@ template <> struct From<opennn::NeuronsSelectionResults> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::Variable &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("name")] = toV(cx, s.name);
 	m[Value::String("role")] = vocabValue(VOC_VariableRole, s.role);
 	m[Value::String("type")] = toV(cx, s.type);
@@ -568,7 +568,7 @@ template <> struct From<opennn::Variable> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::TestingAnalysis::GoodnessOfFitAnalysis &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("determination")] = toV(cx, s.determination);
 	m[Value::String("targets")] = toV(cx, s.targets);
 	m[Value::String("outputs")] = toV(cx, s.outputs);
@@ -589,7 +589,7 @@ template <> struct From<opennn::TestingAnalysis::GoodnessOfFitAnalysis> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::TestingAnalysis::RocAnalysis &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("roc_curve")] = toV(cx, s.roc_curve);
 	m[Value::String("area_under_curve")] = toV(cx, s.area_under_curve);
 	m[Value::String("confidence_limit")] = toV(cx, s.confidence_limit);
@@ -612,7 +612,7 @@ template <> struct From<opennn::TestingAnalysis::RocAnalysis> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::TestingAnalysis::KolmogorovSmirnovResults &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("positive_cumulative_gain")] = toV(cx, s.positive_cumulative_gain);
 	m[Value::String("negative_cumulative_gain")] = toV(cx, s.negative_cumulative_gain);
 	m[Value::String("maximum_gain")] = toV(cx, s.maximum_gain);
@@ -633,7 +633,7 @@ template <> struct From<opennn::TestingAnalysis::KolmogorovSmirnovResults> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::TestingAnalysis::BinaryClassificationRates &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("true_positives_indices")] = toV(cx, s.true_positives_indices);
 	m[Value::String("false_positives_indices")] = toV(cx, s.false_positives_indices);
 	m[Value::String("false_negatives_indices")] = toV(cx, s.false_negatives_indices);
@@ -656,7 +656,7 @@ template <> struct From<opennn::TestingAnalysis::BinaryClassificationRates> {
 	}
 };
 inline Value toV(const Ctx &cx, const opennn::ResponseOptimization::Condition &s) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> m;
+	ValueMap m;
 	m[Value::String("condition")] = toV(cx, s.condition);
 	m[Value::String("low_bound")] = toV(cx, s.low_bound);
 	m[Value::String("up_bound")] = toV(cx, s.up_bound);

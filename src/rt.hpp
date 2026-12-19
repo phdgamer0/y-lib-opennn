@@ -188,13 +188,13 @@ template <class T, size_t N> Value toV(const Ctx &cx, const std::array<T, N> &v)
 }
 template <class T> Value toV(const Ctx &cx, const std::optional<T> &v) { return v ? toV(cx, *v) : Value::None(); }
 template <class V> Value toV(const Ctx &cx, const std::map<std::string, V> &m) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> out;
+	ValueMap out;
 	for (const auto &kv : m)
 		out[Value::String(kv.first)] = toV(cx, kv.second);
 	return Value::Dict(out);
 }
 template <class V> Value toV(const Ctx &cx, const std::unordered_map<std::string, V> &m) {
-	std::unordered_map<Value, Value, ValueHash, ValueEqual> out;
+	ValueMap out;
 	for (const auto &kv : m)
 		out[Value::String(kv.first)] = toV(cx, kv.second);
 	return Value::Dict(out);
