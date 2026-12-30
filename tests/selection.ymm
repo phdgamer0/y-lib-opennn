@@ -51,7 +51,9 @@ define function main(): {
     ga.set_trials_number(1)
     ga.set_elitism_size(2)
     ga.set_mutation_rate(0.1)
-    println(ga.get_name(), ga.get_individuals_number(), ga.get_genes_number() >= 1, ga.get_elitism_size(), ga.get_mutation_rate() > 0.09)
+    println(ga.get_name(), ga.get_individuals_number(), ga.get_elitism_size(), ga.get_mutation_rate() > 0.09)
+    println("genes", ga.get_genes_number()) ~ another number with the random numbers of Visual Studio: tests/selection.ignore
+    println(ga.get_genes_number() >= 1)
     let gr = ga.perform_input_selection()
     println(length(gr["optimal_input_variable_names"]) >= 1, length(ga.get_population()), length(ga.get_fitness()))
 

@@ -115,4 +115,12 @@ function declared without a definition.
 
 ## Windows
 
-OpenNN builds with Visual Studio. Its random numbers differ there: `std::normal_distribution` and the last bit of `std::uniform_real_distribution<float>` are not the same in the C++ library of Visual Studio as in libstdc++, so one seed trains other networks, and the genetic algorithm may pick another generation. The tests do not compare what OpenNN prints by itself while it runs (`tests/misc.ignore` and `tests/selection.ignore` list those lines; the library kit leaves them out) and `selection.ymm` checks the number of genes only for at least 1.
+OpenNN builds with Visual Studio. Its random numbers differ there: `std::normal_distribution` and the last bit of `std::uniform_real_distribution<float>` are not the same in the C++ library of Visual Studio as in libstdc++, so one seed trains other networks, and the genetic algorithm may pick another generation. On Windows the tests do not compare what OpenNN prints by itself while it runs, nor the number of genes (`tests/misc.ignore` and `tests/selection.ignore` list those lines; the library kit leaves them out there). The genes are checked for at least 1. On Linux and macOS the `.expected` files are compared whole.
+
+## Code of other projects
+
+The library file contains these projects on every system, linked statically. CMake downloads them.
+
+- OpenNN 8.0.1, unchanged. GNU Lesser General Public License 3.0: [LICENSE.txt](https://github.com/Artelnics/opennn/blob/v8.0.1/LICENSE.txt). The LGPL lets you replace the OpenNN part: change the tag in `CMakeLists.txt` and build the library again.
+- tinyxml2, which comes with OpenNN. zlib licence: [license_tinyxml2.pdf](https://github.com/Artelnics/opennn/blob/v8.0.1/license_tinyxml2.pdf) in the OpenNN source.
+- Eigen 3.4.0 (header-only). Mostly the Mozilla Public License 2.0: [COPYING.MPL2](https://gitlab.com/libeigen/eigen/-/blob/3.4.0/COPYING.MPL2). Some files are under BSD or LGPL terms: [COPYING.README](https://gitlab.com/libeigen/eigen/-/blob/3.4.0/COPYING.README).
