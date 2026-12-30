@@ -1,7 +1,7 @@
 {
  "name": "OpenNN",
  "description": "Neural networks with OpenNN.",
- "version": "0.1.1",
+ "version": "0.1.2",
  "kind": "cpp",
  "entry": "liby-opennn.so",
  "abi": 1,
