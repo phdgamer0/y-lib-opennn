@@ -115,4 +115,4 @@ function declared without a definition.
 
 ## Windows
 
-OpenNN builds with Visual Studio. `std::normal_distribution` and the last bit of `std::uniform_real_distribution<float>` are not the same in the C++ library of Visual Studio as in libstdc++, so the same seed trains other networks. `tests/misc.expected.windows` and `tests/selection.expected.windows` are the outputs of those two tests there (they print what OpenNN's `ResponseOptimization` and `GrowingInputs` write while they run); `libtest.sh` uses them on Windows.
+OpenNN builds with Visual Studio. Its random numbers differ there: `std::normal_distribution` and the last bit of `std::uniform_real_distribution<float>` are not the same in the C++ library of Visual Studio as in libstdc++, so one seed trains other networks, and the genetic algorithm may pick another generation. The tests do not compare what OpenNN prints by itself while it runs (`tests/misc.ignore` and `tests/selection.ignore` list those lines; the library kit leaves them out) and `selection.ymm` checks the number of genes only for at least 1.
