@@ -112,3 +112,7 @@ function declared without a definition.
   progress unless `set_display(false)` is called.
 - Some setters accept an unknown name silently (`set_regularization_method("L7")`).
 - Method doc lines are short and partly made from the method's name; OpenNN's documentation has the detail.
+
+## Windows
+
+OpenNN builds with Visual Studio. `std::normal_distribution` and the last bit of `std::uniform_real_distribution<float>` are not the same in the C++ library of Visual Studio as in libstdc++, so the same seed trains other networks. `tests/misc.expected.windows` and `tests/selection.expected.windows` are the outputs of those two tests there (they print what OpenNN's `ResponseOptimization` and `GrowingInputs` write while they run); `libtest.sh` uses them on Windows.
