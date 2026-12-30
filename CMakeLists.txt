@@ -9,9 +9,8 @@ set(OpenNN_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(OpenNN_BUILD_BLANK OFF CACHE BOOL "" FORCE)
 set(EIGEN_BUILD_TESTING OFF CACHE BOOL "" FORCE)
 set(EIGEN_BUILD_DOC OFF CACHE BOOL "" FORCE)
-if(WIN32) # Eigen would look for a Fortran compiler for its BLAS and LAPACK, which nothing here uses (the runner has a gfortran that cannot link)
-    set(EIGEN_BUILD_BLAS OFF CACHE BOOL "" FORCE)
-    set(EIGEN_BUILD_LAPACK OFF CACHE BOOL "" FORCE)
+if(WIN32) # Eigen looks for a Fortran compiler for its BLAS and LAPACK, which nothing here uses; a gfortran on the PATH that cannot link would stop the configuration
+    set(CMAKE_Fortran_COMPILER NOTFOUND)
 endif()
 FetchContent_Declare(
     opennn
