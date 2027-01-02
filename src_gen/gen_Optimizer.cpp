@@ -17,7 +17,7 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_hardware_use());  return r; }
 		throw noMatch(a, "OpenNN.Optimizer.get_hardware_use");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.get_hardware_use", e); } });
-		C.method("set_hardware_use", {{"text", "str"}}, "None", "Set the hardware use.", [=](Args &a) -> Value { try {
+		C.method("set_hardware_use", {{"hardware_use", "str"}}, "None", "Set the hardware use.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->set_hardware_use(fromV<string>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set_hardware_use");
@@ -50,30 +50,30 @@ void reg_Optimizer(Module &m) {
 		C.method("set", {{"loss?", "Loss"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T29))) {  self->set(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss"));  keep(a, 0, "set"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T32))) {  self->set(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss"));  keep(a, 0, "set"); return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.set", e); } });
 		C.method("set_loss", {{"loss", "Loss"}}, "None", "Set the loss.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T29))) {  self->set_loss(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss"));  keep(a, 0, "set_loss"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T32))) {  self->set_loss(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss"));  keep(a, 0, "set_loss"); return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set_loss");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.set_loss", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"display", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set_display");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.set_display", e); } });
-		C.method("set_display_period", {{"n", "int"}}, "None", "Set the display period.", [=](Args &a) -> Value { try {
+		C.method("set_display_period", {{"display_period", "int"}}, "None", "Set the display period.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_display_period(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set_display_period");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.set_display_period", e); } });
-		C.method("set_save_period", {{"n", "int"}}, "None", "Set the save period.", [=](Args &a) -> Value { try {
+		C.method("set_save_period", {{"save_period", "int"}}, "None", "Set the save period.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_save_period(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set_save_period");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.set_save_period", e); } });
-		C.method("set_neural_network_file_name", {{"text", "str"}}, "None", "Set the neural network file name.", [=](Args &a) -> Value { try {
+		C.method("set_neural_network_file_name", {{"neural_network_file_name", "str"}}, "None", "Set the neural network file name.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->set_neural_network_file_name(fromV<string>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.set_neural_network_file_name");
@@ -83,7 +83,7 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  self->check();  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.check");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.check", e); } });
-		C.method("train", {}, "dict", "Train.", [=](Args &a) -> Value { try {
+		C.method("train", {}, "dict[str, int | list[float] | str | float]", "Train.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->train());  return r; }
 		throw noMatch(a, "OpenNN.Optimizer.train");
@@ -98,17 +98,17 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  self->print();  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.print");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.print", e); } });
-		C.method("to_string_matrix", {}, "list", "To string matrix.", [=](Args &a) -> Value { try {
+		C.method("to_string_matrix", {}, "list[list[str]]", "To string matrix.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->to_string_matrix());  return r; }
 		throw noMatch(a, "OpenNN.Optimizer.to_string_matrix");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.to_string_matrix", e); } });
-		C.method("save", {{"text", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
+		C.method("save", {{"path", "str"}}, "None", "Save to an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->save(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.save");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Optimizer.save", e); } });
-		C.method("load", {{"text", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
+		C.method("load", {{"path", "str"}}, "None", "Load from an XML file.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Optimizer, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->load(fromV<filesystem::path>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Optimizer.load");
@@ -139,7 +139,7 @@ void reg_Optimizer(Module &m) {
 		C.ctor({{"loss?", "Loss"}}, "A new AdaptiveMomentEstimation.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(new opennn::AdaptiveMomentEstimation(), "Optimizer");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T29))) { void *made = own<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(new opennn::AdaptiveMomentEstimation(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss")), "Optimizer"); keep(a, 0, "AdaptiveMomentEstimation"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T32))) { void *made = own<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(new opennn::AdaptiveMomentEstimation(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss")), "Optimizer"); keep(a, 0, "AdaptiveMomentEstimation"); return made; }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation", e); } });
 		C.method("get_learning_rate", {}, "float", "The learning rate.", [=](Args &a) -> Value { try {
@@ -162,7 +162,7 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_loss_goal());  return r; }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.get_loss_goal");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.get_loss_goal", e); } });
-		C.method("set_batch_size", {{"new_batch_size", "int"}}, "None", "Set the batch size.", [=](Args &a) -> Value { try {
+		C.method("set_batch_size", {{"batch_size", "int"}}, "None", "Set the batch size.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_batch_size(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_batch_size");
@@ -172,7 +172,7 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  self->set_default();  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_default");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_default", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"display", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_display");
@@ -182,52 +182,52 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_samples_number());  return r; }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.get_samples_number");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.get_samples_number", e); } });
-		C.method("set_learning_rate", {{"value", "float"}}, "None", "Set the learning rate.", [=](Args &a) -> Value { try {
+		C.method("set_learning_rate", {{"learning_rate", "float"}}, "None", "Set the learning rate.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_learning_rate(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_learning_rate");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_learning_rate", e); } });
-		C.method("set_beta_1", {{"value", "float"}}, "None", "Set the beta 1.", [=](Args &a) -> Value { try {
+		C.method("set_beta_1", {{"beta_1", "float"}}, "None", "Set the beta 1.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_beta_1(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_beta_1");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_beta_1", e); } });
-		C.method("set_beta_2", {{"value", "float"}}, "None", "Set the beta 2.", [=](Args &a) -> Value { try {
+		C.method("set_beta_2", {{"beta_2", "float"}}, "None", "Set the beta 2.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_beta_2(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_beta_2");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_beta_2", e); } });
-		C.method("set_maximum_epochs", {{"n", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_epochs", {{"maximum_epochs", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_maximum_epochs(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_maximum_epochs");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_maximum_epochs", e); } });
-		C.method("set_loss_goal", {{"value", "float"}}, "None", "Set the loss goal.", [=](Args &a) -> Value { try {
+		C.method("set_loss_goal", {{"loss_goal", "float"}}, "None", "Set the loss goal.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_loss_goal(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_loss_goal");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_loss_goal", e); } });
-		C.method("set_accuracy_goal", {{"value", "float"}}, "None", "Set the accuracy goal.", [=](Args &a) -> Value { try {
+		C.method("set_accuracy_goal", {{"accuracy_goal", "float"}}, "None", "Set the accuracy goal.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_accuracy_goal(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_accuracy_goal");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_accuracy_goal", e); } });
-		C.method("set_maximum_time", {{"value", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_time", {{"maximum_time", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_maximum_time(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_maximum_time");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_maximum_time", e); } });
-		C.method("set_gradient_clip_norm", {{"value", "float"}}, "None", "Set the gradient clip norm.", [=](Args &a) -> Value { try {
+		C.method("set_gradient_clip_norm", {{"gradient_clip_norm", "float"}}, "None", "Set the gradient clip norm.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_gradient_clip_norm(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.set_gradient_clip_norm");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.set_gradient_clip_norm", e); } });
-		C.method("train", {}, "dict", "Train.", [=](Args &a) -> Value { try {
+		C.method("train", {}, "dict[str, int | list[float] | str | float]", "Train.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->train());  return r; }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.train");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.AdaptiveMomentEstimation.train", e); } });
-		C.method("to_string_matrix", {}, "list", "To string matrix.", [=](Args &a) -> Value { try {
+		C.method("to_string_matrix", {}, "list[list[str]]", "To string matrix.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::AdaptiveMomentEstimation, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->to_string_matrix());  return r; }
 		throw noMatch(a, "OpenNN.AdaptiveMomentEstimation.to_string_matrix");
@@ -238,7 +238,7 @@ void reg_Optimizer(Module &m) {
 		C.ctor({{"loss?", "Loss"}}, "A new LevenbergMarquardtAlgorithm.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(new opennn::LevenbergMarquardtAlgorithm(), "Optimizer");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T29))) { void *made = own<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(new opennn::LevenbergMarquardtAlgorithm(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss")), "Optimizer"); keep(a, 0, "LevenbergMarquardtAlgorithm"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T32))) { void *made = own<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(new opennn::LevenbergMarquardtAlgorithm(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss")), "Optimizer"); keep(a, 0, "LevenbergMarquardtAlgorithm"); return made; }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm", e); } });
 		C.method("get_minimum_loss_decrease", {}, "float", "The minimum loss decrease.", [=](Args &a) -> Value { try {
@@ -281,47 +281,47 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  self->set_default();  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_default");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_default", e); } });
-		C.method("set_damping_parameter", {{"value", "float"}}, "None", "Set the damping parameter.", [=](Args &a) -> Value { try {
+		C.method("set_damping_parameter", {{"damping_parameter", "float"}}, "None", "Set the damping parameter.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_damping_parameter(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_damping_parameter");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_damping_parameter", e); } });
-		C.method("set_damping_parameter_factor", {{"value", "float"}}, "None", "Set the damping parameter factor.", [=](Args &a) -> Value { try {
+		C.method("set_damping_parameter_factor", {{"damping_parameter_factor", "float"}}, "None", "Set the damping parameter factor.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_damping_parameter_factor(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_damping_parameter_factor");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_damping_parameter_factor", e); } });
-		C.method("set_minimum_damping_parameter", {{"value", "float"}}, "None", "Set the minimum damping parameter.", [=](Args &a) -> Value { try {
+		C.method("set_minimum_damping_parameter", {{"minimum_damping_parameter", "float"}}, "None", "Set the minimum damping parameter.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_minimum_damping_parameter(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_minimum_damping_parameter");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_minimum_damping_parameter", e); } });
-		C.method("set_maximum_damping_parameter", {{"value", "float"}}, "None", "Set the maximum damping parameter.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_damping_parameter", {{"maximum_damping_parameter", "float"}}, "None", "Set the maximum damping parameter.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_maximum_damping_parameter(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_maximum_damping_parameter");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_maximum_damping_parameter", e); } });
-		C.method("set_minimum_loss_decrease", {{"value", "float"}}, "None", "Set the minimum loss decrease.", [=](Args &a) -> Value { try {
+		C.method("set_minimum_loss_decrease", {{"minimum_loss_decrease", "float"}}, "None", "Set the minimum loss decrease.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_minimum_loss_decrease(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_minimum_loss_decrease");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_minimum_loss_decrease", e); } });
-		C.method("set_loss_goal", {{"value", "float"}}, "None", "Set the loss goal.", [=](Args &a) -> Value { try {
+		C.method("set_loss_goal", {{"loss_goal", "float"}}, "None", "Set the loss goal.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_loss_goal(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_loss_goal");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_loss_goal", e); } });
-		C.method("set_maximum_validation_failures", {{"n", "int"}}, "None", "Set the maximum validation failures.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_validation_failures", {{"maximum_validation_failures", "int"}}, "None", "Set the maximum validation failures.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_maximum_validation_failures(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_maximum_validation_failures");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_maximum_validation_failures", e); } });
-		C.method("set_maximum_epochs", {{"n", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_epochs", {{"maximum_epochs", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_maximum_epochs(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_maximum_epochs");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.set_maximum_epochs", e); } });
-		C.method("set_maximum_time", {{"value", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_time", {{"maximum_time", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_maximum_time(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.set_maximum_time");
@@ -331,12 +331,12 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  self->check();  return Value::None(); }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.check");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.check", e); } });
-		C.method("train", {}, "dict", "Train.", [=](Args &a) -> Value { try {
+		C.method("train", {}, "dict[str, int | list[float] | str | float]", "Train.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->train());  return r; }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.train");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.LevenbergMarquardtAlgorithm.train", e); } });
-		C.method("to_string_matrix", {}, "list", "To string matrix.", [=](Args &a) -> Value { try {
+		C.method("to_string_matrix", {}, "list[list[str]]", "To string matrix.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::LevenbergMarquardtAlgorithm, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->to_string_matrix());  return r; }
 		throw noMatch(a, "OpenNN.LevenbergMarquardtAlgorithm.to_string_matrix");
@@ -347,7 +347,7 @@ void reg_Optimizer(Module &m) {
 		C.ctor({{"loss?", "Loss"}}, "A new QuasiNewtonMethod.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::QuasiNewtonMethod, opennn::Optimizer>(new opennn::QuasiNewtonMethod(), "Optimizer");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T29))) { void *made = own<opennn::QuasiNewtonMethod, opennn::Optimizer>(new opennn::QuasiNewtonMethod(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss")), "Optimizer"); keep(a, 0, "QuasiNewtonMethod"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T32))) { void *made = own<opennn::QuasiNewtonMethod, opennn::Optimizer>(new opennn::QuasiNewtonMethod(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss")), "Optimizer"); keep(a, 0, "QuasiNewtonMethod"); return made; }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod", e); } });
 		C.method("get_minimum_loss_decrease", {}, "float", "The minimum loss decrease.", [=](Args &a) -> Value { try {
@@ -367,10 +367,10 @@ void reg_Optimizer(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.get_maximum_validation_failures", e); } });
 		C.method("set_loss", {{"loss", "Loss"}}, "None", "Set the loss.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T29))) {  self->set_loss(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss"));  keep(a, 0, "set_loss"); return Value::None(); }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T32))) {  self->set_loss(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss"));  keep(a, 0, "set_loss"); return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_loss");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.set_loss", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"display", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_display");
@@ -380,37 +380,37 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  self->set_default();  return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_default");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.set_default", e); } });
-		C.method("set_minimum_loss_decrease", {{"value", "float"}}, "None", "Set the minimum loss decrease.", [=](Args &a) -> Value { try {
+		C.method("set_minimum_loss_decrease", {{"minimum_loss_decrease", "float"}}, "None", "Set the minimum loss decrease.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_minimum_loss_decrease(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_minimum_loss_decrease");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.set_minimum_loss_decrease", e); } });
-		C.method("set_loss_goal", {{"value", "float"}}, "None", "Set the loss goal.", [=](Args &a) -> Value { try {
+		C.method("set_loss_goal", {{"loss_goal", "float"}}, "None", "Set the loss goal.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_loss_goal(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_loss_goal");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.set_loss_goal", e); } });
-		C.method("set_maximum_validation_failures", {{"n", "int"}}, "None", "Set the maximum validation failures.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_validation_failures", {{"maximum_validation_failures", "int"}}, "None", "Set the maximum validation failures.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_maximum_validation_failures(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_maximum_validation_failures");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.set_maximum_validation_failures", e); } });
-		C.method("set_maximum_epochs", {{"n", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_epochs", {{"maximum_epochs", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_maximum_epochs(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_maximum_epochs");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.set_maximum_epochs", e); } });
-		C.method("set_maximum_time", {{"value", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_time", {{"maximum_time", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_maximum_time(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.set_maximum_time");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.set_maximum_time", e); } });
-		C.method("train", {}, "dict", "Train.", [=](Args &a) -> Value { try {
+		C.method("train", {}, "dict[str, int | list[float] | str | float]", "Train.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->train());  return r; }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.train");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.QuasiNewtonMethod.train", e); } });
-		C.method("to_string_matrix", {}, "list", "To string matrix.", [=](Args &a) -> Value { try {
+		C.method("to_string_matrix", {}, "list[list[str]]", "To string matrix.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::QuasiNewtonMethod, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->to_string_matrix());  return r; }
 		throw noMatch(a, "OpenNN.QuasiNewtonMethod.to_string_matrix");
@@ -421,7 +421,7 @@ void reg_Optimizer(Module &m) {
 		C.ctor({{"loss?", "Loss"}}, "A new StochasticGradientDescent.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::StochasticGradientDescent, opennn::Optimizer>(new opennn::StochasticGradientDescent(), "Optimizer");  return made; }
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T29))) { void *made = own<opennn::StochasticGradientDescent, opennn::Optimizer>(new opennn::StochasticGradientDescent(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss")), "Optimizer"); keep(a, 0, "StochasticGradientDescent"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T32))) { void *made = own<opennn::StochasticGradientDescent, opennn::Optimizer>(new opennn::StochasticGradientDescent(objArg<opennn::Loss, opennn::Loss>(a, 0, true, "Loss")), "Optimizer"); keep(a, 0, "StochasticGradientDescent"); return made; }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent", e); } });
 		C.method("get_initial_learning_rate", {}, "float", "The initial learning rate.", [=](Args &a) -> Value { try {
@@ -459,7 +459,7 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  self->set_default();  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_default");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_default", e); } });
-		C.method("set_batch_size", {{"n", "int"}}, "None", "Set the batch size.", [=](Args &a) -> Value { try {
+		C.method("set_batch_size", {{"batch_size", "int"}}, "None", "Set the batch size.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_batch_size(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_batch_size");
@@ -469,52 +469,52 @@ void reg_Optimizer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_samples_number());  return r; }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.get_samples_number");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.get_samples_number", e); } });
-		C.method("set_initial_learning_rate", {{"value", "float"}}, "None", "Set the initial learning rate.", [=](Args &a) -> Value { try {
+		C.method("set_initial_learning_rate", {{"initial_learning_rate", "float"}}, "None", "Set the initial learning rate.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_initial_learning_rate(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_initial_learning_rate");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_initial_learning_rate", e); } });
-		C.method("set_initial_decay", {{"value", "float"}}, "None", "Set the initial decay.", [=](Args &a) -> Value { try {
+		C.method("set_initial_decay", {{"initial_decay", "float"}}, "None", "Set the initial decay.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_initial_decay(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_initial_decay");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_initial_decay", e); } });
-		C.method("set_momentum", {{"value", "float"}}, "None", "Set the momentum.", [=](Args &a) -> Value { try {
+		C.method("set_momentum", {{"momentum", "float"}}, "None", "Set the momentum.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_momentum(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_momentum");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_momentum", e); } });
-		C.method("set_nesterov", {{"flag", "bool"}}, "None", "Set the nesterov.", [=](Args &a) -> Value { try {
+		C.method("set_nesterov", {{"nesterov", "bool"}}, "None", "Set the nesterov.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_nesterov(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_nesterov");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_nesterov", e); } });
-		C.method("set_maximum_epochs", {{"n", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_epochs", {{"maximum_epochs", "int"}}, "None", "Set the maximum epochs.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_maximum_epochs(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_maximum_epochs");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_maximum_epochs", e); } });
-		C.method("set_maximum_validation_failures", {{"n", "int"}}, "None", "Set the maximum validation failures.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_validation_failures", {{"maximum_validation_failures", "int"}}, "None", "Set the maximum validation failures.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_maximum_validation_failures(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_maximum_validation_failures");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_maximum_validation_failures", e); } });
-		C.method("set_loss_goal", {{"value", "float"}}, "None", "Set the loss goal.", [=](Args &a) -> Value { try {
+		C.method("set_loss_goal", {{"loss_goal", "float"}}, "None", "Set the loss goal.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_loss_goal(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_loss_goal");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_loss_goal", e); } });
-		C.method("set_maximum_time", {{"value", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
+		C.method("set_maximum_time", {{"maximum_time", "float"}}, "None", "Set the maximum time.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_maximum_time(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.set_maximum_time");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.set_maximum_time", e); } });
-		C.method("train", {}, "dict", "Train.", [=](Args &a) -> Value { try {
+		C.method("train", {}, "dict[str, int | list[float] | str | float]", "Train.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->train());  return r; }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.train");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.StochasticGradientDescent.train", e); } });
-		C.method("to_string_matrix", {}, "list", "To string matrix.", [=](Args &a) -> Value { try {
+		C.method("to_string_matrix", {}, "list[list[str]]", "To string matrix.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::StochasticGradientDescent, opennn::Optimizer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->to_string_matrix());  return r; }
 		throw noMatch(a, "OpenNN.StochasticGradientDescent.to_string_matrix");

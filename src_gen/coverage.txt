@@ -1,4 +1,4 @@
-OpenNN 8.0.1 public declarations: 1108 bound, 434 skipped (one row per declaration; an overload is a declaration)
+OpenNN 8.0.1 public declarations: 1109 bound, 433 skipped (one row per declaration; an overload is a declaration)
 
 skipped, by reason:
     97  helper of the library's own code
@@ -14,8 +14,8 @@ skipped, by reason:
      7  parameter 1: XML plumbing
      7  internal: one batch of the training loop
      6  internal: optimizer state
-     5  same call as another form
      5  internal step
+     4  same call as another form
      4  internal step of read_csv
      4  parameter 1: type not mapped: ifstream
      4  internal: line search of QuasiNewtonMethod
@@ -67,7 +67,6 @@ every skipped declaration:
   NeuralNetwork.get_layer_parameter_views: internal: raw buffers
   NeuralNetwork.reference_all_layers: internal
   NeuralNetwork.set_layer_input_indices: parameter 2: C++ initializer list (initializer_list<string>)
-  NeuralNetwork.calculate_outputs: same call as another form
   NeuralNetwork.from_XML: XML plumbing: use save and load
   NeuralNetwork.inputs_from_XML: parameter 1: XML plumbing (XMLElement*)
   NeuralNetwork.layers_from_XML: parameter 1: XML plumbing (XMLElement*)

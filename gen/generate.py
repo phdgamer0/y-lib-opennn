@@ -241,6 +241,20 @@ def obj_of(t):
 
 SCAL = {"Index": "int", "int": "int", "long": "int", "size_t": "int", "uint8_t": "int", "Index const": "int", "type": "float", "float": "float", "double": "float",
         "bool": "bool", "time_t": "int", "long long": "int", "string": "str", "string_view": "str", "filesystem::path": "str", "char": "str"}
+def nest(elem, n):
+    return "list[" * n + elem + "]" * n
+def dict_type(d):
+    """the type of a struct that travels as a dict: str keys, the kinds of its fields as values"""
+    outer = d.split("::")[0]
+    kinds = []
+    for f in CLASSES[d]["fields"]:
+        if not field_ok(f, outer): continue
+        sv = STR_FIELDS.get((d, f["name"]))
+        yt = sv or ytype(f["type"], outer)[0]
+        # enum members travel as plain ints inside a dict, and a union of several enums cannot tell them apart natively
+        if yt and yt[0].isupper() and "[" not in yt: yt = "int"
+        if yt not in kinds: kinds.append(yt)
+    return "dict[str, %s]" % " | ".join(kinds)
 def ytype(cpp, cls, ret=False):
     """C++ type -> (y-- type, None) or (None, reason)"""
     t = strip_cv(cpp)
@@ -252,41 +266,49 @@ def ytype(cpp, cls, ret=False):
     if t in ("MatrixR", "Tensor2", "Tensor<type,2>"): return "list[list[float]]", None
     if t in ("MatrixI", "Tensor<Index,2>"): return "list[list[int]]", None
     if t in ("MatrixB", "Tensor<bool,2>"): return "list[list[bool]]", None
-    if t in ("Tensor3", "Tensor4", "Tensor5", "Tensor<type,3>", "Tensor<type,4>"): return "list", None
+    if t in ("Tensor3", "Tensor<type,3>", "TensorMap3"): return nest("float", 3), None
+    if t in ("Tensor4", "Tensor<type,4>", "TensorMap4"): return nest("float", 4), None
+    if t in ("Tensor5", "Tensor<type,5>"): return nest("float", 5), None
     if t in ("Tensor<string,1>",): return "list[str]", None
     e = enum_key(t, cls)
     if e: return ENUM_YNAME[e], None
     d = dict_key(t, cls)
-    if d: return "dict", None
+    if d: return dict_type(d), None
     o, ptr, owned = obj_of(cpp)
     if o: return o, None
     m = re.match(r"^vector<(.+)>$", t)
     if m:
         inner, why = ytype(m.group(1), cls, ret)
-        return ("list[%s]" % inner if inner not in ("list", "dict") else "list", None) if inner else (None, why)
+        return ("list[%s]" % inner, None) if inner else (None, why)
     m = re.match(r"^Tensor<(\w+),(\d)>$", t)
     if m:
         inner, why = ytype(m.group(1), cls, ret)
-        return ("list", None) if inner else (None, why)
+        return (nest(inner, int(m.group(2))), None) if inner else (None, why)
     m = re.match(r"^array<(.+),(\d+)>$", t)
     if m:
         inner, why = ytype(m.group(1), cls, ret)
-        return ("list", None) if inner else (None, why)
+        return ("list[%s]" % inner, None) if inner else (None, why)
     m = re.match(r"^pair<(.+)>$", t)
     if m:
         parts = re.split(r",(?![^<]*>)", m.group(1))
+        kinds = []
         for p in parts:
             yt, why = ytype(p, cls, ret)
             if not yt: return None, why
-        return "list", None
+            if yt not in kinds: kinds.append(yt)
+        return "list[%s]" % " | ".join(kinds), None
     m = re.match(r"^function<(.+?)\((.*)\)>$", t)
     if m:  # a y-- function called back by OpenNN on the program's thread
+        tys = []
         for part in [m.group(1)] + ([x for x in split_top_types(m.group(2))] if m.group(2) else []):
             yt, why = ytype(part, cls, ret)
             if not yt: return None, "callback with " + why
-        return "function", None
-    if re.match(r"^(map|unordered_map)<string,", t):
-        return "dict", None
+            tys.append(yt)
+        return "function[(%s) -> %s]" % (", ".join(tys[1:]), tys[0]), None
+    m = re.match(r"^(?:map|unordered_map)<string,(.+)>$", t)
+    if m:
+        inner, why = ytype(m.group(1), cls, ret)
+        return ("dict[str, %s]" % inner, None) if inner else (None, why)
     if re.match(r"^optional<", t):
         inner, why = ytype(t[9:-1], cls, ret)
         return (inner + " | None", None) if inner else (None, why)
@@ -318,6 +340,115 @@ PARAM_NAMES = {"int": "n", "float": "value", "bool": "flag", "str": "text", "lis
                "list[list[float]]": "matrix", "dict": "info", "list": "data"}
 
 # --------------------------------------------------------------------------------------------- the model of one bound callable
+# ---- parameter names. OpenNN's headers name only a fifth of the parameters; the rest are named from what the call does.
+# FIXED: (class or None, method) -> names of all parameters, for calls the rules cannot name
+FIXED = {
+    (None, "minimum"): ["values", "indices"], (None, "maximum"): ["values", "indices"], (None, "mean"): ["values", "row_indices", "column_indices"],
+    (None, "median"): ["values", "row_indices", "column_indices"], (None, "variance"): ["values", "indices"], (None, "quartiles"): ["values", "indices"],
+    (None, "box_plot"): ["values", "indices"], (None, "descriptives"): ["matrix", "row_indices", "column_indices"], (None, "histogram"): ["values", "bins"],
+    (None, "histogram_centered"): ["values", "center", "bins"], (None, "histograms"): ["matrix", "bins"], (None, "minimal_indices"): ["values", "count"],
+    (None, "maximal_indices"): ["values", "count"], (None, "linear_correlation"): ["x", "y"], (None, "logarithmic_correlation"): ["x", "y"],
+    (None, "exponential_correlation"): ["x", "y"], (None, "power_correlation"): ["x", "y"], (None, "logistic_correlation_vector_vector"): ["x", "y"],
+    (None, "logistic_correlation_vector_matrix"): ["x", "y"], (None, "logistic_correlation_matrix_vector"): ["x", "y"],
+    (None, "logistic_correlation_matrix_matrix"): ["x", "y"], (None, "point_biserial_correlation"): ["continuous", "binary"],
+    (None, "eta_squared_correlation"): ["continuous", "categorical"], (None, "correlation"): ["x", "y"], (None, "linear_correlation_spearman"): ["x", "y"],
+    (None, "logistic_correlation_vector_vector_spearman"): ["x", "y"], (None, "correlation_spearman"): ["x", "y"],
+    (None, "confidence_interval_z_correlation"): ["z", "samples_number"], (None, "autocorrelations"): ["values", "maximum_lag"],
+    (None, "cross_correlations"): ["x", "y", "maximum_lag"], (None, "get_correlation_values"): ["correlations"],
+    (None, "scale_mean_standard_deviation"): ["matrix", "column", "descriptives"], (None, "scale_standard_deviation"): ["matrix", "column", "descriptives"],
+    (None, "scale_minimum_maximum"): ["matrix", "column", "descriptives", "minimum", "maximum"], (None, "scale_logarithmic"): ["matrix", "column"],
+    (None, "scale_mean_standard_deviation_3d"): ["data", "column", "descriptives"], (None, "scale_standard_deviation_3d"): ["data", "column", "descriptives"],
+    (None, "scale_minimum_maximum_3d"): ["data", "column", "descriptives", "minimum", "maximum"], (None, "scale_logarithmic_3d"): ["data", "column"],
+    (None, "unscale_minimum_maximum"): ["matrix", "column", "descriptives", "minimum", "maximum"], (None, "unscale_mean_standard_deviation"): ["matrix", "column", "descriptives"],
+    (None, "unscale_standard_deviation"): ["matrix", "column", "descriptives"], (None, "unscale_logarithmic"): ["matrix", "column"],
+    (None, "unscale_image_minimum_maximum"): ["matrix", "column"], (None, "load_image"): ["path"], (None, "resize_image"): ["image", "width", "height"],
+    (None, "reflect_image_x"): ["image"], (None, "reflect_image_y"): ["image"], (None, "rotate_image"): ["image", "result", "angle"],
+    (None, "translate_image_x"): ["image", "result", "shift"], (None, "translate_image_y"): ["image", "result", "shift"], (None, "set_seed"): ["seed"],
+    (None, "random_uniform"): ["minimum", "maximum"], (None, "random_normal"): ["mean", "standard_deviation"], (None, "random_integer"): ["minimum", "maximum"],
+    (None, "random_bool"): ["probability"], (None, "set_random_uniform"): ["values", "minimum", "maximum"], (None, "set_random_integer"): ["matrix", "minimum", "maximum"],
+    (None, "shuffle"): ["values"], (None, "shuffle_vector_blocks"): ["values", "block_size"], (None, "get_random_element"): ["values"],
+    ("TestingAnalysis", "calculate_directional_inputs"): ["input_index", "direction", "minimum", "maximum", "points_number"],
+    ("NeuralNetwork", "calculate_directional_inputs"): ["input_index", "direction", "minimum", "maximum", "points_number"],
+    (None, "calculate_directional_inputs"): ["input_index", "direction", "minimum", "maximum", "points_number"],
+    (None, "set_min_max_range"): ["minimum", "maximum"], (None, "set_weights"): ["positives", "negatives"],
+    (None, "set_lower_bound"): ["index", "value"], (None, "set_upper_bound"): ["index", "value"], (None, "set_pool_size"): ["height", "width"],
+    (None, "get_sample_category"): ["sample", "variable"], (None, "calculate_negatives"): ["target", "sample_role"],
+    (None, "set_sample_role"): ["sample", "role"], (None, "set_variable_role"): ["variable", "role"], (None, "set_variable_type"): ["variable", "type"],
+    (None, "set_layer_input_indices"): ["layer", "input_layers"], (None, "add_layer"): ["layer", "input_layers"], (None, "find_input_index"): ["input_layers", "layer"],
+    (None, "set_shape"): ["role", "shape"], (None, "set_variable_indices"): ["inputs", "targets"], (None, "get_data_from_indices"): ["samples", "variables"],
+    (None, "get_sample_data"): ["sample", "variables"], (None, "get_variable_data"): ["variable", "samples"], (None, "unscale_features"): ["role", "descriptives"],
+    (None, "get_data"): ["sample_role", "variable_role"], (None, "calculate_means"): ["sample_role", "variable_role"],
+    (None, "split_samples"): ["indices", "count"], (None, "create_vocabulary"): ["documents", "vocabulary"], (None, "get_expression"): ["input_names", "output_names"],
+    (None, "filter_data"): ["minimums", "maximums"], (None, "calculate_determination"): ["targets", "outputs"], (None, "cross"): ["parent", "other_parent"],
+    (None, "calculate_normalization_coefficient"): ["targets", "targets_mean"], (None, "calculate_weighted_squared_error"): ["targets", "outputs", "weights"],
+    (None, "calculate_cross_entropy_error_3d"): ["targets", "outputs"], (None, "calculate_masked_accuracy"): ["targets", "outputs"],
+    (None, "calculate_output_histogram"): ["outputs", "bins"], (None, "elbow_method"): ["data", "maximum_clusters"], (None, "calculate_outputs"): ["inputs"],
+    (None, "save_outputs"): ["outputs", "path"], (None, "calculate_text_outputs"): ["texts"], (None, "calculate_minkowski_error"): ["targets", "outputs", "exponent"],
+    (None, "calculate_confusion"): ["targets", "outputs", "threshold"], (None, "calculate_confusion_binary_classification"): ["targets", "outputs", "threshold"],
+    (None, "set_descriptives"): ["descriptives"], (None, "get_descriptives"): ["index"], (None, "calculate_true_positive_samples"): ["targets", "outputs", "testing_indices", "threshold"],
+    (None, "calculate_false_positive_samples"): ["targets", "outputs", "testing_indices", "threshold"], (None, "calculate_true_negative_samples"): ["targets", "outputs", "testing_indices", "threshold"],
+    (None, "calculate_false_negative_samples"): ["targets", "outputs", "testing_indices", "threshold"], (None, "calculate_multiple_classification_rates"): ["targets", "outputs", "testing_indices"],
+    (None, "calculate_well_classified_samples"): ["targets", "outputs", "labels"], (None, "calculate_misclassified_samples"): ["targets", "outputs", "labels"],
+    (None, "save_well_classified_samples"): ["targets", "outputs", "labels", "path"], (None, "save_misclassified_samples"): ["targets", "outputs", "labels", "path"],
+    (None, "save_well_classified_samples_statistics"): ["targets", "outputs", "labels", "path"], (None, "save_misclassified_samples_statistics"): ["targets", "outputs", "labels", "path"],
+    (None, "save_well_classified_samples_probability_histogram"): ["targets", "outputs", "labels", "path"], (None, "save_misclassified_samples_probability_histogram"): ["targets", "outputs", "labels", "path"],
+    (None, "calculate_absolute_errors_descriptives"): ["targets", "outputs"], (None, "calculate_percentage_errors_descriptives"): ["targets", "outputs"],
+    (None, "calculate_errors"): ["targets", "outputs"], (None, "calculate_normalized_squared_error"): ["targets", "outputs"], (None, "calculate_cross_entropy_error"): ["targets", "outputs"],
+    (None, "calculate_confusion_multiple_classification"): ["targets", "outputs"], (None, "calculate_positives_negatives_rate"): ["targets", "outputs"],
+    (None, "calculate_roc_curve"): ["targets", "outputs"], (None, "calculate_area_under_curve_confidence_limit"): ["targets", "outputs"],
+    (None, "calculate_cumulative_gain"): ["targets", "outputs"], (None, "calculate_negative_cumulative_gain"): ["targets", "outputs"], (None, "calculate_maximum_gain"): ["targets", "outputs"],
+    ("Dataset", "__construct__"): ["samples_number_or_path", "input_shape_or_separator", "target_shape_or_has_header", "has_sample_ids", "codification"],
+    ("Dataset", "set"): ["samples_number_or_path", "input_shape_or_separator", "target_shape_or_has_header", "has_sample_ids", "codification"],
+    ("TimeSeriesDataset", "__construct__"): ["samples_number_or_path", "input_shape_or_separator", "target_shape_or_has_header", "has_sample_ids", "codification"],
+    ("ImageDataset", "__construct__"): ["samples_number_or_path", "input_shape", "target_shape"],
+    ("LanguageDataset", "__construct__"): ["path_or_samples_number", "input_sequence_length", "input_vocabulary_size"],
+    ("KMeans", "__construct__"): ["clusters_number", "maximum_iterations"],
+    ("Bounding", "__construct__"): ["input_shape", "label"], ("Bounding", "set"): ["input_shape", "label"],
+    ("Unscaling", "__construct__"): ["input_shape", "label"], ("Unscaling", "set"): ["neurons_number", "label"],
+    ("Normalization3d", "__construct__"): ["input_shape", "label"], ("Normalization3d", "set"): ["sequence_length", "embedding_dimension", "label"],
+    ("Embedding", "__construct__"): ["input_shape", "embedding_dimension", "label"], ("Embedding", "set"): ["vocabulary_size", "sequence_length", "embedding_dimension", "label"],
+    ("MultiHeadAttention", "__construct__"): ["query_shape", "source_shape_or_heads_number", "heads_number_or_label", "label"],
+    ("MultiHeadAttention", "set"): ["query_sequence_length", "source_sequence_length", "embedding_dimension", "heads_number", "use_causal_mask", "label"],
+    ("Pooling", "__construct__"): ["input_shape", "pool_shape", "stride_shape", "padding_shape", "pooling_method", "label"],
+    ("Pooling", "set"): ["input_shape", "pool_shape", "stride_shape", "padding_shape", "pooling_method", "label"],
+    ("Pooling3d", "__construct__"): ["input_shape", "pooling_method", "label"], ("Pooling3d", "set"): ["input_shape", "pooling_method", "label"],
+    ("Convolutional", "__construct__"): ["input_shape", "kernel_shape", "activation_function", "stride_shape", "convolution_type", "batch_normalization", "label"],
+    ("Convolutional", "set"): ["input_shape", "kernel_shape", "activation_function", "stride_shape", "convolution_type", "batch_normalization", "label"],
+    ("Recurrent", "__construct__"): ["input_shape", "output_shape"], ("Recurrent", "set"): ["input_shape", "output_shape"],
+    ("Transformer", "__construct__"): ["input_sequence_length", "decoder_sequence_length", "input_vocabulary_size", "output_vocabulary_size", "embedding_dimension", "heads_number", "feed_forward_dimension", "layers_number"],
+    ("Transformer", "set"): ["input_sequence_length", "decoder_sequence_length", "input_vocabulary_size", "output_vocabulary_size", "embedding_dimension", "heads_number", "feed_forward_dimension", "layers_number"],
+    (None, "calculate_autocorrelations"): ["maximum_lag"], (None, "calculate_cross_correlations"): ["maximum_lag"], (None, "calculate_cross_correlations_spearman"): ["maximum_lag"],
+    (None, "calculate_error_autocorrelation"): ["maximum_lag"], (None, "calculate_inputs_errors_cross_correlation"): ["maximum_lag"],
+    (None, "calculate_binary_classification_rates"): ["threshold"], (None, "calculate_binary_classification_tests"): ["threshold"], (None, "calculate_multilabel_confusion"): ["threshold"],
+    (None, "calculate_Tukey_outliers"): ["cleaning_parameter"], (None, "replace_Tukey_outliers_with_NaN"): ["cleaning_parameter"], (None, "unuse_Tukey_outliers"): ["cleaning_parameter"],
+    (None, "unuse_collinear_variables"): ["maximum_correlation"], (None, "unuse_uncorrelated_variables"): ["minimum_correlation"],
+    (None, "calculate_error_data_histograms"): ["bins"], (None, "calculate_maximal_errors"): ["count"], (None, "calculate_variable_distributions"): ["bins"],
+    (None, "calculate_used_negatives"): ["target"], (None, "calculate_variable_descriptives_categories"): ["variable"], (None, "calculate_Minkowski_error"): ["targets", "outputs", "exponent"],
+    (None, "get_feature_indices"): ["role"], (None, "get_layer"): ["layer"], (None, "get_variable_index"): ["variable"], (None, "get_layer_index"): ["name"], (None, "get_first"): ["name"],
+    (None, "has"): ["name"], (None, "validate_name"): ["name"], (None, "get_layers_number"): ["type"], (None, "get_lower_bound"): ["index"], (None, "get_upper_bound"): ["index"],
+    (None, "get_sample"): ["sample"], (None, "get_sample_input_data"): ["sample"], (None, "get_sample_target_data"): ["sample"], (None, "get_sample_role"): ["sample"],
+    (None, "has_nan_row"): ["row"], (None, "is_sample_used"): ["sample"], (None, "get_targets_and_outputs"): ["role"],
+    (None, "r_correlation_to_z_correlation"): ["r"], (None, "z_correlation_to_r_correlation"): ["z"], (None, "set_selection"): ["selection"], (None, "set_fitness"): ["fitness"],
+    (None, "set_population"): ["population"], (None, "set_centers_random"): ["data"], (None, "set_data"): ["data"], (None, "shuffle"): ["values"], (None, "get_variable_indices"): ["selection"],
+    (None, "get_variable_types"): ["variables"], (None, "write_stopping_condition"): ["results"], (None, "set_variable_types"): ["type"],
+    (None, "calculate_area_under_curve"): ["roc_curve"], (None, "calculate_optimal_threshold"): ["roc_curve"], (None, "calculate_lift_chart"): ["cumulative_gain"],
+}
+GENERIC = {"n", "value", "text", "data", "matrix", "indices", "values", "flag", "arg", "info", "v"}
+def guess_name(name, cpp, y, method, i, count, cls):
+    """the name of a parameter: the header's (without 'new_'), else from the call"""
+    if name == "v": return "values"
+    if name:
+        return name[4:] if name.startswith("new_") and len(name) > 4 else name
+    fixed = FIXED.get((cls, method)) or FIXED.get((None, method))
+    if fixed and i < len(fixed) and len(fixed) >= count: return fixed[i]
+    t = strip_cv(cpp)
+    base = method[4:] if method.startswith("set_") else None
+    if "filesystem::path" in t: return "path"
+    if t == "vector<Variable>": return "variables"
+    if t in ("MatrixR", "Tensor2") and method.startswith(("calculate_", "save_")): return ("targets", "outputs")[min(i, 1)] if count > 1 else "outputs"
+    if count == 1 and base and method not in ("set_data", "set_centers_random", "set_population", "set_selection", "set_fitness"):
+        return usnake(base).lower()
+    return None
 class Overload:
     def __init__(self, owner, decl, ctor=False):
         self.owner, self.decl, self.ctor = owner, decl, ctor
@@ -335,7 +466,7 @@ class Overload:
             want = STR_PARAMS.get((cls_ctx, "__construct__" if ctor else decl["name"]), {}).get(i)
             if want and ct in ("string", "string_view"): vocab, yt = want, want
             elif want and ct == "vector<string>": vocab, vlist, yt = want, True, "list[%s]" % want
-            self.params.append({"y": yt, "cpp": p["type"], "name": p["name"], "default": p["default"], "obj": obj_of(p["type"]), "out": out, "vocab": vocab, "vlist": vlist})
+            self.params.append({"y": yt, "cpp": p["type"], "name": guess_name(p["name"], p["type"], yt, "__construct__" if ctor else decl["name"], i, len(decl["params"]), cls_ctx), "default": p["default"], "obj": obj_of(p["type"]), "out": out, "vocab": vocab, "vlist": vlist})
         if not ctor:
             yt, why = ytype(decl["ret"], cls_ctx, True)
             if not yt:
@@ -396,6 +527,19 @@ class Emitter:
         if y not in self.types: self.types[y] = "T%d" % len(self.types)
         return self.types[y]
 
+def default_name(y):
+    y0 = y.split(" | ")[0]
+    if y0 in PARAM_NAMES: return PARAM_NAMES[y0]
+    if y0 in ROOT_OF: return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", y0).lower()
+    if y0 in [e[0] for e in ALL_ENUMS]: return usnake(y0).lower()
+    if y0.startswith("list[list[list"): return "tensor"
+    if y0.startswith("list[list[str"): return "documents"
+    if y0.startswith("list[list"): return "matrix"
+    if y0.startswith("list[dict"): return "items"
+    if y0.startswith("list["): return "values"
+    if y0.startswith("dict"): return "info"
+    if y0.startswith("function"): return "fn"
+    return "value"
 def merged_params(ovs):
     n = max(len(o.params) for o in ovs)
     lo = min(o.min for o in ovs)
@@ -406,13 +550,24 @@ def merged_params(ovs):
             if i < len(o.params):
                 if o.params[i]["y"] not in ys: ys.append(o.params[i]["y"])
                 if o.params[i]["name"]: names.append(o.params[i]["name"])
-        name = names[0] if names else PARAM_NAMES.get(ys[0], ys[0].lower() if ys[0] in ROOT_OF else (usnake(ys[0].split(" |")[0]).lower() if ys[0] in [e[0] for e in ALL_ENUMS] else "arg"))
+        name = names[0] if names else default_name(ys[0])
         params.append({"name": name, "y": " | ".join(ys), "opt": i >= lo})
     seen = defaultdict(int)
     for p in params:
         seen[p["name"]] += 1
-        if seen[p["name"]] > 1: p["name"] += str(seen[p["name"]])
+        if seen[p["name"]] == 2: p["name"] = "other"
+        elif seen[p["name"]] > 2: p["name"] += str(seen[p["name"]])
     return params
+
+def forms_suffix(ps, ovs):
+    """`.forms({...})` when the overloads differ in their result: one entry per overload, its own parameter types and result
+    (names and places are the merged ones), so a strict program gets the result of the form it calls"""
+    if len({o.ret for o in ovs}) < 2: return ""
+    fs = []
+    for o in ovs:
+        pp = ", ".join('{"%s%s", "%s"}' % (ps[i]["name"], "?" if i >= o.min else "", q["y"]) for i, q in enumerate(o.params))
+        fs.append("{{%s}, %s}" % (pp, json.dumps(o.ret)))
+    return ".forms({%s})" % ", ".join(fs)
 
 def call_expr(ov, k, target, cls_ctx, keep, pre=None, post=None):
     args = []
@@ -532,13 +687,14 @@ def main():
                 if o.ret not in rets: rets.append(o.ret)
             doc = DOCS.get(y + "." + nm) or DOCS.get("*." + nm) or auto_doc(nm, rets[0])
             code.append("\t\tC.method(\"%s\", {%s}, %s, %s, [=](Args &a) -> Value { try {" % (ynm(nm), ", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(" | ".join(rets)), json.dumps(doc)))
+            fsuf = forms_suffix(ps, b)
             code.append("\t\tauto selfObj = objOf(a); auto *self = selfPtr<%s, %s>(a, selfObj); size_t n = given(a); (void)self;" % (cy, Q(root)))
             for i, kind in CHECKS.get(api_name(y) + "." + nm, []):
                 c = CHECK_CODE[kind]
                 code.append("\t\tif (a.has(%d)) { %s }" % (i, c % ((i, i) if c.count("%d") == 2 else i)))
             code += emit_dispatch(em, y, nm, b, "method", cls_ctx)
             code.append("\t\tthrow noMatch(a, \"OpenNN.%s.%s\");" % (y, ynm(nm)))
-            code.append("\t\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s.%s\", e); } });" % (y, ynm(nm)))
+            code.append("\t\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s.%s\", e); } })%s;" % (y, ynm(nm), fsuf))
             for o in b: cov.append((y, nm, "bound", "", sig_of(o.decl)))
         code.append("\t}")
         families[root].append("\n".join(code))
@@ -555,10 +711,11 @@ def main():
                 if o.ret not in rets: rets.append(o.ret)
             doc = DOCS.get(nm) or auto_doc(nm, rets[0])
             code.append("\tm.fn(\"%s\", {%s}, %s, %s, [=](Args &a) -> Value { try {" % (ynm(nm), ", ".join('{"%s%s", "%s"}' % (p["name"], "?" if p["opt"] else "", p["y"]) for p in ps), json.dumps(" | ".join(rets)), json.dumps(doc)))
+            fsuf = forms_suffix(ps, b)
             code.append("\t\tsize_t n = given(a);")
             code += emit_dispatch(em, None, nm, b, "function", None)
             code.append("\t\tthrow noMatch(a, \"OpenNN.%s\");" % nm)
-            code.append("\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s\", e); } });" % nm)
+            code.append("\t} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, \"OpenNN.%s\", e); } })%s;" % (nm, fsuf))
             for o in b: cov.append((hdr, nm, "bound", "", sig_of(o.decl)))
         families["functions_" + short].append("\n".join(code))
     for hdr, fns in api["functions"].items():

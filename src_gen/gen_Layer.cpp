@@ -22,22 +22,22 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_name());  return r; }
 		throw noMatch(a, "OpenNN.Layer.get_name");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Layer.get_name", e); } });
-		C.method("set_input_shape", {{"indices", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Layer, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Layer.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Layer.set_input_shape", e); } });
-		C.method("set_output_shape", {{"indices", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Layer, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Layer.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Layer.set_output_shape", e); } });
-		C.method("set_label", {{"text", "str"}}, "None", "Set the label.", [=](Args &a) -> Value { try {
+		C.method("set_label", {{"label", "str"}}, "None", "Set the label.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Layer, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T2)) {  self->set_label(fromV<string>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Layer.set_label");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Layer.set_label", e); } });
-		C.method("set_display", {{"flag", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
+		C.method("set_display", {{"display", "bool"}}, "None", "Print progress on the console (true) or not.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Layer, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_display(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Layer.set_display");
@@ -77,7 +77,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_outputs_number());  return r; }
 		throw noMatch(a, "OpenNN.Layer.get_outputs_number");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Layer.get_outputs_number", e); } });
-		C.method("get_expression", {{"names?", "list[str]"}, {"names2?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Layer, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }
@@ -112,7 +112,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Addition3d
 		Class &C = cls("Addition3d");
-		C.ctor({{"new_input_shape?", "list[int]"}, {"new_name?", "str"}}, "A new Addition3d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"name?", "str"}}, "A new Addition3d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Addition<3>, opennn::Layer>(new opennn::Addition<3>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Addition<3>, opennn::Layer>(new opennn::Addition<3>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -129,7 +129,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Addition3d.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Addition3d.get_output_shape", e); } });
-		C.method("set", {{"new_input_shape", "list[int]"}, {"new_label", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape", "list[int]"}, {"label", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Addition<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<string>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Addition3d.set");
@@ -137,7 +137,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Addition4d
 		Class &C = cls("Addition4d");
-		C.ctor({{"new_input_shape?", "list[int]"}, {"new_name?", "str"}}, "A new Addition4d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"name?", "str"}}, "A new Addition4d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Addition<4>, opennn::Layer>(new opennn::Addition<4>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Addition<4>, opennn::Layer>(new opennn::Addition<4>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -154,7 +154,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Addition4d.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Addition4d.get_output_shape", e); } });
-		C.method("set", {{"new_input_shape", "list[int]"}, {"new_label", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape", "list[int]"}, {"label", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Addition<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<string>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Addition4d.set");
@@ -162,7 +162,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Bounding
 		Class &C = cls("Bounding");
-		C.ctor({{"indices?", "list[int]"}, {"text?", "str"}}, "A new Bounding.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"label?", "str"}}, "A new Bounding.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Bounding, opennn::Layer>(new opennn::Bounding(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Bounding, opennn::Layer>(new opennn::Bounding(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -194,7 +194,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_lower_bounds());  return r; }
 		throw noMatch(a, "OpenNN.Bounding.get_lower_bounds");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.get_lower_bounds", e); } });
-		C.method("get_lower_bound", {{"n", "int"}}, "float", "The lower bound.", [=](Args &a) -> Value { try {
+		C.method("get_lower_bound", {{"index", "int"}}, "float", "The lower bound.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkIndex(a, 0, (Index)self->get_lower_bounds().size(), "bound"); }
 		if (n == 1 && fits(a.v(0), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_lower_bound(fromV<Index>(a.v(0), a)));  return r; }
@@ -205,57 +205,57 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_upper_bounds());  return r; }
 		throw noMatch(a, "OpenNN.Bounding.get_upper_bounds");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.get_upper_bounds", e); } });
-		C.method("get_upper_bound", {{"n", "int"}}, "float", "The upper bound.", [=](Args &a) -> Value { try {
+		C.method("get_upper_bound", {{"index", "int"}}, "float", "The upper bound.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkIndex(a, 0, (Index)self->get_lower_bounds().size(), "bound"); }
 		if (n == 1 && fits(a.v(0), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_upper_bound(fromV<Index>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.Bounding.get_upper_bound");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.get_upper_bound", e); } });
-		C.method("set", {{"indices?", "list[int]"}, {"text?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<string>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Bounding.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.set", e); } });
-		C.method("set_input_shape", {{"indices", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Bounding.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.set_input_shape", e); } });
-		C.method("set_output_shape", {{"indices", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Bounding.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.set_output_shape", e); } });
 		C.method("set_bounding_method", {{"bounding_method", "BoundingMethod"}}, "None", "Set the bounding method.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T22)) {  self->set_bounding_method(fromV<opennn::Bounding::BoundingMethod>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T25)) {  self->set_bounding_method(fromV<opennn::Bounding::BoundingMethod>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Bounding.set_bounding_method");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.set_bounding_method", e); } });
-		C.method("set_lower_bounds", {{"values", "list[float]"}}, "None", "Set the lower bounds.", [=](Args &a) -> Value { try {
+		C.method("set_lower_bounds", {{"lower_bounds", "list[float]"}}, "None", "Set the lower bounds.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T18)) {  self->set_lower_bounds(fromV<VectorR>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Bounding.set_lower_bounds");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.set_lower_bounds", e); } });
-		C.method("set_lower_bound", {{"n", "int"}, {"value", "float"}}, "None", "Set the lower bound.", [=](Args &a) -> Value { try {
+		C.method("set_lower_bound", {{"index", "int"}, {"value", "float"}}, "None", "Set the lower bound.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkIndex(a, 0, (Index)self->get_lower_bounds().size(), "bound"); }
 		if (n == 2 && fits(a.v(0), T0) && fits(a.v(1), T17)) {  self->set_lower_bound(fromV<Index>(a.v(0), a), fromV<type>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Bounding.set_lower_bound");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.set_lower_bound", e); } });
-		C.method("set_upper_bounds", {{"values", "list[float]"}}, "None", "Set the upper bounds.", [=](Args &a) -> Value { try {
+		C.method("set_upper_bounds", {{"upper_bounds", "list[float]"}}, "None", "Set the upper bounds.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T18)) {  self->set_upper_bounds(fromV<VectorR>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Bounding.set_upper_bounds");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.set_upper_bounds", e); } });
-		C.method("set_upper_bound", {{"n", "int"}, {"value", "float"}}, "None", "Set the upper bound.", [=](Args &a) -> Value { try {
+		C.method("set_upper_bound", {{"index", "int"}, {"value", "float"}}, "None", "Set the upper bound.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkIndex(a, 0, (Index)self->get_lower_bounds().size(), "bound"); }
 		if (n == 2 && fits(a.v(0), T0) && fits(a.v(1), T17)) {  self->set_upper_bound(fromV<Index>(a.v(0), a), fromV<type>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Bounding.set_upper_bound");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Bounding.set_upper_bound", e); } });
-		C.method("get_expression", {{"names?", "list[str]"}, {"names2?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Bounding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }
@@ -270,16 +270,16 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Convolutional
 		Class &C = cls("Convolutional");
-		C.ctor({{"indices?", "list[int]"}, {"indices2?", "list[int]"}, {"activation_function?", "ActivationFunction"}, {"indices3?", "list[int]"}, {"convolution_type?", "ConvolutionType"}, {"flag?", "bool"}, {"text?", "str"}}, "A new Convolutional.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"kernel_shape?", "list[int]"}, {"activation_function?", "ActivationFunction"}, {"stride_shape?", "list[int]"}, {"convolution_type?", "ConvolutionType"}, {"batch_normalization?", "bool"}, {"label?", "str"}}, "A new Convolutional.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a)), "Layer");  return made; }
-		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction)), "Layer");  return made; }
-		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T1)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a)), "Layer");  return made; }
-		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T1) && fits(a.v(4), T24)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType)), "Layer");  return made; }
-		if (n == 6 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T1) && fits(a.v(4), T24) && fits(a.v(5), T3)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType), fromV<bool>(a.v(5), a)), "Layer");  return made; }
-		if (n == 7 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T1) && fits(a.v(4), T24) && fits(a.v(5), T3) && fits(a.v(6), T2)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType), fromV<bool>(a.v(5), a), fromV<string>(a.v(6), a)), "Layer");  return made; }
+		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction)), "Layer");  return made; }
+		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T1)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a)), "Layer");  return made; }
+		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T1) && fits(a.v(4), T27)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType)), "Layer");  return made; }
+		if (n == 6 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T1) && fits(a.v(4), T27) && fits(a.v(5), T3)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType), fromV<bool>(a.v(5), a)), "Layer");  return made; }
+		if (n == 7 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T1) && fits(a.v(4), T27) && fits(a.v(5), T3) && fits(a.v(6), T2)) { void *made = own<opennn::Convolutional, opennn::Layer>(new opennn::Convolutional(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType), fromV<bool>(a.v(5), a), fromV<string>(a.v(6), a)), "Layer");  return made; }
 		throw noMatch(a, "OpenNN.Convolutional");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional", e); } });
 		C.method("get_batch_normalization", {}, "bool", "The batch normalization.", [=](Args &a) -> Value { try {
@@ -302,12 +302,12 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Convolutional.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.get_output_shape", e); } });
-		C.method("get_padding", {}, "list", "The padding.", [=](Args &a) -> Value { try {
+		C.method("get_padding", {}, "list[int]", "The padding.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_padding());  return r; }
 		throw noMatch(a, "OpenNN.Convolutional.get_padding");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.get_padding", e); } });
-		C.method("get_paddings", {}, "list", "The paddings.", [=](Args &a) -> Value { try {
+		C.method("get_paddings", {}, "list[list[int]]", "The paddings.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_paddings());  return r; }
 		throw noMatch(a, "OpenNN.Convolutional.get_paddings");
@@ -382,44 +382,44 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_input_width());  return r; }
 		throw noMatch(a, "OpenNN.Convolutional.get_input_width");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.get_input_width", e); } });
-		C.method("set", {{"indices?", "list[int]"}, {"indices2?", "list[int]"}, {"activation_function?", "ActivationFunction"}, {"indices3?", "list[int]"}, {"convolution_type?", "ConvolutionType"}, {"flag?", "bool"}, {"text?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}, {"kernel_shape?", "list[int]"}, {"activation_function?", "ActivationFunction"}, {"stride_shape?", "list[int]"}, {"convolution_type?", "ConvolutionType"}, {"batch_normalization?", "bool"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a));  return Value::None(); }
-		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction));  return Value::None(); }
-		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a));  return Value::None(); }
-		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T1) && fits(a.v(4), T24)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType));  return Value::None(); }
-		if (n == 6 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T1) && fits(a.v(4), T24) && fits(a.v(5), T3)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType), fromV<bool>(a.v(5), a));  return Value::None(); }
-		if (n == 7 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T1) && fits(a.v(4), T24) && fits(a.v(5), T3) && fits(a.v(6), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType), fromV<bool>(a.v(5), a), fromV<string>(a.v(6), a));  return Value::None(); }
+		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a));  return Value::None(); }
+		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T1) && fits(a.v(4), T27)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType));  return Value::None(); }
+		if (n == 6 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T1) && fits(a.v(4), T27) && fits(a.v(5), T3)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType), fromV<bool>(a.v(5), a));  return Value::None(); }
+		if (n == 7 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T1) && fits(a.v(4), T27) && fits(a.v(5), T3) && fits(a.v(6), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_ConvolutionType), fromV<bool>(a.v(5), a), fromV<string>(a.v(6), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Convolutional.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.set", e); } });
 		C.method("set_activation_function", {{"activation_function", "ActivationFunction"}}, "None", "Set the activation function.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T23)) {  self->set_activation_function(vocabArg(a, 0, VOC_ActivationFunction));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T26)) {  self->set_activation_function(vocabArg(a, 0, VOC_ActivationFunction));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Convolutional.set_activation_function");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.set_activation_function", e); } });
-		C.method("set_batch_normalization", {{"flag", "bool"}}, "None", "Set the batch normalization.", [=](Args &a) -> Value { try {
+		C.method("set_batch_normalization", {{"batch_normalization", "bool"}}, "None", "Set the batch normalization.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_batch_normalization(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Convolutional.set_batch_normalization");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.set_batch_normalization", e); } });
 		C.method("set_convolution_type", {{"convolution_type", "ConvolutionType"}}, "None", "Set the convolution type.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T24)) {  self->set_convolution_type(vocabArg(a, 0, VOC_ConvolutionType));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T27)) {  self->set_convolution_type(vocabArg(a, 0, VOC_ConvolutionType));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Convolutional.set_convolution_type");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.set_convolution_type", e); } });
-		C.method("set_row_stride", {{"n", "int"}}, "None", "Set the row stride.", [=](Args &a) -> Value { try {
+		C.method("set_row_stride", {{"row_stride", "int"}}, "None", "Set the row stride.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_row_stride(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Convolutional.set_row_stride");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.set_row_stride", e); } });
-		C.method("set_column_stride", {{"n", "int"}}, "None", "Set the column stride.", [=](Args &a) -> Value { try {
+		C.method("set_column_stride", {{"column_stride", "int"}}, "None", "Set the column stride.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_column_stride(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Convolutional.set_column_stride");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Convolutional.set_column_stride", e); } });
-		C.method("set_input_shape", {{"indices", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Convolutional, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Convolutional.set_input_shape");
@@ -442,15 +442,15 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Dense2d
 		Class &C = cls("Dense2d");
-		C.ctor({{"new_input_shape?", "list[int] | int"}, {"new_output_shape?", "list[int] | int"}, {"new_activation_function?", "ActivationFunction | int"}, {"new_batch_normalization?", "bool | ActivationFunction"}, {"new_label?", "str"}}, "A new Dense2d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int] | int"}, {"output_shape?", "list[int] | int"}, {"activation_function?", "ActivationFunction | int"}, {"batch_normalization?", "bool | ActivationFunction"}, {"label?", "str"}}, "A new Dense2d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
-		if (n == 5 && fits(a.v(0), T0) && fits(a.v(1), T0) && fits(a.v(2), T0) && fits(a.v(3), T23) && fits(a.v(4), T2)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Index>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a), vocabArg(a, 3, VOC_ActivationFunction), fromV<string>(a.v(4), a)), "Layer");  return made; }
+		if (n == 5 && fits(a.v(0), T0) && fits(a.v(1), T0) && fits(a.v(2), T0) && fits(a.v(3), T26) && fits(a.v(4), T2)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Index>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a), vocabArg(a, 3, VOC_ActivationFunction), fromV<string>(a.v(4), a)), "Layer");  return made; }
 		if (n == 0) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a)), "Layer");  return made; }
-		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction)), "Layer");  return made; }
-		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T3)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a)), "Layer");  return made; }
-		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T3) && fits(a.v(4), T2)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a), fromV<string>(a.v(4), a)), "Layer");  return made; }
+		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction)), "Layer");  return made; }
+		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T3)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a)), "Layer");  return made; }
+		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T3) && fits(a.v(4), T2)) { void *made = own<opennn::Dense<2>, opennn::Layer>(new opennn::Dense<2>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a), fromV<string>(a.v(4), a)), "Layer");  return made; }
 		throw noMatch(a, "OpenNN.Dense2d");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d", e); } });
 		C.method("get_input_shape", {}, "list[int]", "The input shape.", [=](Args &a) -> Value { try {
@@ -509,14 +509,14 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Value r = vocabValue(VOC_ActivationFunction, self->get_activation_function());  return r; }
 		throw noMatch(a, "OpenNN.Dense2d.get_activation_function");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d.get_activation_function", e); } });
-		C.method("set", {{"new_input_shape?", "list[int]"}, {"new_output_shape?", "list[int]"}, {"new_activation_function?", "ActivationFunction"}, {"new_batch_normalization?", "bool"}, {"new_label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}, {"output_shape?", "list[int]"}, {"activation_function?", "ActivationFunction"}, {"batch_normalization?", "bool"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a));  return Value::None(); }
-		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction));  return Value::None(); }
-		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T3)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a));  return Value::None(); }
-		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T3) && fits(a.v(4), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a), fromV<string>(a.v(4), a));  return Value::None(); }
+		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T3)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a));  return Value::None(); }
+		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T3) && fits(a.v(4), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a), fromV<string>(a.v(4), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense2d.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d.set", e); } });
 		C.method("set_parameters_glorot", {}, "None", "Set the parameters glorot.", [=](Args &a) -> Value { try {
@@ -529,32 +529,32 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  self->set_parameters_random();  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense2d.set_parameters_random");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d.set_parameters_random", e); } });
-		C.method("set_input_shape", {{"new_input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense2d.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d.set_input_shape", e); } });
-		C.method("set_output_shape", {{"new_output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense2d.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d.set_output_shape", e); } });
-		C.method("set_activation_function", {{"new_activation_function", "ActivationFunction"}}, "None", "Set the activation function.", [=](Args &a) -> Value { try {
+		C.method("set_activation_function", {{"activation_function", "ActivationFunction"}}, "None", "Set the activation function.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T23)) {  self->set_activation_function(vocabArg(a, 0, VOC_ActivationFunction));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T26)) {  self->set_activation_function(vocabArg(a, 0, VOC_ActivationFunction));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense2d.set_activation_function");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d.set_activation_function", e); } });
-		C.method("set_dropout_rate", {{"new_dropout_rate", "float"}}, "None", "Set the dropout rate.", [=](Args &a) -> Value { try {
+		C.method("set_dropout_rate", {{"dropout_rate", "float"}}, "None", "Set the dropout rate.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_dropout_rate(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense2d.set_dropout_rate");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d.set_dropout_rate", e); } });
-		C.method("set_batch_normalization", {{"new_batch_normalization", "bool"}}, "None", "Set the batch normalization.", [=](Args &a) -> Value { try {
+		C.method("set_batch_normalization", {{"batch_normalization", "bool"}}, "None", "Set the batch normalization.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_batch_normalization(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense2d.set_batch_normalization");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense2d.set_batch_normalization", e); } });
-		C.method("get_expression", {{"new_input_names?", "list[str]"}, {"new_output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }
@@ -569,15 +569,15 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Dense3d
 		Class &C = cls("Dense3d");
-		C.ctor({{"new_input_shape?", "list[int] | int"}, {"new_output_shape?", "list[int] | int"}, {"new_activation_function?", "ActivationFunction | int"}, {"new_batch_normalization?", "bool | ActivationFunction"}, {"new_label?", "str"}}, "A new Dense3d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int] | int"}, {"output_shape?", "list[int] | int"}, {"activation_function?", "ActivationFunction | int"}, {"batch_normalization?", "bool | ActivationFunction"}, {"label?", "str"}}, "A new Dense3d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
-		if (n == 5 && fits(a.v(0), T0) && fits(a.v(1), T0) && fits(a.v(2), T0) && fits(a.v(3), T23) && fits(a.v(4), T2)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Index>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a), vocabArg(a, 3, VOC_ActivationFunction), fromV<string>(a.v(4), a)), "Layer");  return made; }
+		if (n == 5 && fits(a.v(0), T0) && fits(a.v(1), T0) && fits(a.v(2), T0) && fits(a.v(3), T26) && fits(a.v(4), T2)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Index>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a), vocabArg(a, 3, VOC_ActivationFunction), fromV<string>(a.v(4), a)), "Layer");  return made; }
 		if (n == 0) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a)), "Layer");  return made; }
-		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction)), "Layer");  return made; }
-		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T3)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a)), "Layer");  return made; }
-		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T3) && fits(a.v(4), T2)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a), fromV<string>(a.v(4), a)), "Layer");  return made; }
+		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction)), "Layer");  return made; }
+		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T3)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a)), "Layer");  return made; }
+		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T3) && fits(a.v(4), T2)) { void *made = own<opennn::Dense<3>, opennn::Layer>(new opennn::Dense<3>(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a), fromV<string>(a.v(4), a)), "Layer");  return made; }
 		throw noMatch(a, "OpenNN.Dense3d");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d", e); } });
 		C.method("get_input_shape", {}, "list[int]", "The input shape.", [=](Args &a) -> Value { try {
@@ -636,14 +636,14 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Value r = vocabValue(VOC_ActivationFunction, self->get_activation_function());  return r; }
 		throw noMatch(a, "OpenNN.Dense3d.get_activation_function");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d.get_activation_function", e); } });
-		C.method("set", {{"new_input_shape?", "list[int]"}, {"new_output_shape?", "list[int]"}, {"new_activation_function?", "ActivationFunction"}, {"new_batch_normalization?", "bool"}, {"new_label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}, {"output_shape?", "list[int]"}, {"activation_function?", "ActivationFunction"}, {"batch_normalization?", "bool"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a));  return Value::None(); }
-		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction));  return Value::None(); }
-		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T3)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a));  return Value::None(); }
-		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T23) && fits(a.v(3), T3) && fits(a.v(4), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a), fromV<string>(a.v(4), a));  return Value::None(); }
+		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction));  return Value::None(); }
+		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T3)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a));  return Value::None(); }
+		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T26) && fits(a.v(3), T3) && fits(a.v(4), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), vocabArg(a, 2, VOC_ActivationFunction), fromV<bool>(a.v(3), a), fromV<string>(a.v(4), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense3d.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d.set", e); } });
 		C.method("set_parameters_glorot", {}, "None", "Set the parameters glorot.", [=](Args &a) -> Value { try {
@@ -656,32 +656,32 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  self->set_parameters_random();  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense3d.set_parameters_random");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d.set_parameters_random", e); } });
-		C.method("set_input_shape", {{"new_input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense3d.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d.set_input_shape", e); } });
-		C.method("set_output_shape", {{"new_output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense3d.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d.set_output_shape", e); } });
-		C.method("set_activation_function", {{"new_activation_function", "ActivationFunction"}}, "None", "Set the activation function.", [=](Args &a) -> Value { try {
+		C.method("set_activation_function", {{"activation_function", "ActivationFunction"}}, "None", "Set the activation function.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T23)) {  self->set_activation_function(vocabArg(a, 0, VOC_ActivationFunction));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T26)) {  self->set_activation_function(vocabArg(a, 0, VOC_ActivationFunction));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense3d.set_activation_function");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d.set_activation_function", e); } });
-		C.method("set_dropout_rate", {{"new_dropout_rate", "float"}}, "None", "Set the dropout rate.", [=](Args &a) -> Value { try {
+		C.method("set_dropout_rate", {{"dropout_rate", "float"}}, "None", "Set the dropout rate.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_dropout_rate(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense3d.set_dropout_rate");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d.set_dropout_rate", e); } });
-		C.method("set_batch_normalization", {{"new_batch_normalization", "bool"}}, "None", "Set the batch normalization.", [=](Args &a) -> Value { try {
+		C.method("set_batch_normalization", {{"batch_normalization", "bool"}}, "None", "Set the batch normalization.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_batch_normalization(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Dense3d.set_batch_normalization");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Dense3d.set_batch_normalization", e); } });
-		C.method("get_expression", {{"new_input_names?", "list[str]"}, {"new_output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Dense<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }
@@ -696,7 +696,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Embedding
 		Class &C = cls("Embedding");
-		C.ctor({{"indices?", "list[int]"}, {"n?", "int"}, {"text?", "str"}}, "A new Embedding.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"embedding_dimension?", "int"}, {"label?", "str"}}, "A new Embedding.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Embedding, opennn::Layer>(new opennn::Embedding(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Embedding, opennn::Layer>(new opennn::Embedding(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -729,7 +729,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Embedding.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Embedding.get_output_shape", e); } });
-		C.method("set", {{"n?", "int"}, {"n2?", "int"}, {"n3?", "int"}, {"text?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"vocabulary_size?", "int"}, {"sequence_length?", "int"}, {"embedding_dimension?", "int"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Embedding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T0)) {  self->set(fromV<Index>(a.v(0), a));  return Value::None(); }
@@ -738,17 +738,17 @@ void reg_Layer(Module &m) {
 		if (n == 4 && fits(a.v(0), T0) && fits(a.v(1), T0) && fits(a.v(2), T0) && fits(a.v(3), T2)) {  self->set(fromV<Index>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a), fromV<string>(a.v(3), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Embedding.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Embedding.set", e); } });
-		C.method("set_scale_embedding", {{"flag", "bool"}}, "None", "Set the scale embedding.", [=](Args &a) -> Value { try {
+		C.method("set_scale_embedding", {{"scale_embedding", "bool"}}, "None", "Set the scale embedding.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Embedding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_scale_embedding(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Embedding.set_scale_embedding");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Embedding.set_scale_embedding", e); } });
-		C.method("set_add_positional_encoding", {{"flag", "bool"}}, "None", "Set the add positional encoding.", [=](Args &a) -> Value { try {
+		C.method("set_add_positional_encoding", {{"add_positional_encoding", "bool"}}, "None", "Set the add positional encoding.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Embedding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T3)) {  self->set_add_positional_encoding(fromV<bool>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Embedding.set_add_positional_encoding");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Embedding.set_add_positional_encoding", e); } });
-		C.method("set_dropout_rate", {{"value", "float"}}, "None", "Set the dropout rate.", [=](Args &a) -> Value { try {
+		C.method("set_dropout_rate", {{"dropout_rate", "float"}}, "None", "Set the dropout rate.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Embedding, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_dropout_rate(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Embedding.set_dropout_rate");
@@ -771,7 +771,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Flatten2d
 		Class &C = cls("Flatten2d");
-		C.ctor({{"new_input_shape?", "list[int]"}}, "A new Flatten2d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}}, "A new Flatten2d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Flatten<2>, opennn::Layer>(new opennn::Flatten<2>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Flatten<2>, opennn::Layer>(new opennn::Flatten<2>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -802,7 +802,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_input_channels());  return r; }
 		throw noMatch(a, "OpenNN.Flatten2d.get_input_channels");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Flatten2d.get_input_channels", e); } });
-		C.method("set", {{"new_input_shape", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Flatten<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Flatten2d.set");
@@ -815,7 +815,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Flatten3d
 		Class &C = cls("Flatten3d");
-		C.ctor({{"new_input_shape?", "list[int]"}}, "A new Flatten3d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}}, "A new Flatten3d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Flatten<3>, opennn::Layer>(new opennn::Flatten<3>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Flatten<3>, opennn::Layer>(new opennn::Flatten<3>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -846,7 +846,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_input_channels());  return r; }
 		throw noMatch(a, "OpenNN.Flatten3d.get_input_channels");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Flatten3d.get_input_channels", e); } });
-		C.method("set", {{"new_input_shape", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Flatten<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Flatten3d.set");
@@ -859,7 +859,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Flatten4d
 		Class &C = cls("Flatten4d");
-		C.ctor({{"new_input_shape?", "list[int]"}}, "A new Flatten4d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}}, "A new Flatten4d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Flatten<4>, opennn::Layer>(new opennn::Flatten<4>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Flatten<4>, opennn::Layer>(new opennn::Flatten<4>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -890,7 +890,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_input_channels());  return r; }
 		throw noMatch(a, "OpenNN.Flatten4d.get_input_channels");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Flatten4d.get_input_channels", e); } });
-		C.method("set", {{"new_input_shape", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Flatten<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Flatten4d.set");
@@ -903,7 +903,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- MultiHeadAttention
 		Class &C = cls("MultiHeadAttention");
-		C.ctor({{"indices?", "list[int]"}, {"n?", "int | list[int]"}, {"text?", "str | int"}, {"text2?", "str"}}, "A new MultiHeadAttention.", [=](Args &a) -> void * { try {
+		C.ctor({{"query_shape?", "list[int]"}, {"source_shape_or_heads_number?", "int | list[int]"}, {"heads_number_or_label?", "str | int"}, {"label?", "str"}}, "A new MultiHeadAttention.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::MultiHeadAttention, opennn::Layer>(new opennn::MultiHeadAttention(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::MultiHeadAttention, opennn::Layer>(new opennn::MultiHeadAttention(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -954,7 +954,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.MultiHeadAttention.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MultiHeadAttention.get_output_shape", e); } });
-		C.method("set", {{"n?", "int"}, {"n2?", "int"}, {"n3?", "int"}, {"n4?", "int"}, {"flag?", "bool"}, {"text?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"query_sequence_length?", "int"}, {"source_sequence_length?", "int"}, {"embedding_dimension?", "int"}, {"heads_number?", "int"}, {"use_causal_mask?", "bool"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::MultiHeadAttention, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T0)) {  self->set(fromV<Index>(a.v(0), a));  return Value::None(); }
@@ -965,7 +965,7 @@ void reg_Layer(Module &m) {
 		if (n == 6 && fits(a.v(0), T0) && fits(a.v(1), T0) && fits(a.v(2), T0) && fits(a.v(3), T0) && fits(a.v(4), T3) && fits(a.v(5), T2)) {  self->set(fromV<Index>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a), fromV<Index>(a.v(3), a), fromV<bool>(a.v(4), a), fromV<string>(a.v(5), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.MultiHeadAttention.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.MultiHeadAttention.set", e); } });
-		C.method("set_dropout_rate", {{"value", "float"}}, "None", "Set the dropout rate.", [=](Args &a) -> Value { try {
+		C.method("set_dropout_rate", {{"dropout_rate", "float"}}, "None", "Set the dropout rate.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::MultiHeadAttention, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T17)) {  self->set_dropout_rate(fromV<type>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.MultiHeadAttention.set_dropout_rate");
@@ -978,7 +978,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Normalization3d
 		Class &C = cls("Normalization3d");
-		C.ctor({{"indices?", "list[int]"}, {"text?", "str"}}, "A new Normalization3d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"label?", "str"}}, "A new Normalization3d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Normalization3d, opennn::Layer>(new opennn::Normalization3d(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Normalization3d, opennn::Layer>(new opennn::Normalization3d(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -1005,7 +1005,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Normalization3d.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Normalization3d.get_output_shape", e); } });
-		C.method("set", {{"n?", "int"}, {"n2?", "int"}, {"text?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"sequence_length?", "int"}, {"embedding_dimension?", "int"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Normalization3d, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T0)) {  self->set(fromV<Index>(a.v(0), a));  return Value::None(); }
@@ -1026,26 +1026,26 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Pooling
 		Class &C = cls("Pooling");
-		C.ctor({{"indices?", "list[int]"}, {"indices2?", "list[int]"}, {"indices3?", "list[int]"}, {"indices4?", "list[int]"}, {"pooling_method?", "PoolingMethod"}, {"text?", "str"}}, "A new Pooling.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"pool_shape?", "list[int]"}, {"stride_shape?", "list[int]"}, {"padding_shape?", "list[int]"}, {"pooling_method?", "PoolingMethod"}, {"label?", "str"}}, "A new Pooling.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a)), "Layer");  return made; }
 		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1)) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a)), "Layer");  return made; }
 		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1)) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a)), "Layer");  return made; }
-		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1) && fits(a.v(4), T25)) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_PoolingMethod)), "Layer");  return made; }
-		if (n == 6 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1) && fits(a.v(4), T25) && fits(a.v(5), T2)) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_PoolingMethod), fromV<string>(a.v(5), a)), "Layer");  return made; }
+		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1) && fits(a.v(4), T28)) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_PoolingMethod)), "Layer");  return made; }
+		if (n == 6 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1) && fits(a.v(4), T28) && fits(a.v(5), T2)) { void *made = own<opennn::Pooling, opennn::Layer>(new opennn::Pooling(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_PoolingMethod), fromV<string>(a.v(5), a)), "Layer");  return made; }
 		throw noMatch(a, "OpenNN.Pooling");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling", e); } });
-		C.method("set", {{"indices?", "list[int]"}, {"indices2?", "list[int]"}, {"indices3?", "list[int]"}, {"indices4?", "list[int]"}, {"pooling_method?", "PoolingMethod"}, {"text?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}, {"pool_shape?", "list[int]"}, {"stride_shape?", "list[int]"}, {"padding_shape?", "list[int]"}, {"pooling_method?", "PoolingMethod"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a));  return Value::None(); }
 		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a));  return Value::None(); }
 		if (n == 4 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a));  return Value::None(); }
-		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1) && fits(a.v(4), T25)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_PoolingMethod));  return Value::None(); }
-		if (n == 6 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1) && fits(a.v(4), T25) && fits(a.v(5), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_PoolingMethod), fromV<string>(a.v(5), a));  return Value::None(); }
+		if (n == 5 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1) && fits(a.v(4), T28)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_PoolingMethod));  return Value::None(); }
+		if (n == 6 && fits(a.v(0), T1) && fits(a.v(1), T1) && fits(a.v(2), T1) && fits(a.v(3), T1) && fits(a.v(4), T28) && fits(a.v(5), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a), fromV<Shape>(a.v(2), a), fromV<Shape>(a.v(3), a), vocabArg(a, 4, VOC_PoolingMethod), fromV<string>(a.v(5), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.set", e); } });
 		C.method("get_input_shape", {}, "list[int]", "The input shape.", [=](Args &a) -> Value { try {
@@ -1118,39 +1118,39 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Value r = vocabValue(VOC_PoolingMethod, self->get_pooling_method());  return r; }
 		throw noMatch(a, "OpenNN.Pooling.get_pooling_method");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.get_pooling_method", e); } });
-		C.method("set_input_shape", {{"indices", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.set_input_shape", e); } });
-		C.method("set_padding_height", {{"n", "int"}}, "None", "Set the padding height.", [=](Args &a) -> Value { try {
+		C.method("set_padding_height", {{"padding_height", "int"}}, "None", "Set the padding height.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_padding_height(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling.set_padding_height");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.set_padding_height", e); } });
-		C.method("set_padding_width", {{"n", "int"}}, "None", "Set the padding width.", [=](Args &a) -> Value { try {
+		C.method("set_padding_width", {{"padding_width", "int"}}, "None", "Set the padding width.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_padding_width(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling.set_padding_width");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.set_padding_width", e); } });
-		C.method("set_row_stride", {{"n", "int"}}, "None", "Set the row stride.", [=](Args &a) -> Value { try {
+		C.method("set_row_stride", {{"row_stride", "int"}}, "None", "Set the row stride.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_row_stride(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling.set_row_stride");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.set_row_stride", e); } });
-		C.method("set_column_stride", {{"n", "int"}}, "None", "Set the column stride.", [=](Args &a) -> Value { try {
+		C.method("set_column_stride", {{"column_stride", "int"}}, "None", "Set the column stride.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T0)) {  self->set_column_stride(fromV<Index>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling.set_column_stride");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.set_column_stride", e); } });
-		C.method("set_pool_size", {{"n", "int"}, {"n2", "int"}}, "None", "Set the pool size.", [=](Args &a) -> Value { try {
+		C.method("set_pool_size", {{"height", "int"}, {"width", "int"}}, "None", "Set the pool size.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T0) && fits(a.v(1), T0)) {  self->set_pool_size(fromV<Index>(a.v(0), a), fromV<Index>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling.set_pool_size");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.set_pool_size", e); } });
 		C.method("set_pooling_method", {{"pooling_method", "PoolingMethod"}}, "None", "Set the pooling method.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T25)) {  self->set_pooling_method(vocabArg(a, 0, VOC_PoolingMethod));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T28)) {  self->set_pooling_method(vocabArg(a, 0, VOC_PoolingMethod));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling.set_pooling_method");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling.set_pooling_method", e); } });
 		C.method("print", {}, "None", "Print.", [=](Args &a) -> Value { try {
@@ -1161,12 +1161,12 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Pooling3d
 		Class &C = cls("Pooling3d");
-		C.ctor({{"indices?", "list[int]"}, {"pooling_method?", "PoolingMethod"}, {"text?", "str"}}, "A new Pooling3d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"pooling_method?", "PoolingMethod"}, {"label?", "str"}}, "A new Pooling3d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Pooling3d, opennn::Layer>(new opennn::Pooling3d(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Pooling3d, opennn::Layer>(new opennn::Pooling3d(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
-		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T25)) { void *made = own<opennn::Pooling3d, opennn::Layer>(new opennn::Pooling3d(fromV<Shape>(a.v(0), a), fromV<opennn::Pooling3d::PoolingMethod>(a.v(1), a)), "Layer");  return made; }
-		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T25) && fits(a.v(2), T2)) { void *made = own<opennn::Pooling3d, opennn::Layer>(new opennn::Pooling3d(fromV<Shape>(a.v(0), a), fromV<opennn::Pooling3d::PoolingMethod>(a.v(1), a), fromV<string>(a.v(2), a)), "Layer");  return made; }
+		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T28)) { void *made = own<opennn::Pooling3d, opennn::Layer>(new opennn::Pooling3d(fromV<Shape>(a.v(0), a), fromV<opennn::Pooling3d::PoolingMethod>(a.v(1), a)), "Layer");  return made; }
+		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T28) && fits(a.v(2), T2)) { void *made = own<opennn::Pooling3d, opennn::Layer>(new opennn::Pooling3d(fromV<Shape>(a.v(0), a), fromV<opennn::Pooling3d::PoolingMethod>(a.v(1), a), fromV<string>(a.v(2), a)), "Layer");  return made; }
 		throw noMatch(a, "OpenNN.Pooling3d");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling3d", e); } });
 		C.method("get_input_shape", {}, "list[int]", "The input shape.", [=](Args &a) -> Value { try {
@@ -1189,19 +1189,19 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_pooling_method());  return r; }
 		throw noMatch(a, "OpenNN.Pooling3d.write_pooling_method");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling3d.write_pooling_method", e); } });
-		C.method("set", {{"indices", "list[int]"}, {"pooling_method", "PoolingMethod"}, {"text", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape", "list[int]"}, {"pooling_method", "PoolingMethod"}, {"label", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling3d, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T25) && fits(a.v(2), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<opennn::Pooling3d::PoolingMethod>(a.v(1), a), fromV<string>(a.v(2), a));  return Value::None(); }
+		if (n == 3 && fits(a.v(0), T1) && fits(a.v(1), T28) && fits(a.v(2), T2)) {  self->set(fromV<Shape>(a.v(0), a), fromV<opennn::Pooling3d::PoolingMethod>(a.v(1), a), fromV<string>(a.v(2), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling3d.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling3d.set", e); } });
-		C.method("set_input_shape", {{"indices", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling3d, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling3d.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling3d.set_input_shape", e); } });
 		C.method("set_pooling_method", {{"pooling_method", "PoolingMethod"}}, "None", "Set the pooling method.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Pooling3d, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T25)) {  self->set_pooling_method(fromV<opennn::Pooling3d::PoolingMethod>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T28)) {  self->set_pooling_method(fromV<opennn::Pooling3d::PoolingMethod>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Pooling3d.set_pooling_method");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Pooling3d.set_pooling_method", e); } });
 		C.method("print", {}, "None", "Print.", [=](Args &a) -> Value { try {
@@ -1212,7 +1212,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Recurrent
 		Class &C = cls("Recurrent");
-		C.ctor({{"indices?", "list[int]"}, {"indices2?", "list[int]"}}, "A new Recurrent.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"output_shape?", "list[int]"}}, "A new Recurrent.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Recurrent, opennn::Layer>(new opennn::Recurrent(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Recurrent, opennn::Layer>(new opennn::Recurrent(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -1234,29 +1234,29 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Value r = vocabValue(VOC_ActivationFunction, self->get_activation_function());  return r; }
 		throw noMatch(a, "OpenNN.Recurrent.get_activation_function");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Recurrent.get_activation_function", e); } });
-		C.method("set", {{"indices?", "list[int]"}, {"indices2?", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}, {"output_shape?", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Recurrent, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		if (n == 2 && fits(a.v(0), T1) && fits(a.v(1), T1)) {  self->set(fromV<Shape>(a.v(0), a), fromV<Shape>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Recurrent.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Recurrent.set", e); } });
-		C.method("set_input_shape", {{"indices", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Recurrent, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Recurrent.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Recurrent.set_input_shape", e); } });
-		C.method("set_output_shape", {{"indices", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Recurrent, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Recurrent.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Recurrent.set_output_shape", e); } });
 		C.method("set_activation_function", {{"activation_function", "ActivationFunction"}}, "None", "Set the activation function.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Recurrent, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T23)) {  self->set_activation_function(vocabArg(a, 0, VOC_ActivationFunction));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T26)) {  self->set_activation_function(vocabArg(a, 0, VOC_ActivationFunction));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Recurrent.set_activation_function");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Recurrent.set_activation_function", e); } });
-		C.method("get_expression", {{"names?", "list[str]"}, {"names2?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Recurrent, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }
@@ -1271,7 +1271,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Scaling2d
 		Class &C = cls("Scaling2d");
-		C.ctor({{"new_input_shape?", "list[int]"}}, "A new Scaling2d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}}, "A new Scaling2d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Scaling<2>, opennn::Layer>(new opennn::Scaling<2>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Scaling<2>, opennn::Layer>(new opennn::Scaling<2>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -1287,13 +1287,13 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Scaling2d.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.get_output_shape", e); } });
-		C.method("get_descriptives", {{"index?", "int"}}, "list | dict", "The descriptives.", [=](Args &a) -> Value { try {
+		C.method("get_descriptives", {{"index?", "int"}}, "list[dict[str, str | float]] | dict[str, str | float]", "The descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkIndex(a, 0, (Index)self->get_descriptives().size(), "descriptive"); }
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_descriptives());  return r; }
 		if (n == 1 && fits(a.v(0), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_descriptives(fromV<Index>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.Scaling2d.get_descriptives");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.get_descriptives", e); } });
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.get_descriptives", e); } }).forms({{{}, "list[dict[str, str | float]]"}, {{{"index", "int"}}, "dict[str, str | float]"}});
 		C.method("get_minimums", {}, "list[float]", "The minimums.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_minimums());  return r; }
@@ -1319,25 +1319,25 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Value r = vocabValues(VOC_Scaler, self->get_scalers());  return r; }
 		throw noMatch(a, "OpenNN.Scaling2d.get_scalers");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.get_scalers", e); } });
-		C.method("set", {{"new_input_shape?", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling2d.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.set", e); } });
-		C.method("set_input_shape", {{"new_input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling2d.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.set_input_shape", e); } });
-		C.method("set_output_shape", {{"new_output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling2d.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.set_output_shape", e); } });
-		C.method("set_descriptives", {{"new_descriptives", "list"}}, "None", "Set the descriptives.", [=](Args &a) -> Value { try {
+		C.method("set_descriptives", {{"descriptives", "list[dict[str, str | float]]"}}, "None", "Set the descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T8)) {  self->set_descriptives(fromV<vector<Descriptives>>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T19)) {  self->set_descriptives(fromV<vector<Descriptives>>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling2d.set_descriptives");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.set_descriptives", e); } });
 		C.method("set_min_max_range", {{"min", "float"}, {"max", "float"}}, "None", "Set the min max range.", [=](Args &a) -> Value { try {
@@ -1345,7 +1345,7 @@ void reg_Layer(Module &m) {
 		if (n == 2 && fits(a.v(0), T17) && fits(a.v(1), T17)) {  self->set_min_max_range(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling2d.set_min_max_range");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.set_min_max_range", e); } });
-		C.method("set_scalers", {{"new_scalers", "list[Scaler] | Scaler"}}, "None", "Set the scalers.", [=](Args &a) -> Value { try {
+		C.method("set_scalers", {{"scalers", "list[Scaler] | Scaler"}}, "None", "Set the scalers.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T13)) {  self->set_scalers(vocabListArg(a, 0, VOC_Scaler));  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T12)) {  self->set_scalers(vocabArg(a, 0, VOC_Scaler));  return Value::None(); }
@@ -1371,7 +1371,7 @@ void reg_Layer(Module &m) {
 		if (n == 2 && fits(a.v(0), T11) && fits(a.v(1), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_standard_deviation_expression(fromV<vector<string>>(a.v(0), a), fromV<vector<string>>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.Scaling2d.write_standard_deviation_expression");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling2d.write_standard_deviation_expression", e); } });
-		C.method("get_expression", {{"new_input_names?", "list[str]"}, {"names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<2>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }
@@ -1386,7 +1386,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Scaling3d
 		Class &C = cls("Scaling3d");
-		C.ctor({{"new_input_shape?", "list[int]"}}, "A new Scaling3d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}}, "A new Scaling3d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Scaling<3>, opennn::Layer>(new opennn::Scaling<3>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Scaling<3>, opennn::Layer>(new opennn::Scaling<3>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -1402,13 +1402,13 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Scaling3d.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.get_output_shape", e); } });
-		C.method("get_descriptives", {{"index?", "int"}}, "list | dict", "The descriptives.", [=](Args &a) -> Value { try {
+		C.method("get_descriptives", {{"index?", "int"}}, "list[dict[str, str | float]] | dict[str, str | float]", "The descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkIndex(a, 0, (Index)self->get_descriptives().size(), "descriptive"); }
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_descriptives());  return r; }
 		if (n == 1 && fits(a.v(0), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_descriptives(fromV<Index>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.Scaling3d.get_descriptives");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.get_descriptives", e); } });
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.get_descriptives", e); } }).forms({{{}, "list[dict[str, str | float]]"}, {{{"index", "int"}}, "dict[str, str | float]"}});
 		C.method("get_minimums", {}, "list[float]", "The minimums.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_minimums());  return r; }
@@ -1434,25 +1434,25 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Value r = vocabValues(VOC_Scaler, self->get_scalers());  return r; }
 		throw noMatch(a, "OpenNN.Scaling3d.get_scalers");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.get_scalers", e); } });
-		C.method("set", {{"new_input_shape?", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling3d.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.set", e); } });
-		C.method("set_input_shape", {{"new_input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling3d.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.set_input_shape", e); } });
-		C.method("set_output_shape", {{"new_output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling3d.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.set_output_shape", e); } });
-		C.method("set_descriptives", {{"new_descriptives", "list"}}, "None", "Set the descriptives.", [=](Args &a) -> Value { try {
+		C.method("set_descriptives", {{"descriptives", "list[dict[str, str | float]]"}}, "None", "Set the descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T8)) {  self->set_descriptives(fromV<vector<Descriptives>>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T19)) {  self->set_descriptives(fromV<vector<Descriptives>>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling3d.set_descriptives");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.set_descriptives", e); } });
 		C.method("set_min_max_range", {{"min", "float"}, {"max", "float"}}, "None", "Set the min max range.", [=](Args &a) -> Value { try {
@@ -1460,7 +1460,7 @@ void reg_Layer(Module &m) {
 		if (n == 2 && fits(a.v(0), T17) && fits(a.v(1), T17)) {  self->set_min_max_range(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling3d.set_min_max_range");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.set_min_max_range", e); } });
-		C.method("set_scalers", {{"new_scalers", "list[Scaler] | Scaler"}}, "None", "Set the scalers.", [=](Args &a) -> Value { try {
+		C.method("set_scalers", {{"scalers", "list[Scaler] | Scaler"}}, "None", "Set the scalers.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T13)) {  self->set_scalers(vocabListArg(a, 0, VOC_Scaler));  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T12)) {  self->set_scalers(vocabArg(a, 0, VOC_Scaler));  return Value::None(); }
@@ -1486,7 +1486,7 @@ void reg_Layer(Module &m) {
 		if (n == 2 && fits(a.v(0), T11) && fits(a.v(1), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_standard_deviation_expression(fromV<vector<string>>(a.v(0), a), fromV<vector<string>>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.Scaling3d.write_standard_deviation_expression");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling3d.write_standard_deviation_expression", e); } });
-		C.method("get_expression", {{"new_input_names?", "list[str]"}, {"names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<3>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }
@@ -1501,7 +1501,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Scaling4d
 		Class &C = cls("Scaling4d");
-		C.ctor({{"new_input_shape?", "list[int]"}}, "A new Scaling4d.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}}, "A new Scaling4d.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Scaling<4>, opennn::Layer>(new opennn::Scaling<4>(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Scaling<4>, opennn::Layer>(new opennn::Scaling<4>(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -1517,13 +1517,13 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Scaling4d.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.get_output_shape", e); } });
-		C.method("get_descriptives", {{"index?", "int"}}, "list | dict", "The descriptives.", [=](Args &a) -> Value { try {
+		C.method("get_descriptives", {{"index?", "int"}}, "list[dict[str, str | float]] | dict[str, str | float]", "The descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkIndex(a, 0, (Index)self->get_descriptives().size(), "descriptive"); }
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_descriptives());  return r; }
 		if (n == 1 && fits(a.v(0), T0)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_descriptives(fromV<Index>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.Scaling4d.get_descriptives");
-		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.get_descriptives", e); } });
+		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.get_descriptives", e); } }).forms({{{}, "list[dict[str, str | float]]"}, {{{"index", "int"}}, "dict[str, str | float]"}});
 		C.method("get_minimums", {}, "list[float]", "The minimums.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_minimums());  return r; }
@@ -1549,25 +1549,25 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Value r = vocabValues(VOC_Scaler, self->get_scalers());  return r; }
 		throw noMatch(a, "OpenNN.Scaling4d.get_scalers");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.get_scalers", e); } });
-		C.method("set", {{"new_input_shape?", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"input_shape?", "list[int]"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  self->set();  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T1)) {  self->set(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling4d.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.set", e); } });
-		C.method("set_input_shape", {{"new_input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling4d.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.set_input_shape", e); } });
-		C.method("set_output_shape", {{"new_output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling4d.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.set_output_shape", e); } });
-		C.method("set_descriptives", {{"new_descriptives", "list"}}, "None", "Set the descriptives.", [=](Args &a) -> Value { try {
+		C.method("set_descriptives", {{"descriptives", "list[dict[str, str | float]]"}}, "None", "Set the descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T8)) {  self->set_descriptives(fromV<vector<Descriptives>>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T19)) {  self->set_descriptives(fromV<vector<Descriptives>>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling4d.set_descriptives");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.set_descriptives", e); } });
 		C.method("set_min_max_range", {{"min", "float"}, {"max", "float"}}, "None", "Set the min max range.", [=](Args &a) -> Value { try {
@@ -1575,7 +1575,7 @@ void reg_Layer(Module &m) {
 		if (n == 2 && fits(a.v(0), T17) && fits(a.v(1), T17)) {  self->set_min_max_range(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Scaling4d.set_min_max_range");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.set_min_max_range", e); } });
-		C.method("set_scalers", {{"new_scalers", "list[Scaler] | Scaler"}}, "None", "Set the scalers.", [=](Args &a) -> Value { try {
+		C.method("set_scalers", {{"scalers", "list[Scaler] | Scaler"}}, "None", "Set the scalers.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T13)) {  self->set_scalers(vocabListArg(a, 0, VOC_Scaler));  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T12)) {  self->set_scalers(vocabArg(a, 0, VOC_Scaler));  return Value::None(); }
@@ -1601,7 +1601,7 @@ void reg_Layer(Module &m) {
 		if (n == 2 && fits(a.v(0), T11) && fits(a.v(1), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_standard_deviation_expression(fromV<vector<string>>(a.v(0), a), fromV<vector<string>>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.Scaling4d.write_standard_deviation_expression");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Scaling4d.write_standard_deviation_expression", e); } });
-		C.method("get_expression", {{"new_input_names?", "list[str]"}, {"names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Scaling<4>, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }
@@ -1616,7 +1616,7 @@ void reg_Layer(Module &m) {
 	}
 	{ // ---------------------------------------- Unscaling
 		Class &C = cls("Unscaling");
-		C.ctor({{"indices?", "list[int]"}, {"text?", "str"}}, "A new Unscaling.", [=](Args &a) -> void * { try {
+		C.ctor({{"input_shape?", "list[int]"}, {"label?", "str"}}, "A new Unscaling.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
 		if (n == 0) { void *made = own<opennn::Unscaling, opennn::Layer>(new opennn::Unscaling(), "Layer");  return made; }
 		if (n == 1 && fits(a.v(0), T1)) { void *made = own<opennn::Unscaling, opennn::Layer>(new opennn::Unscaling(fromV<Shape>(a.v(0), a)), "Layer");  return made; }
@@ -1633,7 +1633,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_output_shape());  return r; }
 		throw noMatch(a, "OpenNN.Unscaling.get_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Unscaling.get_output_shape", e); } });
-		C.method("get_descriptives", {}, "list", "The descriptives.", [=](Args &a) -> Value { try {
+		C.method("get_descriptives", {}, "list[dict[str, str | float]]", "The descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Unscaling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_descriptives());  return r; }
 		throw noMatch(a, "OpenNN.Unscaling.get_descriptives");
@@ -1653,7 +1653,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  Value r = vocabValues(VOC_Scaler, self->get_scalers());  return r; }
 		throw noMatch(a, "OpenNN.Unscaling.get_scalers");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Unscaling.get_scalers", e); } });
-		C.method("set", {{"n?", "int"}, {"text?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
+		C.method("set", {{"neurons_number?", "int"}, {"label?", "str"}}, "None", "Set.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Unscaling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (a.has(0)) { checkAtLeast(a, 0, 0); }
 		if (n == 0) {  self->set();  return Value::None(); }
@@ -1661,27 +1661,27 @@ void reg_Layer(Module &m) {
 		if (n == 2 && fits(a.v(0), T0) && fits(a.v(1), T2)) {  self->set(fromV<Index>(a.v(0), a), fromV<string>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Unscaling.set");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Unscaling.set", e); } });
-		C.method("set_input_shape", {{"indices", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
+		C.method("set_input_shape", {{"input_shape", "list[int]"}}, "None", "Set the input shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Unscaling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_input_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Unscaling.set_input_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Unscaling.set_input_shape", e); } });
-		C.method("set_output_shape", {{"indices", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
+		C.method("set_output_shape", {{"output_shape", "list[int]"}}, "None", "Set the output shape.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Unscaling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T1)) {  self->set_output_shape(fromV<Shape>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Unscaling.set_output_shape");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Unscaling.set_output_shape", e); } });
-		C.method("set_descriptives", {{"data", "list"}}, "None", "Set the descriptives.", [=](Args &a) -> Value { try {
+		C.method("set_descriptives", {{"descriptives", "list[dict[str, str | float]]"}}, "None", "Set the descriptives.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Unscaling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 1 && fits(a.v(0), T8)) {  self->set_descriptives(fromV<vector<Descriptives>>(a.v(0), a));  return Value::None(); }
+		if (n == 1 && fits(a.v(0), T19)) {  self->set_descriptives(fromV<vector<Descriptives>>(a.v(0), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Unscaling.set_descriptives");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Unscaling.set_descriptives", e); } });
-		C.method("set_min_max_range", {{"value", "float"}, {"value2", "float"}}, "None", "Set the min max range.", [=](Args &a) -> Value { try {
+		C.method("set_min_max_range", {{"minimum", "float"}, {"maximum", "float"}}, "None", "Set the min max range.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Unscaling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T17) && fits(a.v(1), T17)) {  self->set_min_max_range(fromV<type>(a.v(0), a), fromV<type>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.Unscaling.set_min_max_range");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Unscaling.set_min_max_range", e); } });
-		C.method("set_scalers", {{"arg", "list[Scaler] | Scaler"}}, "None", "Set the scalers.", [=](Args &a) -> Value { try {
+		C.method("set_scalers", {{"scalers", "list[Scaler] | Scaler"}}, "None", "Set the scalers.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Unscaling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T13)) {  self->set_scalers(vocabListArg(a, 0, VOC_Scaler));  return Value::None(); }
 		if (n == 1 && fits(a.v(0), T12)) {  self->set_scalers(vocabArg(a, 0, VOC_Scaler));  return Value::None(); }
@@ -1692,7 +1692,7 @@ void reg_Layer(Module &m) {
 		if (n == 0) {  self->print();  return Value::None(); }
 		throw noMatch(a, "OpenNN.Unscaling.print");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.Unscaling.print", e); } });
-		C.method("get_expression", {{"names?", "list[str]"}, {"names2?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
+		C.method("get_expression", {{"input_names?", "list[str]"}, {"output_names?", "list[str]"}}, "str", "The expression.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::Unscaling, opennn::Layer>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression());  return r; }
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression(fromV<vector<string>>(a.v(0), a)));  return r; }

@@ -46,6 +46,10 @@ define function main(): {
 }
 ```
 
+## Names and types
+
+Every parameter has a name and a type, so `OpenNN.linear_correlation(%x = xs, %y = ys)` and `data.set_display(%display = false)` work and a strict program builds natively. Where overloads give different results (`calculate_outputs` of a list of samples or of a tensor), each form is described with its own result. A parameter that several overloads share can be skipped by name only at the end of the list.
+
 ## How values travel
 
 | OpenNN | y-- |

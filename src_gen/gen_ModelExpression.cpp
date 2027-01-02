@@ -7,9 +7,9 @@ void reg_ModelExpression(Module &m) {
 	(void)m;
 	{ // ---------------------------------------- ModelExpression
 		Class &C = cls("ModelExpression");
-		C.ctor({{"neuralnetwork", "NeuralNetwork"}}, "A new ModelExpression.", [=](Args &a) -> void * { try {
+		C.ctor({{"neural_network", "NeuralNetwork"}}, "A new ModelExpression.", [=](Args &a) -> void * { try {
 		size_t n = given(a);
-		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T26))) { void *made = own<opennn::ModelExpression, opennn::ModelExpression>(new opennn::ModelExpression(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "ModelExpression"); keep(a, 0, "ModelExpression"); return made; }
+		if (n == 1 && (a.v(0).type == ValueType::NONE || fits(a.v(0), T29))) { void *made = own<opennn::ModelExpression, opennn::ModelExpression>(new opennn::ModelExpression(objArg<opennn::NeuralNetwork, opennn::NeuralNetwork>(a, 0, true, "NeuralNetwork")), "ModelExpression"); keep(a, 0, "ModelExpression"); return made; }
 		throw noMatch(a, "OpenNN.ModelExpression");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression", e); } });
 		C.method("write_comments_c", {}, "str", "The comments c, as text.", [=](Args &a) -> Value { try {
@@ -42,7 +42,7 @@ void reg_ModelExpression(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_softmax_c());  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.write_softmax_c");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.write_softmax_c", e); } });
-		C.method("get_expression_c", {{"data", "list"}}, "str", "The expression c.", [=](Args &a) -> Value { try {
+		C.method("get_expression_c", {{"variables", "list[dict[str, str | int | list[str]]]"}}, "str", "The expression c.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression_c(fromV<vector<Variable>>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.get_expression_c");
@@ -57,7 +57,7 @@ void reg_ModelExpression(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_subheader_python());  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.write_subheader_python");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.write_subheader_python", e); } });
-		C.method("get_expression_python", {{"data", "list"}}, "str", "The expression python.", [=](Args &a) -> Value { try {
+		C.method("get_expression_python", {{"variables", "list[dict[str, str | int | list[str]]]"}}, "str", "The expression python.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression_python(fromV<vector<Variable>>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.get_expression_python");
@@ -72,7 +72,7 @@ void reg_ModelExpression(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->write_subheader_api());  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.write_subheader_api");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.write_subheader_api", e); } });
-		C.method("get_expression_api", {{"data", "list"}}, "str", "The expression api.", [=](Args &a) -> Value { try {
+		C.method("get_expression_api", {{"variables", "list[dict[str, str | int | list[str]]]"}}, "str", "The expression api.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression_api(fromV<vector<Variable>>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.get_expression_api");
@@ -117,7 +117,7 @@ void reg_ModelExpression(Module &m) {
 		if (n == 0) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->subheader_javascript());  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.subheader_javascript");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.subheader_javascript", e); } });
-		C.method("get_expression_javascript", {{"data", "list"}}, "str", "The expression javascript.", [=](Args &a) -> Value { try {
+		C.method("get_expression_javascript", {{"variables", "list[dict[str, str | int | list[str]]]"}}, "str", "The expression javascript.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 1 && fits(a.v(0), T8)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->get_expression_javascript(fromV<vector<Variable>>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.get_expression_javascript");
@@ -129,7 +129,7 @@ void reg_ModelExpression(Module &m) {
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.replace_reserved_keywords", e); } });
 		C.method("fix_get_expression_outputs", {{"text", "str"}, {"names", "list[str]"}, {"programming_language", "ProgrammingLanguage"}}, "list[str]", "Fix get expression outputs.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
-		if (n == 3 && fits(a.v(0), T2) && fits(a.v(1), T11) && fits(a.v(2), T40)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->fix_get_expression_outputs(fromV<string>(a.v(0), a), fromV<vector<string>>(a.v(1), a), fromV<opennn::ModelExpression::ProgrammingLanguage>(a.v(2), a)));  return r; }
+		if (n == 3 && fits(a.v(0), T2) && fits(a.v(1), T11) && fits(a.v(2), T43)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->fix_get_expression_outputs(fromV<string>(a.v(0), a), fromV<vector<string>>(a.v(1), a), fromV<opennn::ModelExpression::ProgrammingLanguage>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.fix_get_expression_outputs");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.fix_get_expression_outputs", e); } });
 		C.method("fix_feature_names", {{"names", "list[str]"}}, "list[str]", "Fix feature names.", [=](Args &a) -> Value { try {
@@ -142,22 +142,22 @@ void reg_ModelExpression(Module &m) {
 		if (n == 1 && fits(a.v(0), T11)) {  Ctx cx{a, selfObj, nullptr}; Value r = toV(cx, self->fix_output_names(fromV<vector<string>>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.ModelExpression.fix_output_names");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.fix_output_names", e); } });
-		C.method("save_python", {{"text", "str"}, {"data", "list"}}, "None", "Save the python.", [=](Args &a) -> Value { try {
+		C.method("save_python", {{"path", "str"}, {"variables", "list[dict[str, str | int | list[str]]]"}}, "None", "Save the python.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T2) && fits(a.v(1), T8)) {  self->save_python(fromV<filesystem::path>(a.v(0), a), fromV<vector<Variable>>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.ModelExpression.save_python");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.save_python", e); } });
-		C.method("save_c", {{"text", "str"}, {"data", "list"}}, "None", "Save the c.", [=](Args &a) -> Value { try {
+		C.method("save_c", {{"path", "str"}, {"variables", "list[dict[str, str | int | list[str]]]"}}, "None", "Save the c.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T2) && fits(a.v(1), T8)) {  self->save_c(fromV<filesystem::path>(a.v(0), a), fromV<vector<Variable>>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.ModelExpression.save_c");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.save_c", e); } });
-		C.method("save_javascript", {{"text", "str"}, {"data", "list"}}, "None", "Save the javascript.", [=](Args &a) -> Value { try {
+		C.method("save_javascript", {{"path", "str"}, {"variables", "list[dict[str, str | int | list[str]]]"}}, "None", "Save the javascript.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T2) && fits(a.v(1), T8)) {  self->save_javascript(fromV<filesystem::path>(a.v(0), a), fromV<vector<Variable>>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.ModelExpression.save_javascript");
 		} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.ModelExpression.save_javascript", e); } });
-		C.method("save_api", {{"text", "str"}, {"data", "list"}}, "None", "Save the api.", [=](Args &a) -> Value { try {
+		C.method("save_api", {{"path", "str"}, {"variables", "list[dict[str, str | int | list[str]]]"}}, "None", "Save the api.", [=](Args &a) -> Value { try {
 		auto selfObj = objOf(a); auto *self = selfPtr<opennn::ModelExpression, opennn::ModelExpression>(a, selfObj); size_t n = given(a); (void)self;
 		if (n == 2 && fits(a.v(0), T2) && fits(a.v(1), T8)) {  self->save_api(fromV<filesystem::path>(a.v(0), a), fromV<vector<Variable>>(a.v(1), a));  return Value::None(); }
 		throw noMatch(a, "OpenNN.ModelExpression.save_api");

@@ -5,14 +5,14 @@ using namespace ymmlib;
 static Class &cls(const char *n) { return classByName(n); }
 void reg_functions_statistics(Module &m) {
 	(void)m;
-	m.fn("minimum", {{"matrix", "list[list[float]] | list[float]"}, {"indices?", "list[int]"}}, "float", "Minimum.", [=](Args &a) -> Value { try {
+	m.fn("minimum", {{"values", "list[list[float]] | list[float]"}, {"indices?", "list[int]"}}, "float", "Minimum.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::minimum(fromV<MatrixR>(a.v(0), a)));  return r; }
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::minimum(fromV<VectorR>(a.v(0), a)));  return r; }
 		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T1)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::minimum(fromV<VectorR>(a.v(0), a), fromV<vector<Index>>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.minimum");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.minimum", e); } });
-	m.fn("maximum", {{"matrix", "list[list[float]] | list[float]"}, {"indices?", "list[int]"}}, "float", "Maximum.", [=](Args &a) -> Value { try {
+	m.fn("maximum", {{"values", "list[list[float]] | list[float]"}, {"indices?", "list[int]"}}, "float", "Maximum.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::maximum(fromV<MatrixR>(a.v(0), a)));  return r; }
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::maximum(fromV<VectorR>(a.v(0), a)));  return r; }
@@ -24,7 +24,7 @@ void reg_functions_statistics(Module &m) {
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::range(fromV<VectorR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.range");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.range", e); } });
-	m.fn("mean", {{"values", "list[float] | list[list[float]]"}, {"n?", "int | list[int]"}, {"n2?", "int | list[int]"}}, "float | list[float]", "Mean.", [=](Args &a) -> Value { try {
+	m.fn("mean", {{"values", "list[float] | list[list[float]]"}, {"row_indices?", "int | list[int]"}, {"column_indices?", "int | list[int]"}}, "float | list[float]", "Mean.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::mean(fromV<VectorR>(a.v(0), a)));  return r; }
 		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::mean(fromV<MatrixR>(a.v(0), a)));  return r; }
@@ -32,15 +32,15 @@ void reg_functions_statistics(Module &m) {
 		if (n == 3 && fits(a.v(0), T18) && fits(a.v(1), T0) && fits(a.v(2), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::mean(fromV<VectorR>(a.v(0), a), fromV<Index>(a.v(1), a), fromV<Index>(a.v(2), a)));  return r; }
 		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T1) && fits(a.v(2), T1)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::mean(fromV<MatrixR>(a.v(0), a), fromV<vector<Index>>(a.v(1), a), fromV<vector<Index>>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.mean");
-	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.mean", e); } });
-	m.fn("median", {{"values", "list[float] | list[list[float]]"}, {"n?", "int | list[int]"}, {"indices?", "list[int]"}}, "float | list[float]", "Median.", [=](Args &a) -> Value { try {
+	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.mean", e); } }).forms({{{{"values", "list[float]"}}, "float"}, {{{"values", "list[float]"}, {"row_indices", "int"}, {"column_indices", "int"}}, "float"}, {{{"values", "list[list[float]]"}, {"row_indices", "int"}}, "float"}, {{{"values", "list[list[float]]"}}, "list[float]"}, {{{"values", "list[list[float]]"}, {"row_indices", "list[int]"}, {"column_indices", "list[int]"}}, "list[float]"}});
+	m.fn("median", {{"values", "list[float] | list[list[float]]"}, {"row_indices?", "int | list[int]"}, {"column_indices?", "list[int]"}}, "float | list[float]", "Median.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::median(fromV<VectorR>(a.v(0), a)));  return r; }
 		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::median(fromV<MatrixR>(a.v(0), a)));  return r; }
 		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::median(fromV<MatrixR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
 		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T1) && fits(a.v(2), T1)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::median(fromV<MatrixR>(a.v(0), a), fromV<vector<Index>>(a.v(1), a), fromV<vector<Index>>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.median");
-	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.median", e); } });
+	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.median", e); } }).forms({{{{"values", "list[float]"}}, "float"}, {{{"values", "list[list[float]]"}, {"row_indices", "int"}}, "float"}, {{{"values", "list[list[float]]"}}, "list[float]"}, {{{"values", "list[list[float]]"}, {"row_indices", "list[int]"}, {"column_indices", "list[int]"}}, "list[float]"}});
 	m.fn("variance", {{"values", "list[float]"}, {"indices?", "list[int]"}}, "float", "Variance.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::variance(fromV<VectorR>(a.v(0), a)));  return r; }
@@ -58,38 +58,38 @@ void reg_functions_statistics(Module &m) {
 		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T1)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::quartiles(fromV<VectorR>(a.v(0), a), fromV<vector<Index>>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.quartiles");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.quartiles", e); } });
-	m.fn("box_plot", {{"values", "list[float]"}, {"indices?", "list[int]"}}, "dict", "Box plot.", [=](Args &a) -> Value { try {
+	m.fn("box_plot", {{"values", "list[float]"}, {"indices?", "list[int]"}}, "dict[str, float]", "Box plot.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::box_plot(fromV<VectorR>(a.v(0), a)));  return r; }
 		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T1)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::box_plot(fromV<VectorR>(a.v(0), a), fromV<vector<Index>>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.box_plot");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.box_plot", e); } });
-	m.fn("vector_descriptives", {{"values", "list[float]"}}, "dict", "Vector descriptives.", [=](Args &a) -> Value { try {
+	m.fn("vector_descriptives", {{"values", "list[float]"}}, "dict[str, str | float]", "Vector descriptives.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::vector_descriptives(fromV<VectorR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.vector_descriptives");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.vector_descriptives", e); } });
-	m.fn("descriptives", {{"matrix", "list[list[float]]"}, {"indices?", "list[int]"}, {"indices2?", "list[int]"}}, "list", "Descriptives.", [=](Args &a) -> Value { try {
+	m.fn("descriptives", {{"matrix", "list[list[float]]"}, {"row_indices?", "list[int]"}, {"column_indices?", "list[int]"}}, "list[dict[str, str | float]]", "Descriptives.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::descriptives(fromV<MatrixR>(a.v(0), a)));  return r; }
 		if (n == 3 && fits(a.v(0), T14) && fits(a.v(1), T1) && fits(a.v(2), T1)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::descriptives(fromV<MatrixR>(a.v(0), a), fromV<vector<Index>>(a.v(1), a), fromV<vector<Index>>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.descriptives");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.descriptives", e); } });
-	m.fn("histogram", {{"values", "list[float] | list[bool]"}, {"n?", "int"}}, "dict", "Histogram.", [=](Args &a) -> Value { try {
+	m.fn("histogram", {{"values", "list[float] | list[bool]"}, {"bins?", "int"}}, "dict[str, list[float]]", "Histogram.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
-		if (n == 1 && fits(a.v(0), T33)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histogram(fromV<VectorB>(a.v(0), a)));  return r; }
+		if (n == 1 && fits(a.v(0), T36)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histogram(fromV<VectorB>(a.v(0), a)));  return r; }
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histogram(fromV<VectorR>(a.v(0), a)));  return r; }
 		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histogram(fromV<VectorR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
 		throw noMatch(a, "OpenNN.histogram");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.histogram", e); } });
-	m.fn("histogram_centered", {{"values", "list[float]"}, {"value?", "float"}, {"n?", "int"}}, "dict", "Histogram centered.", [=](Args &a) -> Value { try {
+	m.fn("histogram_centered", {{"values", "list[float]"}, {"center?", "float"}, {"bins?", "int"}}, "dict[str, list[float]]", "Histogram centered.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histogram_centered(fromV<VectorR>(a.v(0), a)));  return r; }
 		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T17)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histogram_centered(fromV<VectorR>(a.v(0), a), fromV<type>(a.v(1), a)));  return r; }
 		if (n == 3 && fits(a.v(0), T18) && fits(a.v(1), T17) && fits(a.v(2), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histogram_centered(fromV<VectorR>(a.v(0), a), fromV<type>(a.v(1), a), fromV<Index>(a.v(2), a)));  return r; }
 		throw noMatch(a, "OpenNN.histogram_centered");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.histogram_centered", e); } });
-	m.fn("histograms", {{"matrix", "list[list[float]]"}, {"n?", "int"}}, "list", "Histograms.", [=](Args &a) -> Value { try {
+	m.fn("histograms", {{"matrix", "list[list[float]]"}, {"bins?", "int"}}, "list[dict[str, list[float]]]", "Histograms.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histograms(fromV<MatrixR>(a.v(0), a)));  return r; }
 		if (n == 2 && fits(a.v(0), T14) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::histograms(fromV<MatrixR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
@@ -100,7 +100,7 @@ void reg_functions_statistics(Module &m) {
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::minimal_index(fromV<VectorR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.minimal_index");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.minimal_index", e); } });
-	m.fn("minimal_indices", {{"values", "list[float] | list[list[float]]"}, {"n?", "int"}}, "list[int]", "Minimal indices.", [=](Args &a) -> Value { try {
+	m.fn("minimal_indices", {{"values", "list[float] | list[list[float]]"}, {"count?", "int"}}, "list[int]", "Minimal indices.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::minimal_indices(fromV<MatrixR>(a.v(0), a)));  return r; }
 		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::minimal_indices(fromV<VectorR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }
@@ -111,7 +111,7 @@ void reg_functions_statistics(Module &m) {
 		if (n == 1 && fits(a.v(0), T18)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::maximal_index(fromV<VectorR>(a.v(0), a)));  return r; }
 		throw noMatch(a, "OpenNN.maximal_index");
 	} catch (const LangError &) { throw; } catch (const std::exception &e) { throw failure(a, "OpenNN.maximal_index", e); } });
-	m.fn("maximal_indices", {{"values", "list[float] | list[list[float]]"}, {"n?", "int"}}, "list[int]", "Maximal indices.", [=](Args &a) -> Value { try {
+	m.fn("maximal_indices", {{"values", "list[float] | list[list[float]]"}, {"count?", "int"}}, "list[int]", "Maximal indices.", [=](Args &a) -> Value { try {
 		size_t n = given(a);
 		if (n == 1 && fits(a.v(0), T14)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::maximal_indices(fromV<MatrixR>(a.v(0), a)));  return r; }
 		if (n == 2 && fits(a.v(0), T18) && fits(a.v(1), T0)) {  Ctx cx{a, nullptr, nullptr}; Value r = toV(cx, opennn::maximal_indices(fromV<VectorR>(a.v(0), a), fromV<Index>(a.v(1), a)));  return r; }

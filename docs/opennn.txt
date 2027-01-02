@@ -6,11 +6,11 @@ Import:
     import * from OpenNN
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.minimum(matrix: list[list[float]] | list[float], indices?: list[int]) -> float
+FUNCTION: OpenNN.minimum(values: list[list[float]] | list[float], indices?: list[int]) -> float
     Minimum.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.maximum(matrix: list[list[float]] | list[float], indices?: list[int]) -> float
+FUNCTION: OpenNN.maximum(values: list[list[float]] | list[float], indices?: list[int]) -> float
     Maximum.
 
 ----------------------------------------------------------------------------
@@ -18,11 +18,39 @@ FUNCTION: OpenNN.range(values: list[float]) -> float
     Range.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.mean(values: list[float] | list[list[float]], n?: int | list[int], n2?: int | list[int]) -> float | list[float]
+FUNCTION: OpenNN.mean(values: list[float]) -> float
     Mean.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.median(values: list[float] | list[list[float]], n?: int | list[int], indices?: list[int]) -> float | list[float]
+FUNCTION: OpenNN.mean(values: list[float], row_indices: int, column_indices: int) -> float
+    Mean.
+
+----------------------------------------------------------------------------
+FUNCTION: OpenNN.mean(values: list[list[float]], row_indices: int) -> float
+    Mean.
+
+----------------------------------------------------------------------------
+FUNCTION: OpenNN.mean(values: list[list[float]]) -> list[float]
+    Mean.
+
+----------------------------------------------------------------------------
+FUNCTION: OpenNN.mean(values: list[list[float]], row_indices: list[int], column_indices: list[int]) -> list[float]
+    Mean.
+
+----------------------------------------------------------------------------
+FUNCTION: OpenNN.median(values: list[float]) -> float
+    Median.
+
+----------------------------------------------------------------------------
+FUNCTION: OpenNN.median(values: list[list[float]], row_indices: int) -> float
+    Median.
+
+----------------------------------------------------------------------------
+FUNCTION: OpenNN.median(values: list[list[float]]) -> list[float]
+    Median.
+
+----------------------------------------------------------------------------
+FUNCTION: OpenNN.median(values: list[list[float]], row_indices: list[int], column_indices: list[int]) -> list[float]
     Median.
 
 ----------------------------------------------------------------------------
@@ -38,27 +66,27 @@ FUNCTION: OpenNN.quartiles(values: list[float], indices?: list[int]) -> list[flo
     Quartiles.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.box_plot(values: list[float], indices?: list[int]) -> dict
+FUNCTION: OpenNN.box_plot(values: list[float], indices?: list[int]) -> dict[str, float]
     Box plot.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.vector_descriptives(values: list[float]) -> dict
+FUNCTION: OpenNN.vector_descriptives(values: list[float]) -> dict[str, str | float]
     Vector descriptives.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.descriptives(matrix: list[list[float]], indices?: list[int], indices2?: list[int]) -> list
+FUNCTION: OpenNN.descriptives(matrix: list[list[float]], row_indices?: list[int], column_indices?: list[int]) -> list[dict[str, str | float]]
     Descriptives.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.histogram(values: list[float] | list[bool], n?: int) -> dict
+FUNCTION: OpenNN.histogram(values: list[float] | list[bool], bins?: int) -> dict[str, list[float]]
     Histogram.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.histogram_centered(values: list[float], value?: float, n?: int) -> dict
+FUNCTION: OpenNN.histogram_centered(values: list[float], center?: float, bins?: int) -> dict[str, list[float]]
     Histogram centered.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.histograms(matrix: list[list[float]], n?: int) -> list
+FUNCTION: OpenNN.histograms(matrix: list[list[float]], bins?: int) -> list[dict[str, list[float]]]
     Histograms.
 
 ----------------------------------------------------------------------------
@@ -66,7 +94,7 @@ FUNCTION: OpenNN.minimal_index(values: list[float]) -> int
     Minimal index.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.minimal_indices(values: list[float] | list[list[float]], n?: int) -> list[int]
+FUNCTION: OpenNN.minimal_indices(values: list[float] | list[list[float]], count?: int) -> list[int]
     Minimal indices.
 
 ----------------------------------------------------------------------------
@@ -74,7 +102,7 @@ FUNCTION: OpenNN.maximal_index(values: list[float]) -> int
     Maximal index.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.maximal_indices(values: list[float] | list[list[float]], n?: int) -> list[int]
+FUNCTION: OpenNN.maximal_indices(values: list[float] | list[list[float]], count?: int) -> list[int]
     Maximal indices.
 
 ----------------------------------------------------------------------------
@@ -82,51 +110,51 @@ FUNCTION: OpenNN.percentiles(values: list[float]) -> list[float]
     Percentiles.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.linear_correlation(values: list[float], values2: list[float]) -> dict
+FUNCTION: OpenNN.linear_correlation(x: list[float], y: list[float]) -> dict[str, float | int]
     Linear correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.logarithmic_correlation(values: list[float], values2: list[float]) -> dict
+FUNCTION: OpenNN.logarithmic_correlation(x: list[float], y: list[float]) -> dict[str, float | int]
     Logarithmic correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.exponential_correlation(values: list[float], values2: list[float]) -> dict
+FUNCTION: OpenNN.exponential_correlation(x: list[float], y: list[float]) -> dict[str, float | int]
     Exponential correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.power_correlation(values: list[float], values2: list[float]) -> dict
+FUNCTION: OpenNN.power_correlation(x: list[float], y: list[float]) -> dict[str, float | int]
     Power correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.logistic_correlation_vector_vector(values: list[float], values2: list[float]) -> dict
+FUNCTION: OpenNN.logistic_correlation_vector_vector(x: list[float], y: list[float]) -> dict[str, float | int]
     Logistic correlation vector vector.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.logistic_correlation_vector_matrix(values: list[float], matrix: list[list[float]]) -> dict
+FUNCTION: OpenNN.logistic_correlation_vector_matrix(x: list[float], y: list[list[float]]) -> dict[str, float | int]
     Logistic correlation vector matrix.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.logistic_correlation_matrix_vector(matrix: list[list[float]], values: list[float]) -> dict
+FUNCTION: OpenNN.logistic_correlation_matrix_vector(x: list[list[float]], y: list[float]) -> dict[str, float | int]
     Logistic correlation matrix vector.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.logistic_correlation_matrix_matrix(matrix: list[list[float]], matrix2: list[list[float]]) -> dict
+FUNCTION: OpenNN.logistic_correlation_matrix_matrix(x: list[list[float]], y: list[list[float]]) -> dict[str, float | int]
     Logistic correlation matrix matrix.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.point_biserial_correlation(continuous: list[float], binary: list[float]) -> dict
+FUNCTION: OpenNN.point_biserial_correlation(continuous: list[float], binary: list[float]) -> dict[str, float | int]
     Point biserial correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.eta_squared_correlation(continuous: list[float], categorical: list[list[float]]) -> dict
+FUNCTION: OpenNN.eta_squared_correlation(continuous: list[float], categorical: list[list[float]]) -> dict[str, float | int]
     Eta squared correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.correlation(matrix: list[list[float]], matrix2: list[list[float]]) -> dict
+FUNCTION: OpenNN.correlation(x: list[list[float]], y: list[list[float]]) -> dict[str, float | int]
     Correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.linear_correlation_spearman(values: list[float], values2: list[float]) -> dict
+FUNCTION: OpenNN.linear_correlation_spearman(x: list[float], y: list[float]) -> dict[str, float | int]
     Linear correlation spearman.
 
 ----------------------------------------------------------------------------
@@ -134,35 +162,35 @@ FUNCTION: OpenNN.calculate_spearman_ranks(values: list[float]) -> list[float]
     Calculate the spearman ranks.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.logistic_correlation_vector_vector_spearman(values: list[float], values2: list[float]) -> dict
+FUNCTION: OpenNN.logistic_correlation_vector_vector_spearman(x: list[float], y: list[float]) -> dict[str, float | int]
     Logistic correlation vector vector spearman.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.correlation_spearman(matrix: list[list[float]], matrix2: list[list[float]]) -> dict
+FUNCTION: OpenNN.correlation_spearman(x: list[list[float]], y: list[list[float]]) -> dict[str, float | int]
     Correlation spearman.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.r_correlation_to_z_correlation(value: float) -> float
+FUNCTION: OpenNN.r_correlation_to_z_correlation(r: float) -> float
     R correlation to z correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.z_correlation_to_r_correlation(value: float) -> float
+FUNCTION: OpenNN.z_correlation_to_r_correlation(z: float) -> float
     Z correlation to r correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.confidence_interval_z_correlation(value: float, n: int) -> list[float]
+FUNCTION: OpenNN.confidence_interval_z_correlation(z: float, samples_number: int) -> list[float]
     Confidence interval z correlation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.autocorrelations(values: list[float], n?: int) -> list[float]
+FUNCTION: OpenNN.autocorrelations(values: list[float], maximum_lag?: int) -> list[float]
     Autocorrelations.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.cross_correlations(values: list[float], values2: list[float], n: int) -> list[float]
+FUNCTION: OpenNN.cross_correlations(x: list[float], y: list[float], maximum_lag: int) -> list[float]
     Cross correlations.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.get_correlation_values(data: list) -> list[list[float]]
+FUNCTION: OpenNN.get_correlation_values(correlations: list[list[dict[str, float | int]]]) -> list[list[float]]
     The correlation values.
 
 ----------------------------------------------------------------------------
@@ -170,87 +198,87 @@ FUNCTION: OpenNN.register_optimization_algorithms() -> None
     Register optimization algorithms.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.scale_mean_standard_deviation(matrix: list[list[float]], n: int, info: dict) -> None
+FUNCTION: OpenNN.scale_mean_standard_deviation(matrix: list[list[float]], column: int, descriptives: dict[str, str | float]) -> None
     Scale the mean standard deviation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.scale_standard_deviation(matrix: list[list[float]], n: int, info: dict) -> None
+FUNCTION: OpenNN.scale_standard_deviation(matrix: list[list[float]], column: int, descriptives: dict[str, str | float]) -> None
     Scale the standard deviation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.scale_minimum_maximum(matrix: list[list[float]], n: int, info: dict, value?: float, value2?: float) -> None
+FUNCTION: OpenNN.scale_minimum_maximum(matrix: list[list[float]], column: int, descriptives: dict[str, str | float], minimum?: float, maximum?: float) -> None
     Scale the minimum maximum.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.scale_logarithmic(matrix: list[list[float]], n: int) -> None
+FUNCTION: OpenNN.scale_logarithmic(matrix: list[list[float]], column: int) -> None
     Scale the logarithmic.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.scale_mean_standard_deviation_3d(data: list, n: int, info: dict) -> None
+FUNCTION: OpenNN.scale_mean_standard_deviation_3d(data: list[list[list[float]]], column: int, descriptives: dict[str, str | float]) -> None
     Scale the mean standard deviation 3d.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.scale_standard_deviation_3d(data: list, n: int, info: dict) -> None
+FUNCTION: OpenNN.scale_standard_deviation_3d(data: list[list[list[float]]], column: int, descriptives: dict[str, str | float]) -> None
     Scale the standard deviation 3d.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.scale_minimum_maximum_3d(data: list, n: int, info: dict, value: float, value2: float) -> None
+FUNCTION: OpenNN.scale_minimum_maximum_3d(data: list[list[list[float]]], column: int, descriptives: dict[str, str | float], minimum: float, maximum: float) -> None
     Scale the minimum maximum 3d.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.scale_logarithmic_3d(data: list, n: int) -> None
+FUNCTION: OpenNN.scale_logarithmic_3d(data: list[list[list[float]]], column: int) -> None
     Scale the logarithmic 3d.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.unscale_minimum_maximum(matrix: list[list[float]], n: int, info: dict, value?: float, value2?: float) -> None
+FUNCTION: OpenNN.unscale_minimum_maximum(matrix: list[list[float]], column: int, descriptives: dict[str, str | float], minimum?: float, maximum?: float) -> None
     Undo the scaling of the minimum maximum.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.unscale_mean_standard_deviation(matrix: list[list[float]], n: int, info: dict) -> None
+FUNCTION: OpenNN.unscale_mean_standard_deviation(matrix: list[list[float]], column: int, descriptives: dict[str, str | float]) -> None
     Undo the scaling of the mean standard deviation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.unscale_standard_deviation(matrix: list[list[float]], n: int, info: dict) -> None
+FUNCTION: OpenNN.unscale_standard_deviation(matrix: list[list[float]], column: int, descriptives: dict[str, str | float]) -> None
     Undo the scaling of the standard deviation.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.unscale_logarithmic(matrix: list[list[float]], n: int) -> None
+FUNCTION: OpenNN.unscale_logarithmic(matrix: list[list[float]], column: int) -> None
     Undo the scaling of the logarithmic.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.unscale_image_minimum_maximum(matrix: list[list[float]], n: int) -> None
+FUNCTION: OpenNN.unscale_image_minimum_maximum(matrix: list[list[float]], column: int) -> None
     Undo the scaling of the image minimum maximum.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.load_image(text: str) -> list
+FUNCTION: OpenNN.load_image(path: str) -> list[list[list[float]]]
     Load the image.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.resize_image(data: list, n: int, n2: int) -> list
+FUNCTION: OpenNN.resize_image(image: list[list[list[float]]], width: int, height: int) -> list[list[list[float]]]
     Resize image.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.reflect_image_x(data: list) -> None
+FUNCTION: OpenNN.reflect_image_x(image: list[list[list[float]]]) -> None
     Reflect image x.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.reflect_image_y(data: list) -> None
+FUNCTION: OpenNN.reflect_image_y(image: list[list[list[float]]]) -> None
     Reflect image y.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.rotate_image(data: list, data2: list, value: float) -> None
+FUNCTION: OpenNN.rotate_image(image: list[list[list[float]]], result: list[list[list[float]]], angle: float) -> None
     Rotate image.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.translate_image_x(data: list, data2: list, n: int) -> None
+FUNCTION: OpenNN.translate_image_x(image: list[list[list[float]]], result: list[list[list[float]]], shift: int) -> None
     Translate image x.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.translate_image_y(data: list, data2: list, n: int) -> None
+FUNCTION: OpenNN.translate_image_y(image: list[list[list[float]]], result: list[list[list[float]]], shift: int) -> None
     Translate image y.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.set_seed(n: int) -> None
+FUNCTION: OpenNN.set_seed(seed: int) -> None
     Set the seed.
 
 ----------------------------------------------------------------------------
@@ -258,39 +286,39 @@ FUNCTION: OpenNN.get_seed() -> int
     The seed.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.random_uniform(value?: float, value2?: float) -> float
+FUNCTION: OpenNN.random_uniform(minimum?: float, maximum?: float) -> float
     Random uniform.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.random_normal(value?: float, value2?: float) -> float
+FUNCTION: OpenNN.random_normal(mean?: float, standard_deviation?: float) -> float
     Random normal.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.random_integer(n: int, n2: int) -> int
+FUNCTION: OpenNN.random_integer(minimum: int, maximum: int) -> int
     Random integer.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.random_bool(value?: float) -> bool
+FUNCTION: OpenNN.random_bool(probability?: float) -> bool
     Random bool.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.set_random_uniform(values: list[float] | list[list[float]], value?: float, value2?: float) -> None
+FUNCTION: OpenNN.set_random_uniform(values: list[float] | list[list[float]], minimum?: float, maximum?: float) -> None
     Set the random uniform.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.set_random_integer(matrix: list[list[float]], n: int, n2: int) -> None
+FUNCTION: OpenNN.set_random_integer(matrix: list[list[float]], minimum: int, maximum: int) -> None
     Set the random integer.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.shuffle(v: list[bool]) -> None
+FUNCTION: OpenNN.shuffle(values: list[bool]) -> None
     Shuffle.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.shuffle_vector_blocks(indices: list[int], n?: int) -> None
+FUNCTION: OpenNN.shuffle_vector_blocks(values: list[int], block_size?: int) -> None
     Shuffle vector blocks.
 
 ----------------------------------------------------------------------------
-FUNCTION: OpenNN.get_random_element(indices: list[int]) -> int
+FUNCTION: OpenNN.get_random_element(values: list[int]) -> int
     The random element.
 
 ----------------------------------------------------------------------------
@@ -394,7 +422,7 @@ CLASS: OpenNN.Dataset
     A table of samples (rows) and variables (columns), with a role for each: a VariableRole (INPUT, TARGET, TIME, ...) for variables, a SampleRole (TRAINING, VALIDATION, TESTING, NONE) for samples. Read from a CSV file or filled with set_data. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Dataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) -> Dataset
+CONSTRUCTOR: OpenNN.Dataset(samples_number_or_path?: int | str, input_shape_or_separator?: list[int] | str, target_shape_or_has_header?: list[int] | bool, has_sample_ids?: bool, codification?: Codification) -> Dataset
     A new Dataset.
 
 
@@ -422,7 +450,7 @@ METHOD: Dataset.get_used_sample_indices() -> list[int]
     The used sample indices.
 
 
-METHOD: Dataset.get_sample_role(n: int) -> SampleRole
+METHOD: Dataset.get_sample_role(sample: int) -> SampleRole
     The sample role.
 
 
@@ -446,15 +474,15 @@ METHOD: Dataset.get_used_variables_number() -> int
     The used variables number.
 
 
-METHOD: Dataset.get_variables(variable_role?: VariableRole) -> list
+METHOD: Dataset.get_variables(variable_role?: VariableRole) -> list[dict[str, str | int | list[str]]]
     The variables.
 
 
-METHOD: Dataset.get_variable_index(text: str | int) -> int
+METHOD: Dataset.get_variable_index(variable: str | int) -> int
     The variable index.
 
 
-METHOD: Dataset.get_variable_indices(variable_role: VariableRole) -> list[int]
+METHOD: Dataset.get_variable_indices(selection: VariableRole) -> list[int]
     The variable indices.
 
 
@@ -486,7 +514,15 @@ METHOD: Dataset.get_feature_names(variable_role?: VariableRole) -> list[str]
     The feature names.
 
 
-METHOD: Dataset.get_feature_indices(n?: int | VariableRole) -> list[list[int]] | list[int]
+METHOD: Dataset.get_feature_indices() -> list[list[int]]
+    The feature indices.
+
+
+METHOD: Dataset.get_feature_indices(role: int) -> list[int]
+    The feature indices.
+
+
+METHOD: Dataset.get_feature_indices(role: VariableRole) -> list[int]
     The feature indices.
 
 
@@ -518,31 +554,31 @@ METHOD: Dataset.get_feature_data(variable_role: VariableRole) -> list[list[float
     The feature data.
 
 
-METHOD: Dataset.get_data_from_indices(indices: list[int], indices2: list[int]) -> list[list[float]]
+METHOD: Dataset.get_data_from_indices(samples: list[int], variables: list[int]) -> list[list[float]]
     The data from indices.
 
 
-METHOD: Dataset.get_sample_data(n: int, indices?: list[int]) -> list[float]
+METHOD: Dataset.get_sample_data(sample: int, variables?: list[int]) -> list[float]
     The sample data.
 
 
-METHOD: Dataset.get_sample_input_data(n: int) -> list[list[float]]
+METHOD: Dataset.get_sample_input_data(sample: int) -> list[list[float]]
     The sample input data.
 
 
-METHOD: Dataset.get_sample_target_data(n: int) -> list[list[float]]
+METHOD: Dataset.get_sample_target_data(sample: int) -> list[list[float]]
     The sample target data.
 
 
-METHOD: Dataset.get_variable_data(n: int | str, indices?: list[int]) -> list[list[float]]
+METHOD: Dataset.get_variable_data(variable: int | str, samples?: list[int]) -> list[list[float]]
     The variable data.
 
 
-METHOD: Dataset.get_sample_category(n: int, n2: int) -> str
+METHOD: Dataset.get_sample_category(sample: int, variable: int) -> str
     The sample category.
 
 
-METHOD: Dataset.get_sample(n: int) -> list[float]
+METHOD: Dataset.get_sample(sample: int) -> list[float]
     The sample.
 
 
@@ -626,7 +662,7 @@ METHOD: Dataset.get_target_shape() -> list[int]
     The target shape.
 
 
-METHOD: Dataset.set(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) -> None
+METHOD: Dataset.set(samples_number_or_path?: int | str, input_shape_or_separator?: list[int] | str, target_shape_or_has_header?: list[int] | bool, has_sample_ids?: bool, codification?: Codification) -> None
     Set.
 
 
@@ -634,15 +670,15 @@ METHOD: Dataset.set_default() -> None
     Set the default.
 
 
-METHOD: Dataset.set_sample_roles(sample_role: SampleRole | list[SampleRole] | list[int], sample_role2?: SampleRole) -> None
+METHOD: Dataset.set_sample_roles(sample_roles: SampleRole | list[SampleRole] | list[int], sample_role?: SampleRole) -> None
     Set the sample roles.
 
 
-METHOD: Dataset.set_sample_role(n: int, sample_role: SampleRole) -> None
+METHOD: Dataset.set_sample_role(sample: int, role: SampleRole) -> None
     Set the sample role.
 
 
-METHOD: Dataset.set_variables(data: list | VariableRole) -> None
+METHOD: Dataset.set_variables(variables: list[dict[str, str | int | list[str]]] | VariableRole) -> None
     Set the variables.
 
 
@@ -658,11 +694,11 @@ METHOD: Dataset.set_default_variable_roles_forecasting() -> None
     Set the default variable roles forecasting.
 
 
-METHOD: Dataset.set_variable_roles(arg: list[VariableRole] | VariableRole) -> None
+METHOD: Dataset.set_variable_roles(variable_roles: list[VariableRole] | VariableRole) -> None
     Set the variable roles.
 
 
-METHOD: Dataset.set_variable_indices(indices: list[int], indices2: list[int]) -> None
+METHOD: Dataset.set_variable_indices(inputs: list[int], targets: list[int]) -> None
     Set the variable indices.
 
 
@@ -670,27 +706,27 @@ METHOD: Dataset.set_input_variables_unused() -> None
     Set the input variables unused.
 
 
-METHOD: Dataset.set_variable_role(n: int | str, variable_role: VariableRole) -> None
+METHOD: Dataset.set_variable_role(variable: int | str, role: VariableRole) -> None
     Set the variable role.
 
 
-METHOD: Dataset.set_variable_type(n: int | str, variable_type: VariableType) -> None
+METHOD: Dataset.set_variable_type(variable: int | str, type: VariableType) -> None
     Set the variable type.
 
 
-METHOD: Dataset.set_variable_types(variable_type: VariableType) -> None
+METHOD: Dataset.set_variable_types(type: VariableType) -> None
     Set the variable types.
 
 
-METHOD: Dataset.set_variable_names(names: list[str]) -> None
+METHOD: Dataset.set_variable_names(variable_names: list[str]) -> None
     Set the variable names.
 
 
-METHOD: Dataset.set_variables_number(n: int) -> None
+METHOD: Dataset.set_variables_number(variables_number: int) -> None
     Set the variables number.
 
 
-METHOD: Dataset.set_variable_scalers(scaler: Scaler | list[Scaler]) -> None
+METHOD: Dataset.set_variable_scalers(variable_scalers: Scaler | list[Scaler]) -> None
     Set the variable scalers.
 
 
@@ -702,27 +738,27 @@ METHOD: Dataset.unuse_constant_variables() -> None
     Mark as unused: constant variables.
 
 
-METHOD: Dataset.set_feature_names(names: list[str]) -> None
+METHOD: Dataset.set_feature_names(feature_names: list[str]) -> None
     Set the feature names.
 
 
-METHOD: Dataset.set_shape(variable_role: VariableRole, indices: list[int]) -> None
+METHOD: Dataset.set_shape(role: VariableRole, shape: list[int]) -> None
     Set the shape.
 
 
-METHOD: Dataset.set_data(matrix: list[list[float]]) -> None
+METHOD: Dataset.set_data(data: list[list[float]]) -> None
     Replace all the data with a matrix (a list of rows).
 
 
-METHOD: Dataset.set_data_path(text: str) -> None
+METHOD: Dataset.set_data_path(path: str) -> None
     Set the data path.
 
 
-METHOD: Dataset.set_has_header(flag: bool) -> None
+METHOD: Dataset.set_has_header(has_header: bool) -> None
     Set the has header.
 
 
-METHOD: Dataset.set_has_ids(flag: bool) -> None
+METHOD: Dataset.set_has_ids(has_ids: bool) -> None
     Set the has ids.
 
 
@@ -730,11 +766,11 @@ METHOD: Dataset.set_separator(separator: Separator) -> None
     Set the separator.
 
 
-METHOD: Dataset.set_separator_string(text: str) -> None
+METHOD: Dataset.set_separator_string(separator_string: str) -> None
     Set the separator string.
 
 
-METHOD: Dataset.set_separator_name(separator: Separator) -> None
+METHOD: Dataset.set_separator_name(separator_name: Separator) -> None
     Set the separator name.
 
 
@@ -742,7 +778,7 @@ METHOD: Dataset.set_codification(codification: Codification) -> None
     Set the codification.
 
 
-METHOD: Dataset.set_missing_values_label(text: str) -> None
+METHOD: Dataset.set_missing_values_label(missing_values_label: str) -> None
     Set the missing values label.
 
 
@@ -750,15 +786,15 @@ METHOD: Dataset.set_missing_values_method(missing_values_method: MissingValuesMe
     Set the missing values method.
 
 
-METHOD: Dataset.set_gmt(n: int) -> None
+METHOD: Dataset.set_gmt(gmt: int) -> None
     Set the gmt.
 
 
-METHOD: Dataset.set_display(flag: bool) -> None
+METHOD: Dataset.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
-METHOD: Dataset.is_sample_used(n: int) -> bool
+METHOD: Dataset.is_sample_used(sample: int) -> bool
     True when it is sample used.
 
 
@@ -794,35 +830,35 @@ METHOD: Dataset.split_samples_random(training_ratio?: float, selection_ratio?: f
     Give the samples the roles Training, Validation and Testing at random, in these proportions.
 
 
-METHOD: Dataset.unuse_uncorrelated_variables(value?: float) -> list[str]
+METHOD: Dataset.unuse_uncorrelated_variables(minimum_correlation?: float) -> list[str]
     Mark as unused: uncorrelated variables.
 
 
-METHOD: Dataset.unuse_collinear_variables(value?: float) -> list[str]
+METHOD: Dataset.unuse_collinear_variables(maximum_correlation?: float) -> list[str]
     Mark as unused: collinear variables.
 
 
-METHOD: Dataset.set_data_constant(value: float) -> None
+METHOD: Dataset.set_data_constant(data_constant: float) -> None
     Set the data constant.
 
 
-METHOD: Dataset.calculate_feature_descriptives(variable_role?: VariableRole) -> list
+METHOD: Dataset.calculate_feature_descriptives(variable_role?: VariableRole) -> list[dict[str, str | float]]
     Calculate the feature descriptives.
 
 
-METHOD: Dataset.calculate_variable_descriptives_positive_samples() -> list
+METHOD: Dataset.calculate_variable_descriptives_positive_samples() -> list[dict[str, str | float]]
     Calculate the variable descriptives positive samples.
 
 
-METHOD: Dataset.calculate_variable_descriptives_negative_samples() -> list
+METHOD: Dataset.calculate_variable_descriptives_negative_samples() -> list[dict[str, str | float]]
     Calculate the variable descriptives negative samples.
 
 
-METHOD: Dataset.calculate_variable_descriptives_categories(n: int) -> list
+METHOD: Dataset.calculate_variable_descriptives_categories(variable: int) -> list[dict[str, str | float]]
     Calculate the variable descriptives categories.
 
 
-METHOD: Dataset.calculate_testing_target_variable_descriptives() -> list
+METHOD: Dataset.calculate_testing_target_variable_descriptives() -> list[dict[str, str | float]]
     Calculate the testing target variable descriptives.
 
 
@@ -830,27 +866,27 @@ METHOD: Dataset.calculate_means(sample_role: SampleRole, variable_role: Variable
     Calculate the means.
 
 
-METHOD: Dataset.calculate_used_negatives(n: int) -> int
+METHOD: Dataset.calculate_used_negatives(target: int) -> int
     Calculate the used negatives.
 
 
-METHOD: Dataset.calculate_negatives(n: int, sample_role: SampleRole) -> int
+METHOD: Dataset.calculate_negatives(target: int, sample_role: SampleRole) -> int
     Calculate the negatives.
 
 
-METHOD: Dataset.calculate_variable_distributions(n?: int) -> list
+METHOD: Dataset.calculate_variable_distributions(bins?: int) -> list[dict[str, list[float]]]
     Calculate the variable distributions.
 
 
-METHOD: Dataset.calculate_variables_box_plots() -> list
+METHOD: Dataset.calculate_variables_box_plots() -> list[dict[str, float]]
     Calculate the variables box plots.
 
 
-METHOD: Dataset.calculate_input_variable_pearson_correlations() -> list
+METHOD: Dataset.calculate_input_variable_pearson_correlations() -> list[list[dict[str, float | int]]]
     Calculate the input variable pearson correlations.
 
 
-METHOD: Dataset.calculate_input_variable_spearman_correlations() -> list
+METHOD: Dataset.calculate_input_variable_spearman_correlations() -> list[list[dict[str, float | int]]]
     Calculate the input variable spearman correlations.
 
 
@@ -862,11 +898,11 @@ METHOD: Dataset.print_top_inputs_correlations() -> None
     Print the top inputs correlations on the console.
 
 
-METHOD: Dataset.calculate_input_target_variable_pearson_correlations() -> list
+METHOD: Dataset.calculate_input_target_variable_pearson_correlations() -> list[list[dict[str, float | int]]]
     Calculate the input target variable pearson correlations.
 
 
-METHOD: Dataset.calculate_input_target_variable_spearman_correlations() -> list
+METHOD: Dataset.calculate_input_target_variable_spearman_correlations() -> list[list[dict[str, float | int]]]
     Calculate the input target variable spearman correlations.
 
 
@@ -882,7 +918,7 @@ METHOD: Dataset.print_top_input_target_variables_correlations() -> None
     Print the top input target variables correlations on the console.
 
 
-METHOD: Dataset.filter_data(values: list[float], values2: list[float]) -> list[int]
+METHOD: Dataset.filter_data(minimums: list[float], maximums: list[float]) -> list[int]
     Filter data.
 
 
@@ -890,15 +926,15 @@ METHOD: Dataset.set_default_variable_scalers() -> None
     Set the default variable scalers.
 
 
-METHOD: Dataset.scale_data() -> list
+METHOD: Dataset.scale_data() -> list[dict[str, str | float]]
     Scale the data.
 
 
-METHOD: Dataset.scale_features(variable_role: VariableRole) -> list
+METHOD: Dataset.scale_features(variable_role: VariableRole) -> list[dict[str, str | float]]
     Scale the features.
 
 
-METHOD: Dataset.unscale_features(variable_role: VariableRole, data: list) -> None
+METHOD: Dataset.unscale_features(role: VariableRole, descriptives: list[dict[str, str | float]]) -> None
     Undo the scaling of the features.
 
 
@@ -906,15 +942,15 @@ METHOD: Dataset.calculate_target_distribution() -> list[int]
     Calculate the target distribution.
 
 
-METHOD: Dataset.calculate_tukey_outliers(value?: float) -> list[list[int]]
+METHOD: Dataset.calculate_tukey_outliers(cleaning_parameter?: float) -> list[list[int]]
     Calculate the Tukey outliers.
 
 
-METHOD: Dataset.replace_tukey_outliers_with_nan(value?: float) -> list[list[int]]
+METHOD: Dataset.replace_tukey_outliers_with_nan(cleaning_parameter?: float) -> list[list[int]]
     Replace Tukey outliers with NaN.
 
 
-METHOD: Dataset.unuse_tukey_outliers(value?: float) -> None
+METHOD: Dataset.unuse_tukey_outliers(cleaning_parameter?: float) -> None
     Mark as unused: Tukey outliers.
 
 
@@ -938,11 +974,11 @@ METHOD: Dataset.print() -> None
     Print.
 
 
-METHOD: Dataset.save(text: str) -> None
+METHOD: Dataset.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: Dataset.load(text: str) -> None
+METHOD: Dataset.load(path: str) -> None
     Load from an XML file.
 
 
@@ -966,7 +1002,7 @@ METHOD: Dataset.save_data() -> None
     Save the data.
 
 
-METHOD: Dataset.save_data_binary(text: str) -> None
+METHOD: Dataset.save_data_binary(path: str) -> None
     Save the data binary.
 
 
@@ -982,7 +1018,7 @@ METHOD: Dataset.has_nan() -> bool
     True when it has nan.
 
 
-METHOD: Dataset.has_nan_row(n: int) -> bool
+METHOD: Dataset.has_nan_row(row: int) -> bool
     True when it has nan row.
 
 
@@ -1046,7 +1082,7 @@ CLASS: OpenNN.ImageDataset
     A Dataset of images: one folder per class, read from BMP files. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.ImageDataset(n?: int | str, indices?: list[int], indices2?: list[int]) -> ImageDataset
+CONSTRUCTOR: OpenNN.ImageDataset(samples_number_or_path?: int | str, input_shape?: list[int], target_shape?: list[int]) -> ImageDataset
     A new ImageDataset.
 
 
@@ -1110,67 +1146,67 @@ METHOD: ImageDataset.set_data_random() -> None
     Set the data random.
 
 
-METHOD: ImageDataset.set_channels_number(n: int) -> None
+METHOD: ImageDataset.set_channels_number(channels_number: int) -> None
     Set the channels number.
 
 
-METHOD: ImageDataset.set_image_width(n: int) -> None
+METHOD: ImageDataset.set_image_width(image_width: int) -> None
     Set the image width.
 
 
-METHOD: ImageDataset.set_image_height(n: int) -> None
+METHOD: ImageDataset.set_image_height(image_height: int) -> None
     Set the image height.
 
 
-METHOD: ImageDataset.set_image_padding(n: int) -> None
+METHOD: ImageDataset.set_image_padding(image_padding: int) -> None
     Set the image padding.
 
 
-METHOD: ImageDataset.set_augmentation(flag: bool) -> None
+METHOD: ImageDataset.set_augmentation(augmentation: bool) -> None
     Set the augmentation.
 
 
-METHOD: ImageDataset.set_random_reflection_axis_x(flag: bool) -> None
+METHOD: ImageDataset.set_random_reflection_axis_x(random_reflection_axis_x: bool) -> None
     Set the random reflection axis x.
 
 
-METHOD: ImageDataset.set_random_reflection_axis_y(flag: bool) -> None
+METHOD: ImageDataset.set_random_reflection_axis_y(random_reflection_axis_y: bool) -> None
     Set the random reflection axis y.
 
 
-METHOD: ImageDataset.set_random_rotation_minimum(value: float) -> None
+METHOD: ImageDataset.set_random_rotation_minimum(random_rotation_minimum: float) -> None
     Set the random rotation minimum.
 
 
-METHOD: ImageDataset.set_random_rotation_maximum(value: float) -> None
+METHOD: ImageDataset.set_random_rotation_maximum(random_rotation_maximum: float) -> None
     Set the random rotation maximum.
 
 
-METHOD: ImageDataset.set_random_horizontal_translation_minimum(value: float) -> None
+METHOD: ImageDataset.set_random_horizontal_translation_minimum(random_horizontal_translation_minimum: float) -> None
     Set the random horizontal translation minimum.
 
 
-METHOD: ImageDataset.set_random_horizontal_translation_maximum(value: float) -> None
+METHOD: ImageDataset.set_random_horizontal_translation_maximum(random_horizontal_translation_maximum: float) -> None
     Set the random horizontal translation maximum.
 
 
-METHOD: ImageDataset.set_random_vertical_translation_minimum(value: float) -> None
+METHOD: ImageDataset.set_random_vertical_translation_minimum(random_vertical_translation_minimum: float) -> None
     Set the random vertical translation minimum.
 
 
-METHOD: ImageDataset.set_random_vertical_translation_maximum(value: float) -> None
+METHOD: ImageDataset.set_random_vertical_translation_maximum(random_vertical_translation_maximum: float) -> None
     Set the random vertical translation maximum.
 
 
-METHOD: ImageDataset.scale_features(variable_role: VariableRole) -> list
+METHOD: ImageDataset.scale_features(variable_role: VariableRole) -> list[dict[str, str | float]]
     Scale the features.
 
 
-METHOD: ImageDataset.unscale_features(variable_role: VariableRole) -> None
+METHOD: ImageDataset.unscale_features(role: VariableRole) -> None
     Undo the scaling of the features.
 
 
-METHOD: ImageDataset.read_bmp(new_input_shape?: list[int]) -> None
+METHOD: ImageDataset.read_bmp(input_shape?: list[int]) -> None
     Read bmp.
 
 
@@ -1186,7 +1222,7 @@ CLASS: OpenNN.LanguageDataset
     A Dataset of text: sequences of words with input and target vocabularies. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.LanguageDataset(text?: str | int, n?: int, n2?: int) -> LanguageDataset
+CONSTRUCTOR: OpenNN.LanguageDataset(path_or_samples_number?: str | int, input_sequence_length?: int, input_vocabulary_size?: int) -> LanguageDataset
     A new LanguageDataset.
 
 
@@ -1214,15 +1250,15 @@ METHOD: LanguageDataset.get_maximum_target_sequence_length() -> int
     The maximum target sequence length.
 
 
-METHOD: LanguageDataset.set_input_vocabulary(names: list[str]) -> None
+METHOD: LanguageDataset.set_input_vocabulary(input_vocabulary: list[str]) -> None
     Set the input vocabulary.
 
 
-METHOD: LanguageDataset.set_target_vocabulary(names: list[str]) -> None
+METHOD: LanguageDataset.set_target_vocabulary(target_vocabulary: list[str]) -> None
     Set the target vocabulary.
 
 
-METHOD: LanguageDataset.set_classification_target(flag: bool) -> None
+METHOD: LanguageDataset.set_classification_target(classification_target: bool) -> None
     Set the classification target.
 
 
@@ -1230,19 +1266,19 @@ METHOD: LanguageDataset.read_csv() -> None
     Read csv.
 
 
-METHOD: LanguageDataset.create_vocabulary(arg: list[list[str]], names: list[str]) -> None
+METHOD: LanguageDataset.create_vocabulary(documents: list[list[str]], vocabulary: list[str]) -> None
     Create vocabulary.
 
 
-METHOD: LanguageDataset.encode_input(arg: list[list[str]]) -> None
+METHOD: LanguageDataset.encode_input(documents: list[list[str]]) -> None
     Encode input.
 
 
-METHOD: LanguageDataset.encode_decoder_target_sequence_to_sequence(arg: list[list[str]]) -> None
+METHOD: LanguageDataset.encode_decoder_target_sequence_to_sequence(documents: list[list[str]]) -> None
     Encode decoder target sequence to sequence.
 
 
-METHOD: LanguageDataset.encode_target_classification(arg: list[list[str]]) -> None
+METHOD: LanguageDataset.encode_target_classification(documents: list[list[str]]) -> None
     Encode target classification.
 
 
@@ -1254,7 +1290,7 @@ CLASS: OpenNN.TimeSeriesDataset
     A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.TimeSeriesDataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) -> TimeSeriesDataset
+CONSTRUCTOR: OpenNN.TimeSeriesDataset(samples_number_or_path?: int | str, input_shape_or_separator?: list[int] | str, target_shape_or_has_header?: list[int] | bool, has_sample_ids?: bool, codification?: Codification) -> TimeSeriesDataset
     A new TimeSeriesDataset.
 
 
@@ -1274,23 +1310,23 @@ METHOD: TimeSeriesDataset.get_multi_target() -> bool
     The multi target.
 
 
-METHOD: TimeSeriesDataset.get_data(sample_role: SampleRole, feature_role: VariableRole) -> list
+METHOD: TimeSeriesDataset.get_data(sample_role: SampleRole, feature_role: VariableRole) -> list[list[list[float]]]
     The data.
 
 
-METHOD: TimeSeriesDataset.set_past_time_steps(n: int) -> None
+METHOD: TimeSeriesDataset.set_past_time_steps(past_time_steps: int) -> None
     Set the past time steps.
 
 
-METHOD: TimeSeriesDataset.set_future_time_steps(n: int) -> None
+METHOD: TimeSeriesDataset.set_future_time_steps(future_time_steps: int) -> None
     Set the future time steps.
 
 
-METHOD: TimeSeriesDataset.set_time_variable_index(n: int) -> None
+METHOD: TimeSeriesDataset.set_time_variable_index(time_variable_index: int) -> None
     Set the time variable index.
 
 
-METHOD: TimeSeriesDataset.set_multi_target(flag: bool) -> None
+METHOD: TimeSeriesDataset.set_multi_target(multi_target: bool) -> None
     Set the multi target.
 
 
@@ -1302,15 +1338,15 @@ METHOD: TimeSeriesDataset.mark_invalid_samples() -> None
     Mark invalid samples.
 
 
-METHOD: TimeSeriesDataset.calculate_autocorrelations(n?: int) -> list[list[float]]
+METHOD: TimeSeriesDataset.calculate_autocorrelations(maximum_lag?: int) -> list[list[float]]
     Calculate the autocorrelations.
 
 
-METHOD: TimeSeriesDataset.calculate_cross_correlations(n?: int) -> list
+METHOD: TimeSeriesDataset.calculate_cross_correlations(maximum_lag?: int) -> list[list[list[float]]]
     Calculate the cross correlations.
 
 
-METHOD: TimeSeriesDataset.calculate_cross_correlations_spearman(n?: int) -> list
+METHOD: TimeSeriesDataset.calculate_cross_correlations_spearman(maximum_lag?: int) -> list[list[list[float]]]
     Calculate the cross correlations spearman.
 
 
@@ -1334,7 +1370,7 @@ CLASS: OpenNN.NeuralNetwork
     A network of layers. Build it with add_layer, or use one of the ready-made networks (ApproximationNetwork, ClassificationNetwork, ...). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.NeuralNetwork(text?: str) -> NeuralNetwork
+CONSTRUCTOR: OpenNN.NeuralNetwork(path?: str) -> NeuralNetwork
     A new NeuralNetwork.
 
 
@@ -1346,7 +1382,7 @@ METHOD: NeuralNetwork.closed() -> bool
     True once the resource was released.
 
 
-METHOD: NeuralNetwork.add_layer(layer: Layer, indices?: list[int]) -> None
+METHOD: NeuralNetwork.add_layer(layer: Layer, input_layers?: list[int]) -> None
     Add a layer at the end; with a list of layer indices, the new layer takes its inputs from those layers. The layer then belongs to this network.
 
 
@@ -1354,11 +1390,11 @@ METHOD: NeuralNetwork.compile() -> None
     Compile.
 
 
-METHOD: NeuralNetwork.validate_name(text: str) -> bool
+METHOD: NeuralNetwork.validate_name(name: str) -> bool
     Validate name.
 
 
-METHOD: NeuralNetwork.has(text: str) -> bool
+METHOD: NeuralNetwork.has(name: str) -> bool
     Has.
 
 
@@ -1370,7 +1406,7 @@ METHOD: NeuralNetwork.get_parameters() -> list[float]
     The parameters.
 
 
-METHOD: NeuralNetwork.get_input_variables() -> list
+METHOD: NeuralNetwork.get_input_variables() -> list[dict[str, str | int | list[str]]]
     The input variables.
 
 
@@ -1378,7 +1414,7 @@ METHOD: NeuralNetwork.get_input_feature_names() -> list[str]
     The input feature names.
 
 
-METHOD: NeuralNetwork.get_output_variables() -> list
+METHOD: NeuralNetwork.get_output_variables() -> list[dict[str, str | int | list[str]]]
     The output variables.
 
 
@@ -1390,11 +1426,11 @@ METHOD: NeuralNetwork.get_layers() -> list[Layer]
     The layers.
 
 
-METHOD: NeuralNetwork.get_layer(n: int | str) -> Layer
+METHOD: NeuralNetwork.get_layer(layer: int | str) -> Layer
     The layer.
 
 
-METHOD: NeuralNetwork.get_layer_index(text: str) -> int
+METHOD: NeuralNetwork.get_layer_index(name: str) -> int
     The layer index.
 
 
@@ -1406,11 +1442,11 @@ METHOD: NeuralNetwork.get_layer_output_indices() -> list[list[int]]
     The layer output indices.
 
 
-METHOD: NeuralNetwork.find_input_index(indices: list[int], n: int) -> int
+METHOD: NeuralNetwork.find_input_index(input_layers: list[int], layer: int) -> int
     Find input index.
 
 
-METHOD: NeuralNetwork.get_first(text: str) -> Layer
+METHOD: NeuralNetwork.get_first(name: str) -> Layer
     The first.
 
 
@@ -1418,35 +1454,35 @@ METHOD: NeuralNetwork.get_display() -> bool
     The display.
 
 
-METHOD: NeuralNetwork.set(text: str) -> None
+METHOD: NeuralNetwork.set(path: str) -> None
     Set.
 
 
-METHOD: NeuralNetwork.set_layers_number(n: int) -> None
+METHOD: NeuralNetwork.set_layers_number(layers_number: int) -> None
     Set the layers number.
 
 
-METHOD: NeuralNetwork.set_layer_input_indices(arg: list[list[int]] | int | str, indices?: list[int] | list[str] | str) -> None
+METHOD: NeuralNetwork.set_layer_input_indices(layer: list[list[int]] | int | str, input_layers?: list[int] | list[str] | str) -> None
     Set the layer input indices.
 
 
-METHOD: NeuralNetwork.set_input_variables(data: list) -> None
+METHOD: NeuralNetwork.set_input_variables(variables: list[dict[str, str | int | list[str]]]) -> None
     Set the input variables.
 
 
-METHOD: NeuralNetwork.set_output_variables(data: list) -> None
+METHOD: NeuralNetwork.set_output_variables(variables: list[dict[str, str | int | list[str]]]) -> None
     Set the output variables.
 
 
-METHOD: NeuralNetwork.set_input_names(names: list[str]) -> None
+METHOD: NeuralNetwork.set_input_names(input_names: list[str]) -> None
     Set the input names.
 
 
-METHOD: NeuralNetwork.set_output_names(names: list[str]) -> None
+METHOD: NeuralNetwork.set_output_names(output_names: list[str]) -> None
     Set the output names.
 
 
-METHOD: NeuralNetwork.set_input_shape(indices: list[int]) -> None
+METHOD: NeuralNetwork.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
@@ -1454,11 +1490,11 @@ METHOD: NeuralNetwork.set_default() -> None
     Set the default.
 
 
-METHOD: NeuralNetwork.set_display(flag: bool) -> None
+METHOD: NeuralNetwork.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
-METHOD: NeuralNetwork.get_layers_number(text?: str) -> int
+METHOD: NeuralNetwork.get_layers_number(type?: str) -> int
     The layers number.
 
 
@@ -1494,7 +1530,7 @@ METHOD: NeuralNetwork.get_layer_parameter_numbers() -> list[int]
     The layer parameter numbers.
 
 
-METHOD: NeuralNetwork.set_parameters(values: list[float]) -> None
+METHOD: NeuralNetwork.set_parameters(parameters: list[float]) -> None
     Set the parameters.
 
 
@@ -1506,31 +1542,43 @@ METHOD: NeuralNetwork.set_parameters_glorot() -> None
     Set the parameters glorot.
 
 
-METHOD: NeuralNetwork.calculate_outputs(data: list | list[list[float]], data2?: list) -> list | list[list[float]]
+METHOD: NeuralNetwork.calculate_outputs(inputs: list[list[list[float]]], tensor: list[list[list[float]]]) -> list[list[list[float]]]
     The outputs for a list of input samples; each sample has the network's input shape.
 
 
-METHOD: NeuralNetwork.calculate_directional_inputs(n: int, values: list[float], value: float, value2: float, n2?: int) -> list[list[float]]
+METHOD: NeuralNetwork.calculate_outputs(inputs: list[list[float]]) -> list[list[float]]
+    The outputs for a list of input samples; each sample has the network's input shape.
+
+
+METHOD: NeuralNetwork.calculate_outputs(inputs: list[list[list[float]]]) -> list[list[float]]
+    The outputs for a list of input samples; each sample has the network's input shape.
+
+
+METHOD: NeuralNetwork.calculate_outputs(inputs: list[list[list[list[float]]]]) -> list[list[float]]
+    The outputs for a list of input samples; each sample has the network's input shape.
+
+
+METHOD: NeuralNetwork.calculate_directional_inputs(input_index: int, direction: list[float], minimum: float, maximum: float, points_number?: int) -> list[list[float]]
     Calculate the directional inputs.
 
 
-METHOD: NeuralNetwork.calculate_image_output(text: str) -> int
+METHOD: NeuralNetwork.calculate_image_output(path: str) -> int
     Calculate the image output.
 
 
-METHOD: NeuralNetwork.calculate_text_outputs(names: list[str]) -> list[list[float]]
+METHOD: NeuralNetwork.calculate_text_outputs(texts: list[str]) -> list[list[float]]
     Calculate the text outputs.
 
 
-METHOD: NeuralNetwork.get_dense2d_layers_information() -> list
+METHOD: NeuralNetwork.get_dense2d_layers_information() -> list[list[str]]
     The dense2d layers information.
 
 
-METHOD: NeuralNetwork.get_convolutional_layers_information() -> list
+METHOD: NeuralNetwork.get_convolutional_layers_information() -> list[list[str]]
     The convolutional layers information.
 
 
-METHOD: NeuralNetwork.get_pooling_layers_information() -> list
+METHOD: NeuralNetwork.get_pooling_layers_information() -> list[list[str]]
     The pooling layers information.
 
 
@@ -1538,23 +1586,23 @@ METHOD: NeuralNetwork.print() -> None
     Print.
 
 
-METHOD: NeuralNetwork.save(text: str) -> None
+METHOD: NeuralNetwork.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: NeuralNetwork.save_parameters(text: str) -> None
+METHOD: NeuralNetwork.save_parameters(path: str) -> None
     Save the parameters.
 
 
-METHOD: NeuralNetwork.save_parameters_binary(text: str) -> None
+METHOD: NeuralNetwork.save_parameters_binary(path: str) -> None
     Save the parameters binary.
 
 
-METHOD: NeuralNetwork.load(text: str) -> None
+METHOD: NeuralNetwork.load(path: str) -> None
     Load from an XML file.
 
 
-METHOD: NeuralNetwork.load_parameters_binary(text: str) -> None
+METHOD: NeuralNetwork.load_parameters_binary(path: str) -> None
     Load the parameters binary.
 
 
@@ -1566,7 +1614,7 @@ METHOD: NeuralNetwork.get_names_string() -> list[str]
     The names string.
 
 
-METHOD: NeuralNetwork.save_outputs(matrix: list[list[float]] | list, text: str) -> None
+METHOD: NeuralNetwork.save_outputs(outputs: list[list[float]] | list[list[list[float]]], path: str) -> None
     Save the outputs.
 
 
@@ -1646,11 +1694,11 @@ CLASS: OpenNN.Transformer
     An encoder-decoder transformer for sequence to sequence tasks such as translation. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Transformer(n?: int, n2?: int, n3?: int, n4?: int, n5?: int, n6?: int, n7?: int, n8?: int) -> Transformer
+CONSTRUCTOR: OpenNN.Transformer(input_sequence_length?: int, decoder_sequence_length?: int, input_vocabulary_size?: int, output_vocabulary_size?: int, embedding_dimension?: int, heads_number?: int, feed_forward_dimension?: int, layers_number?: int) -> Transformer
     A new Transformer.
 
 
-METHOD: Transformer.set(n?: int, n2?: int, n3?: int, n4?: int, n5?: int, n6?: int, n7?: int, n8?: int) -> None
+METHOD: Transformer.set(input_sequence_length?: int, decoder_sequence_length?: int, input_vocabulary_size?: int, output_vocabulary_size?: int, embedding_dimension?: int, heads_number?: int, feed_forward_dimension?: int, layers_number?: int) -> None
     Set.
 
 
@@ -1670,19 +1718,19 @@ METHOD: Transformer.get_heads_number() -> int
     The heads number.
 
 
-METHOD: Transformer.set_dropout_rate(value: float) -> None
+METHOD: Transformer.set_dropout_rate(dropout_rate: float) -> None
     Set the dropout rate.
 
 
-METHOD: Transformer.set_input_vocabulary(names: list[str]) -> None
+METHOD: Transformer.set_input_vocabulary(input_vocabulary: list[str]) -> None
     Set the input vocabulary.
 
 
-METHOD: Transformer.set_output_vocabulary(names: list[str]) -> None
+METHOD: Transformer.set_output_vocabulary(output_vocabulary: list[str]) -> None
     Set the output vocabulary.
 
 
-METHOD: Transformer.calculate_outputs(text: str) -> str
+METHOD: Transformer.calculate_outputs(inputs: str) -> str
     Calculate the outputs.
 
 ----------------------------------------------------------------------------
@@ -1710,19 +1758,19 @@ METHOD: Layer.get_name() -> str
     The name.
 
 
-METHOD: Layer.set_input_shape(indices: list[int]) -> None
+METHOD: Layer.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Layer.set_output_shape(indices: list[int]) -> None
+METHOD: Layer.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Layer.set_label(text: str) -> None
+METHOD: Layer.set_label(label: str) -> None
     Set the label.
 
 
-METHOD: Layer.set_display(flag: bool) -> None
+METHOD: Layer.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
@@ -1754,7 +1802,7 @@ METHOD: Layer.get_outputs_number() -> int
     The outputs number.
 
 
-METHOD: Layer.get_expression(names?: list[str], names2?: list[str]) -> str
+METHOD: Layer.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 
@@ -1782,7 +1830,7 @@ CLASS: OpenNN.Addition3d
     An OpenNN opennn::Addition<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Addition3d(new_input_shape?: list[int], new_name?: str) -> Addition3d
+CONSTRUCTOR: OpenNN.Addition3d(input_shape?: list[int], name?: str) -> Addition3d
     A new Addition3d.
 
 
@@ -1794,7 +1842,7 @@ METHOD: Addition3d.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Addition3d.set(new_input_shape: list[int], new_label: str) -> None
+METHOD: Addition3d.set(input_shape: list[int], label: str) -> None
     Set.
 
 ----------------------------------------------------------------------------
@@ -1802,7 +1850,7 @@ CLASS: OpenNN.Addition4d
     An OpenNN opennn::Addition<4>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Addition4d(new_input_shape?: list[int], new_name?: str) -> Addition4d
+CONSTRUCTOR: OpenNN.Addition4d(input_shape?: list[int], name?: str) -> Addition4d
     A new Addition4d.
 
 
@@ -1814,7 +1862,7 @@ METHOD: Addition4d.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Addition4d.set(new_input_shape: list[int], new_label: str) -> None
+METHOD: Addition4d.set(input_shape: list[int], label: str) -> None
     Set.
 
 ----------------------------------------------------------------------------
@@ -1822,7 +1870,7 @@ CLASS: OpenNN.Bounding
     An OpenNN opennn::Bounding. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Bounding(indices?: list[int], text?: str) -> Bounding
+CONSTRUCTOR: OpenNN.Bounding(input_shape?: list[int], label?: str) -> Bounding
     A new Bounding.
 
 
@@ -1846,7 +1894,7 @@ METHOD: Bounding.get_lower_bounds() -> list[float]
     The lower bounds.
 
 
-METHOD: Bounding.get_lower_bound(n: int) -> float
+METHOD: Bounding.get_lower_bound(index: int) -> float
     The lower bound.
 
 
@@ -1854,19 +1902,19 @@ METHOD: Bounding.get_upper_bounds() -> list[float]
     The upper bounds.
 
 
-METHOD: Bounding.get_upper_bound(n: int) -> float
+METHOD: Bounding.get_upper_bound(index: int) -> float
     The upper bound.
 
 
-METHOD: Bounding.set(indices?: list[int], text?: str) -> None
+METHOD: Bounding.set(input_shape?: list[int], label?: str) -> None
     Set.
 
 
-METHOD: Bounding.set_input_shape(indices: list[int]) -> None
+METHOD: Bounding.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Bounding.set_output_shape(indices: list[int]) -> None
+METHOD: Bounding.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
@@ -1874,23 +1922,23 @@ METHOD: Bounding.set_bounding_method(bounding_method: BoundingMethod) -> None
     Set the bounding method.
 
 
-METHOD: Bounding.set_lower_bounds(values: list[float]) -> None
+METHOD: Bounding.set_lower_bounds(lower_bounds: list[float]) -> None
     Set the lower bounds.
 
 
-METHOD: Bounding.set_lower_bound(n: int, value: float) -> None
+METHOD: Bounding.set_lower_bound(index: int, value: float) -> None
     Set the lower bound.
 
 
-METHOD: Bounding.set_upper_bounds(values: list[float]) -> None
+METHOD: Bounding.set_upper_bounds(upper_bounds: list[float]) -> None
     Set the upper bounds.
 
 
-METHOD: Bounding.set_upper_bound(n: int, value: float) -> None
+METHOD: Bounding.set_upper_bound(index: int, value: float) -> None
     Set the upper bound.
 
 
-METHOD: Bounding.get_expression(names?: list[str], names2?: list[str]) -> str
+METHOD: Bounding.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 
@@ -1902,7 +1950,7 @@ CLASS: OpenNN.Convolutional
     An OpenNN opennn::Convolutional. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Convolutional(indices?: list[int], indices2?: list[int], activation_function?: ActivationFunction, indices3?: list[int], convolution_type?: ConvolutionType, flag?: bool, text?: str) -> Convolutional
+CONSTRUCTOR: OpenNN.Convolutional(input_shape?: list[int], kernel_shape?: list[int], activation_function?: ActivationFunction, stride_shape?: list[int], convolution_type?: ConvolutionType, batch_normalization?: bool, label?: str) -> Convolutional
     A new Convolutional.
 
 
@@ -1922,11 +1970,11 @@ METHOD: Convolutional.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Convolutional.get_padding() -> list
+METHOD: Convolutional.get_padding() -> list[int]
     The padding.
 
 
-METHOD: Convolutional.get_paddings() -> list
+METHOD: Convolutional.get_paddings() -> list[list[int]]
     The paddings.
 
 
@@ -1986,7 +2034,7 @@ METHOD: Convolutional.get_input_width() -> int
     The input width.
 
 
-METHOD: Convolutional.set(indices?: list[int], indices2?: list[int], activation_function?: ActivationFunction, indices3?: list[int], convolution_type?: ConvolutionType, flag?: bool, text?: str) -> None
+METHOD: Convolutional.set(input_shape?: list[int], kernel_shape?: list[int], activation_function?: ActivationFunction, stride_shape?: list[int], convolution_type?: ConvolutionType, batch_normalization?: bool, label?: str) -> None
     Set.
 
 
@@ -1994,7 +2042,7 @@ METHOD: Convolutional.set_activation_function(activation_function: ActivationFun
     Set the activation function.
 
 
-METHOD: Convolutional.set_batch_normalization(flag: bool) -> None
+METHOD: Convolutional.set_batch_normalization(batch_normalization: bool) -> None
     Set the batch normalization.
 
 
@@ -2002,15 +2050,15 @@ METHOD: Convolutional.set_convolution_type(convolution_type: ConvolutionType) ->
     Set the convolution type.
 
 
-METHOD: Convolutional.set_row_stride(n: int) -> None
+METHOD: Convolutional.set_row_stride(row_stride: int) -> None
     Set the row stride.
 
 
-METHOD: Convolutional.set_column_stride(n: int) -> None
+METHOD: Convolutional.set_column_stride(column_stride: int) -> None
     Set the column stride.
 
 
-METHOD: Convolutional.set_input_shape(indices: list[int]) -> None
+METHOD: Convolutional.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
@@ -2030,7 +2078,7 @@ CLASS: OpenNN.Dense2d
     An OpenNN opennn::Dense<2>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Dense2d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: ActivationFunction | int, new_batch_normalization?: bool | ActivationFunction, new_label?: str) -> Dense2d
+CONSTRUCTOR: OpenNN.Dense2d(input_shape?: list[int] | int, output_shape?: list[int] | int, activation_function?: ActivationFunction | int, batch_normalization?: bool | ActivationFunction, label?: str) -> Dense2d
     A new Dense2d.
 
 
@@ -2078,7 +2126,7 @@ METHOD: Dense2d.get_activation_function() -> ActivationFunction
     The activation function.
 
 
-METHOD: Dense2d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: ActivationFunction, new_batch_normalization?: bool, new_label?: str) -> None
+METHOD: Dense2d.set(input_shape?: list[int], output_shape?: list[int], activation_function?: ActivationFunction, batch_normalization?: bool, label?: str) -> None
     Set.
 
 
@@ -2090,27 +2138,27 @@ METHOD: Dense2d.set_parameters_random() -> None
     Set the parameters random.
 
 
-METHOD: Dense2d.set_input_shape(new_input_shape: list[int]) -> None
+METHOD: Dense2d.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Dense2d.set_output_shape(new_output_shape: list[int]) -> None
+METHOD: Dense2d.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Dense2d.set_activation_function(new_activation_function: ActivationFunction) -> None
+METHOD: Dense2d.set_activation_function(activation_function: ActivationFunction) -> None
     Set the activation function.
 
 
-METHOD: Dense2d.set_dropout_rate(new_dropout_rate: float) -> None
+METHOD: Dense2d.set_dropout_rate(dropout_rate: float) -> None
     Set the dropout rate.
 
 
-METHOD: Dense2d.set_batch_normalization(new_batch_normalization: bool) -> None
+METHOD: Dense2d.set_batch_normalization(batch_normalization: bool) -> None
     Set the batch normalization.
 
 
-METHOD: Dense2d.get_expression(new_input_names?: list[str], new_output_names?: list[str]) -> str
+METHOD: Dense2d.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 
@@ -2122,7 +2170,7 @@ CLASS: OpenNN.Dense3d
     An OpenNN opennn::Dense<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Dense3d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: ActivationFunction | int, new_batch_normalization?: bool | ActivationFunction, new_label?: str) -> Dense3d
+CONSTRUCTOR: OpenNN.Dense3d(input_shape?: list[int] | int, output_shape?: list[int] | int, activation_function?: ActivationFunction | int, batch_normalization?: bool | ActivationFunction, label?: str) -> Dense3d
     A new Dense3d.
 
 
@@ -2170,7 +2218,7 @@ METHOD: Dense3d.get_activation_function() -> ActivationFunction
     The activation function.
 
 
-METHOD: Dense3d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: ActivationFunction, new_batch_normalization?: bool, new_label?: str) -> None
+METHOD: Dense3d.set(input_shape?: list[int], output_shape?: list[int], activation_function?: ActivationFunction, batch_normalization?: bool, label?: str) -> None
     Set.
 
 
@@ -2182,27 +2230,27 @@ METHOD: Dense3d.set_parameters_random() -> None
     Set the parameters random.
 
 
-METHOD: Dense3d.set_input_shape(new_input_shape: list[int]) -> None
+METHOD: Dense3d.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Dense3d.set_output_shape(new_output_shape: list[int]) -> None
+METHOD: Dense3d.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Dense3d.set_activation_function(new_activation_function: ActivationFunction) -> None
+METHOD: Dense3d.set_activation_function(activation_function: ActivationFunction) -> None
     Set the activation function.
 
 
-METHOD: Dense3d.set_dropout_rate(new_dropout_rate: float) -> None
+METHOD: Dense3d.set_dropout_rate(dropout_rate: float) -> None
     Set the dropout rate.
 
 
-METHOD: Dense3d.set_batch_normalization(new_batch_normalization: bool) -> None
+METHOD: Dense3d.set_batch_normalization(batch_normalization: bool) -> None
     Set the batch normalization.
 
 
-METHOD: Dense3d.get_expression(new_input_names?: list[str], new_output_names?: list[str]) -> str
+METHOD: Dense3d.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 
@@ -2214,7 +2262,7 @@ CLASS: OpenNN.Embedding
     An OpenNN opennn::Embedding. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Embedding(indices?: list[int], n?: int, text?: str) -> Embedding
+CONSTRUCTOR: OpenNN.Embedding(input_shape?: list[int], embedding_dimension?: int, label?: str) -> Embedding
     A new Embedding.
 
 
@@ -2238,19 +2286,19 @@ METHOD: Embedding.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Embedding.set(n?: int, n2?: int, n3?: int, text?: str) -> None
+METHOD: Embedding.set(vocabulary_size?: int, sequence_length?: int, embedding_dimension?: int, label?: str) -> None
     Set.
 
 
-METHOD: Embedding.set_scale_embedding(flag: bool) -> None
+METHOD: Embedding.set_scale_embedding(scale_embedding: bool) -> None
     Set the scale embedding.
 
 
-METHOD: Embedding.set_add_positional_encoding(flag: bool) -> None
+METHOD: Embedding.set_add_positional_encoding(add_positional_encoding: bool) -> None
     Set the add positional encoding.
 
 
-METHOD: Embedding.set_dropout_rate(value: float) -> None
+METHOD: Embedding.set_dropout_rate(dropout_rate: float) -> None
     Set the dropout rate.
 
 
@@ -2270,7 +2318,7 @@ CLASS: OpenNN.Flatten2d
     An OpenNN opennn::Flatten<2>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Flatten2d(new_input_shape?: list[int]) -> Flatten2d
+CONSTRUCTOR: OpenNN.Flatten2d(input_shape?: list[int]) -> Flatten2d
     A new Flatten2d.
 
 
@@ -2294,7 +2342,7 @@ METHOD: Flatten2d.get_input_channels() -> int
     The input channels.
 
 
-METHOD: Flatten2d.set(new_input_shape: list[int]) -> None
+METHOD: Flatten2d.set(input_shape: list[int]) -> None
     Set.
 
 
@@ -2306,7 +2354,7 @@ CLASS: OpenNN.Flatten3d
     An OpenNN opennn::Flatten<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Flatten3d(new_input_shape?: list[int]) -> Flatten3d
+CONSTRUCTOR: OpenNN.Flatten3d(input_shape?: list[int]) -> Flatten3d
     A new Flatten3d.
 
 
@@ -2330,7 +2378,7 @@ METHOD: Flatten3d.get_input_channels() -> int
     The input channels.
 
 
-METHOD: Flatten3d.set(new_input_shape: list[int]) -> None
+METHOD: Flatten3d.set(input_shape: list[int]) -> None
     Set.
 
 
@@ -2342,7 +2390,7 @@ CLASS: OpenNN.Flatten4d
     An OpenNN opennn::Flatten<4>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Flatten4d(new_input_shape?: list[int]) -> Flatten4d
+CONSTRUCTOR: OpenNN.Flatten4d(input_shape?: list[int]) -> Flatten4d
     A new Flatten4d.
 
 
@@ -2366,7 +2414,7 @@ METHOD: Flatten4d.get_input_channels() -> int
     The input channels.
 
 
-METHOD: Flatten4d.set(new_input_shape: list[int]) -> None
+METHOD: Flatten4d.set(input_shape: list[int]) -> None
     Set.
 
 
@@ -2378,7 +2426,7 @@ CLASS: OpenNN.MultiHeadAttention
     An OpenNN opennn::MultiHeadAttention. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.MultiHeadAttention(indices?: list[int], n?: int | list[int], text?: str | int, text2?: str) -> MultiHeadAttention
+CONSTRUCTOR: OpenNN.MultiHeadAttention(query_shape?: list[int], source_shape_or_heads_number?: int | list[int], heads_number_or_label?: str | int, label?: str) -> MultiHeadAttention
     A new MultiHeadAttention.
 
 
@@ -2414,11 +2462,11 @@ METHOD: MultiHeadAttention.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: MultiHeadAttention.set(n?: int, n2?: int, n3?: int, n4?: int, flag?: bool, text?: str) -> None
+METHOD: MultiHeadAttention.set(query_sequence_length?: int, source_sequence_length?: int, embedding_dimension?: int, heads_number?: int, use_causal_mask?: bool, label?: str) -> None
     Set.
 
 
-METHOD: MultiHeadAttention.set_dropout_rate(value: float) -> None
+METHOD: MultiHeadAttention.set_dropout_rate(dropout_rate: float) -> None
     Set the dropout rate.
 
 
@@ -2430,7 +2478,7 @@ CLASS: OpenNN.Normalization3d
     An OpenNN opennn::Normalization3d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Normalization3d(indices?: list[int], text?: str) -> Normalization3d
+CONSTRUCTOR: OpenNN.Normalization3d(input_shape?: list[int], label?: str) -> Normalization3d
     A new Normalization3d.
 
 
@@ -2450,7 +2498,7 @@ METHOD: Normalization3d.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Normalization3d.set(n?: int, n2?: int, text?: str) -> None
+METHOD: Normalization3d.set(sequence_length?: int, embedding_dimension?: int, label?: str) -> None
     Set.
 
 
@@ -2466,11 +2514,11 @@ CLASS: OpenNN.Pooling
     An OpenNN opennn::Pooling. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Pooling(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], pooling_method?: PoolingMethod, text?: str) -> Pooling
+CONSTRUCTOR: OpenNN.Pooling(input_shape?: list[int], pool_shape?: list[int], stride_shape?: list[int], padding_shape?: list[int], pooling_method?: PoolingMethod, label?: str) -> Pooling
     A new Pooling.
 
 
-METHOD: Pooling.set(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], pooling_method?: PoolingMethod, text?: str) -> None
+METHOD: Pooling.set(input_shape?: list[int], pool_shape?: list[int], stride_shape?: list[int], padding_shape?: list[int], pooling_method?: PoolingMethod, label?: str) -> None
     Set.
 
 
@@ -2530,27 +2578,27 @@ METHOD: Pooling.get_pooling_method() -> PoolingMethod
     The pooling method.
 
 
-METHOD: Pooling.set_input_shape(indices: list[int]) -> None
+METHOD: Pooling.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Pooling.set_padding_height(n: int) -> None
+METHOD: Pooling.set_padding_height(padding_height: int) -> None
     Set the padding height.
 
 
-METHOD: Pooling.set_padding_width(n: int) -> None
+METHOD: Pooling.set_padding_width(padding_width: int) -> None
     Set the padding width.
 
 
-METHOD: Pooling.set_row_stride(n: int) -> None
+METHOD: Pooling.set_row_stride(row_stride: int) -> None
     Set the row stride.
 
 
-METHOD: Pooling.set_column_stride(n: int) -> None
+METHOD: Pooling.set_column_stride(column_stride: int) -> None
     Set the column stride.
 
 
-METHOD: Pooling.set_pool_size(n: int, n2: int) -> None
+METHOD: Pooling.set_pool_size(height: int, width: int) -> None
     Set the pool size.
 
 
@@ -2566,7 +2614,7 @@ CLASS: OpenNN.Pooling3d
     An OpenNN opennn::Pooling3d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Pooling3d(indices?: list[int], pooling_method?: PoolingMethod, text?: str) -> Pooling3d
+CONSTRUCTOR: OpenNN.Pooling3d(input_shape?: list[int], pooling_method?: PoolingMethod, label?: str) -> Pooling3d
     A new Pooling3d.
 
 
@@ -2586,11 +2634,11 @@ METHOD: Pooling3d.write_pooling_method() -> str
     The pooling method, as text.
 
 
-METHOD: Pooling3d.set(indices: list[int], pooling_method: PoolingMethod, text: str) -> None
+METHOD: Pooling3d.set(input_shape: list[int], pooling_method: PoolingMethod, label: str) -> None
     Set.
 
 
-METHOD: Pooling3d.set_input_shape(indices: list[int]) -> None
+METHOD: Pooling3d.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
@@ -2606,7 +2654,7 @@ CLASS: OpenNN.Recurrent
     An OpenNN opennn::Recurrent. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Recurrent(indices?: list[int], indices2?: list[int]) -> Recurrent
+CONSTRUCTOR: OpenNN.Recurrent(input_shape?: list[int], output_shape?: list[int]) -> Recurrent
     A new Recurrent.
 
 
@@ -2622,15 +2670,15 @@ METHOD: Recurrent.get_activation_function() -> ActivationFunction
     The activation function.
 
 
-METHOD: Recurrent.set(indices?: list[int], indices2?: list[int]) -> None
+METHOD: Recurrent.set(input_shape?: list[int], output_shape?: list[int]) -> None
     Set.
 
 
-METHOD: Recurrent.set_input_shape(indices: list[int]) -> None
+METHOD: Recurrent.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Recurrent.set_output_shape(indices: list[int]) -> None
+METHOD: Recurrent.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
@@ -2638,7 +2686,7 @@ METHOD: Recurrent.set_activation_function(activation_function: ActivationFunctio
     Set the activation function.
 
 
-METHOD: Recurrent.get_expression(names?: list[str], names2?: list[str]) -> str
+METHOD: Recurrent.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 
@@ -2650,7 +2698,7 @@ CLASS: OpenNN.Scaling2d
     An OpenNN opennn::Scaling<2>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Scaling2d(new_input_shape?: list[int]) -> Scaling2d
+CONSTRUCTOR: OpenNN.Scaling2d(input_shape?: list[int]) -> Scaling2d
     A new Scaling2d.
 
 
@@ -2662,7 +2710,11 @@ METHOD: Scaling2d.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Scaling2d.get_descriptives(index?: int) -> list | dict
+METHOD: Scaling2d.get_descriptives() -> list[dict[str, str | float]]
+    The descriptives.
+
+
+METHOD: Scaling2d.get_descriptives(index: int) -> dict[str, str | float]
     The descriptives.
 
 
@@ -2686,19 +2738,19 @@ METHOD: Scaling2d.get_scalers() -> list[Scaler]
     The scalers.
 
 
-METHOD: Scaling2d.set(new_input_shape?: list[int]) -> None
+METHOD: Scaling2d.set(input_shape?: list[int]) -> None
     Set.
 
 
-METHOD: Scaling2d.set_input_shape(new_input_shape: list[int]) -> None
+METHOD: Scaling2d.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Scaling2d.set_output_shape(new_output_shape: list[int]) -> None
+METHOD: Scaling2d.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Scaling2d.set_descriptives(new_descriptives: list) -> None
+METHOD: Scaling2d.set_descriptives(descriptives: list[dict[str, str | float]]) -> None
     Set the descriptives.
 
 
@@ -2706,7 +2758,7 @@ METHOD: Scaling2d.set_min_max_range(min: float, max: float) -> None
     Set the min max range.
 
 
-METHOD: Scaling2d.set_scalers(new_scalers: list[Scaler] | Scaler) -> None
+METHOD: Scaling2d.set_scalers(scalers: list[Scaler] | Scaler) -> None
     Set the scalers.
 
 
@@ -2726,7 +2778,7 @@ METHOD: Scaling2d.write_standard_deviation_expression(input_names: list[str], ou
     The standard deviation expression, as text.
 
 
-METHOD: Scaling2d.get_expression(new_input_names?: list[str], names?: list[str]) -> str
+METHOD: Scaling2d.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 
@@ -2738,7 +2790,7 @@ CLASS: OpenNN.Scaling3d
     An OpenNN opennn::Scaling<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Scaling3d(new_input_shape?: list[int]) -> Scaling3d
+CONSTRUCTOR: OpenNN.Scaling3d(input_shape?: list[int]) -> Scaling3d
     A new Scaling3d.
 
 
@@ -2750,7 +2802,11 @@ METHOD: Scaling3d.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Scaling3d.get_descriptives(index?: int) -> list | dict
+METHOD: Scaling3d.get_descriptives() -> list[dict[str, str | float]]
+    The descriptives.
+
+
+METHOD: Scaling3d.get_descriptives(index: int) -> dict[str, str | float]
     The descriptives.
 
 
@@ -2774,19 +2830,19 @@ METHOD: Scaling3d.get_scalers() -> list[Scaler]
     The scalers.
 
 
-METHOD: Scaling3d.set(new_input_shape?: list[int]) -> None
+METHOD: Scaling3d.set(input_shape?: list[int]) -> None
     Set.
 
 
-METHOD: Scaling3d.set_input_shape(new_input_shape: list[int]) -> None
+METHOD: Scaling3d.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Scaling3d.set_output_shape(new_output_shape: list[int]) -> None
+METHOD: Scaling3d.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Scaling3d.set_descriptives(new_descriptives: list) -> None
+METHOD: Scaling3d.set_descriptives(descriptives: list[dict[str, str | float]]) -> None
     Set the descriptives.
 
 
@@ -2794,7 +2850,7 @@ METHOD: Scaling3d.set_min_max_range(min: float, max: float) -> None
     Set the min max range.
 
 
-METHOD: Scaling3d.set_scalers(new_scalers: list[Scaler] | Scaler) -> None
+METHOD: Scaling3d.set_scalers(scalers: list[Scaler] | Scaler) -> None
     Set the scalers.
 
 
@@ -2814,7 +2870,7 @@ METHOD: Scaling3d.write_standard_deviation_expression(input_names: list[str], ou
     The standard deviation expression, as text.
 
 
-METHOD: Scaling3d.get_expression(new_input_names?: list[str], names?: list[str]) -> str
+METHOD: Scaling3d.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 
@@ -2826,7 +2882,7 @@ CLASS: OpenNN.Scaling4d
     An OpenNN opennn::Scaling<4>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Scaling4d(new_input_shape?: list[int]) -> Scaling4d
+CONSTRUCTOR: OpenNN.Scaling4d(input_shape?: list[int]) -> Scaling4d
     A new Scaling4d.
 
 
@@ -2838,7 +2894,11 @@ METHOD: Scaling4d.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Scaling4d.get_descriptives(index?: int) -> list | dict
+METHOD: Scaling4d.get_descriptives() -> list[dict[str, str | float]]
+    The descriptives.
+
+
+METHOD: Scaling4d.get_descriptives(index: int) -> dict[str, str | float]
     The descriptives.
 
 
@@ -2862,19 +2922,19 @@ METHOD: Scaling4d.get_scalers() -> list[Scaler]
     The scalers.
 
 
-METHOD: Scaling4d.set(new_input_shape?: list[int]) -> None
+METHOD: Scaling4d.set(input_shape?: list[int]) -> None
     Set.
 
 
-METHOD: Scaling4d.set_input_shape(new_input_shape: list[int]) -> None
+METHOD: Scaling4d.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Scaling4d.set_output_shape(new_output_shape: list[int]) -> None
+METHOD: Scaling4d.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Scaling4d.set_descriptives(new_descriptives: list) -> None
+METHOD: Scaling4d.set_descriptives(descriptives: list[dict[str, str | float]]) -> None
     Set the descriptives.
 
 
@@ -2882,7 +2942,7 @@ METHOD: Scaling4d.set_min_max_range(min: float, max: float) -> None
     Set the min max range.
 
 
-METHOD: Scaling4d.set_scalers(new_scalers: list[Scaler] | Scaler) -> None
+METHOD: Scaling4d.set_scalers(scalers: list[Scaler] | Scaler) -> None
     Set the scalers.
 
 
@@ -2902,7 +2962,7 @@ METHOD: Scaling4d.write_standard_deviation_expression(input_names: list[str], ou
     The standard deviation expression, as text.
 
 
-METHOD: Scaling4d.get_expression(new_input_names?: list[str], names?: list[str]) -> str
+METHOD: Scaling4d.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 
@@ -2914,7 +2974,7 @@ CLASS: OpenNN.Unscaling
     An OpenNN opennn::Unscaling. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.Unscaling(indices?: list[int], text?: str) -> Unscaling
+CONSTRUCTOR: OpenNN.Unscaling(input_shape?: list[int], label?: str) -> Unscaling
     A new Unscaling.
 
 
@@ -2926,7 +2986,7 @@ METHOD: Unscaling.get_output_shape() -> list[int]
     The output shape.
 
 
-METHOD: Unscaling.get_descriptives() -> list
+METHOD: Unscaling.get_descriptives() -> list[dict[str, str | float]]
     The descriptives.
 
 
@@ -2942,27 +3002,27 @@ METHOD: Unscaling.get_scalers() -> list[Scaler]
     The scalers.
 
 
-METHOD: Unscaling.set(n?: int, text?: str) -> None
+METHOD: Unscaling.set(neurons_number?: int, label?: str) -> None
     Set.
 
 
-METHOD: Unscaling.set_input_shape(indices: list[int]) -> None
+METHOD: Unscaling.set_input_shape(input_shape: list[int]) -> None
     Set the input shape.
 
 
-METHOD: Unscaling.set_output_shape(indices: list[int]) -> None
+METHOD: Unscaling.set_output_shape(output_shape: list[int]) -> None
     Set the output shape.
 
 
-METHOD: Unscaling.set_descriptives(data: list) -> None
+METHOD: Unscaling.set_descriptives(descriptives: list[dict[str, str | float]]) -> None
     Set the descriptives.
 
 
-METHOD: Unscaling.set_min_max_range(value: float, value2: float) -> None
+METHOD: Unscaling.set_min_max_range(minimum: float, maximum: float) -> None
     Set the min max range.
 
 
-METHOD: Unscaling.set_scalers(arg: list[Scaler] | Scaler) -> None
+METHOD: Unscaling.set_scalers(scalers: list[Scaler] | Scaler) -> None
     Set the scalers.
 
 
@@ -2970,7 +3030,7 @@ METHOD: Unscaling.print() -> None
     Print.
 
 
-METHOD: Unscaling.get_expression(names?: list[str], names2?: list[str]) -> str
+METHOD: Unscaling.get_expression(input_names?: list[str], output_names?: list[str]) -> str
     The expression.
 
 ----------------------------------------------------------------------------
@@ -3014,11 +3074,11 @@ METHOD: Loss.get_regularization_method() -> RegularizationMethod
     The regularization method.
 
 
-METHOD: Loss.set(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> None
+METHOD: Loss.set(neural_network?: NeuralNetwork, dataset?: Dataset) -> None
     Set.
 
 
-METHOD: Loss.set_neural_network(neuralnetwork: NeuralNetwork) -> None
+METHOD: Loss.set_neural_network(neural_network: NeuralNetwork) -> None
     Set the neural network.
 
 
@@ -3030,11 +3090,11 @@ METHOD: Loss.set_regularization_method(regularization_method: RegularizationMeth
     Set the regularization method.
 
 
-METHOD: Loss.set_regularization_weight(value: float) -> None
+METHOD: Loss.set_regularization_weight(regularization_weight: float) -> None
     Set the regularization weight.
 
 
-METHOD: Loss.set_display(flag: bool) -> None
+METHOD: Loss.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
@@ -3094,7 +3154,7 @@ CLASS: OpenNN.CrossEntropyError2d
     An OpenNN opennn::CrossEntropyError2d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.CrossEntropyError2d(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> CrossEntropyError2d
+CONSTRUCTOR: OpenNN.CrossEntropyError2d(neural_network?: NeuralNetwork, dataset?: Dataset) -> CrossEntropyError2d
     A new CrossEntropyError2d.
 
 ----------------------------------------------------------------------------
@@ -3102,7 +3162,7 @@ CLASS: OpenNN.CrossEntropyError3d
     An OpenNN opennn::CrossEntropyError3d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.CrossEntropyError3d(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> CrossEntropyError3d
+CONSTRUCTOR: OpenNN.CrossEntropyError3d(neural_network?: NeuralNetwork, dataset?: Dataset) -> CrossEntropyError3d
     A new CrossEntropyError3d.
 
 ----------------------------------------------------------------------------
@@ -3110,7 +3170,7 @@ CLASS: OpenNN.MeanSquaredError
     An OpenNN opennn::MeanSquaredError. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.MeanSquaredError(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> MeanSquaredError
+CONSTRUCTOR: OpenNN.MeanSquaredError(neural_network?: NeuralNetwork, dataset?: Dataset) -> MeanSquaredError
     A new MeanSquaredError.
 
 ----------------------------------------------------------------------------
@@ -3118,7 +3178,7 @@ CLASS: OpenNN.MinkowskiError
     An OpenNN opennn::MinkowskiError. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.MinkowskiError(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> MinkowskiError
+CONSTRUCTOR: OpenNN.MinkowskiError(neural_network?: NeuralNetwork, dataset?: Dataset) -> MinkowskiError
     A new MinkowskiError.
 
 
@@ -3130,7 +3190,7 @@ METHOD: MinkowskiError.set_default() -> None
     Set the default.
 
 
-METHOD: MinkowskiError.set_minkowski_parameter(value: float) -> None
+METHOD: MinkowskiError.set_minkowski_parameter(minkowski_parameter: float) -> None
     Set the Minkowski parameter.
 
 ----------------------------------------------------------------------------
@@ -3138,7 +3198,7 @@ CLASS: OpenNN.NormalizedSquaredError
     An OpenNN opennn::NormalizedSquaredError. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.NormalizedSquaredError(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> NormalizedSquaredError
+CONSTRUCTOR: OpenNN.NormalizedSquaredError(neural_network?: NeuralNetwork, dataset?: Dataset) -> NormalizedSquaredError
     A new NormalizedSquaredError.
 
 
@@ -3158,7 +3218,7 @@ METHOD: NormalizedSquaredError.set_dataset(dataset: Dataset) -> None
     Set the dataset.
 
 
-METHOD: NormalizedSquaredError.calculate_normalization_coefficient(matrix: list[list[float]], values: list[float]) -> float
+METHOD: NormalizedSquaredError.calculate_normalization_coefficient(targets: list[list[float]], targets_mean: list[float]) -> float
     Calculate the normalization coefficient.
 
 ----------------------------------------------------------------------------
@@ -3166,7 +3226,7 @@ CLASS: OpenNN.WeightedSquaredError
     An OpenNN opennn::WeightedSquaredError. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.WeightedSquaredError(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> WeightedSquaredError
+CONSTRUCTOR: OpenNN.WeightedSquaredError(neural_network?: NeuralNetwork, dataset?: Dataset) -> WeightedSquaredError
     A new WeightedSquaredError.
 
 
@@ -3182,7 +3242,7 @@ METHOD: WeightedSquaredError.get_normalizaton_coefficient() -> float
     The normalizaton coefficient.
 
 
-METHOD: WeightedSquaredError.set(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> None
+METHOD: WeightedSquaredError.set(neural_network?: NeuralNetwork, dataset?: Dataset) -> None
     Set.
 
 
@@ -3190,15 +3250,15 @@ METHOD: WeightedSquaredError.set_default() -> None
     Set the default.
 
 
-METHOD: WeightedSquaredError.set_positives_weight(value: float) -> None
+METHOD: WeightedSquaredError.set_positives_weight(positives_weight: float) -> None
     Set the positives weight.
 
 
-METHOD: WeightedSquaredError.set_negatives_weight(value: float) -> None
+METHOD: WeightedSquaredError.set_negatives_weight(negatives_weight: float) -> None
     Set the negatives weight.
 
 
-METHOD: WeightedSquaredError.set_weights(value?: float, value2?: float) -> None
+METHOD: WeightedSquaredError.set_weights(positives?: float, negatives?: float) -> None
     Set the weights.
 
 
@@ -3230,7 +3290,7 @@ METHOD: Optimizer.get_hardware_use() -> str
     The hardware use.
 
 
-METHOD: Optimizer.set_hardware_use(text: str) -> None
+METHOD: Optimizer.set_hardware_use(hardware_use: str) -> None
     Set the hardware use.
 
 
@@ -3262,19 +3322,19 @@ METHOD: Optimizer.set_loss(loss: Loss) -> None
     Set the loss.
 
 
-METHOD: Optimizer.set_display(flag: bool) -> None
+METHOD: Optimizer.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
-METHOD: Optimizer.set_display_period(n: int) -> None
+METHOD: Optimizer.set_display_period(display_period: int) -> None
     Set the display period.
 
 
-METHOD: Optimizer.set_save_period(n: int) -> None
+METHOD: Optimizer.set_save_period(save_period: int) -> None
     Set the save period.
 
 
-METHOD: Optimizer.set_neural_network_file_name(text: str) -> None
+METHOD: Optimizer.set_neural_network_file_name(neural_network_file_name: str) -> None
     Set the neural network file name.
 
 
@@ -3282,7 +3342,7 @@ METHOD: Optimizer.check() -> None
     Check.
 
 
-METHOD: Optimizer.train() -> dict
+METHOD: Optimizer.train() -> dict[str, int | list[float] | str | float]
     Train.
 
 
@@ -3294,15 +3354,15 @@ METHOD: Optimizer.print() -> None
     Print.
 
 
-METHOD: Optimizer.to_string_matrix() -> list
+METHOD: Optimizer.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 
-METHOD: Optimizer.save(text: str) -> None
+METHOD: Optimizer.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: Optimizer.load(text: str) -> None
+METHOD: Optimizer.load(path: str) -> None
     Load from an XML file.
 
 
@@ -3346,7 +3406,7 @@ METHOD: AdaptiveMomentEstimation.get_loss_goal() -> float
     The loss goal.
 
 
-METHOD: AdaptiveMomentEstimation.set_batch_size(new_batch_size: int) -> None
+METHOD: AdaptiveMomentEstimation.set_batch_size(batch_size: int) -> None
     Set the batch size.
 
 
@@ -3354,7 +3414,7 @@ METHOD: AdaptiveMomentEstimation.set_default() -> None
     Set the default.
 
 
-METHOD: AdaptiveMomentEstimation.set_display(flag: bool) -> None
+METHOD: AdaptiveMomentEstimation.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
@@ -3362,43 +3422,43 @@ METHOD: AdaptiveMomentEstimation.get_samples_number() -> int
     The samples number.
 
 
-METHOD: AdaptiveMomentEstimation.set_learning_rate(value: float) -> None
+METHOD: AdaptiveMomentEstimation.set_learning_rate(learning_rate: float) -> None
     Set the learning rate.
 
 
-METHOD: AdaptiveMomentEstimation.set_beta_1(value: float) -> None
+METHOD: AdaptiveMomentEstimation.set_beta_1(beta_1: float) -> None
     Set the beta 1.
 
 
-METHOD: AdaptiveMomentEstimation.set_beta_2(value: float) -> None
+METHOD: AdaptiveMomentEstimation.set_beta_2(beta_2: float) -> None
     Set the beta 2.
 
 
-METHOD: AdaptiveMomentEstimation.set_maximum_epochs(n: int) -> None
+METHOD: AdaptiveMomentEstimation.set_maximum_epochs(maximum_epochs: int) -> None
     Set the maximum epochs.
 
 
-METHOD: AdaptiveMomentEstimation.set_loss_goal(value: float) -> None
+METHOD: AdaptiveMomentEstimation.set_loss_goal(loss_goal: float) -> None
     Set the loss goal.
 
 
-METHOD: AdaptiveMomentEstimation.set_accuracy_goal(value: float) -> None
+METHOD: AdaptiveMomentEstimation.set_accuracy_goal(accuracy_goal: float) -> None
     Set the accuracy goal.
 
 
-METHOD: AdaptiveMomentEstimation.set_maximum_time(value: float) -> None
+METHOD: AdaptiveMomentEstimation.set_maximum_time(maximum_time: float) -> None
     Set the maximum time.
 
 
-METHOD: AdaptiveMomentEstimation.set_gradient_clip_norm(value: float) -> None
+METHOD: AdaptiveMomentEstimation.set_gradient_clip_norm(gradient_clip_norm: float) -> None
     Set the gradient clip norm.
 
 
-METHOD: AdaptiveMomentEstimation.train() -> dict
+METHOD: AdaptiveMomentEstimation.train() -> dict[str, int | list[float] | str | float]
     Train.
 
 
-METHOD: AdaptiveMomentEstimation.to_string_matrix() -> list
+METHOD: AdaptiveMomentEstimation.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 ----------------------------------------------------------------------------
@@ -3442,39 +3502,39 @@ METHOD: LevenbergMarquardtAlgorithm.set_default() -> None
     Set the default.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_damping_parameter(value: float) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_damping_parameter(damping_parameter: float) -> None
     Set the damping parameter.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_damping_parameter_factor(value: float) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_damping_parameter_factor(damping_parameter_factor: float) -> None
     Set the damping parameter factor.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_minimum_damping_parameter(value: float) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_minimum_damping_parameter(minimum_damping_parameter: float) -> None
     Set the minimum damping parameter.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_maximum_damping_parameter(value: float) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_maximum_damping_parameter(maximum_damping_parameter: float) -> None
     Set the maximum damping parameter.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_minimum_loss_decrease(value: float) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_minimum_loss_decrease(minimum_loss_decrease: float) -> None
     Set the minimum loss decrease.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_loss_goal(value: float) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_loss_goal(loss_goal: float) -> None
     Set the loss goal.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_maximum_validation_failures(n: int) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_maximum_validation_failures(maximum_validation_failures: int) -> None
     Set the maximum validation failures.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_maximum_epochs(n: int) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_maximum_epochs(maximum_epochs: int) -> None
     Set the maximum epochs.
 
 
-METHOD: LevenbergMarquardtAlgorithm.set_maximum_time(value: float) -> None
+METHOD: LevenbergMarquardtAlgorithm.set_maximum_time(maximum_time: float) -> None
     Set the maximum time.
 
 
@@ -3482,11 +3542,11 @@ METHOD: LevenbergMarquardtAlgorithm.check() -> None
     Check.
 
 
-METHOD: LevenbergMarquardtAlgorithm.train() -> dict
+METHOD: LevenbergMarquardtAlgorithm.train() -> dict[str, int | list[float] | str | float]
     Train.
 
 
-METHOD: LevenbergMarquardtAlgorithm.to_string_matrix() -> list
+METHOD: LevenbergMarquardtAlgorithm.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 ----------------------------------------------------------------------------
@@ -3514,7 +3574,7 @@ METHOD: QuasiNewtonMethod.set_loss(loss: Loss) -> None
     Set the loss.
 
 
-METHOD: QuasiNewtonMethod.set_display(flag: bool) -> None
+METHOD: QuasiNewtonMethod.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
@@ -3522,31 +3582,31 @@ METHOD: QuasiNewtonMethod.set_default() -> None
     Set the default.
 
 
-METHOD: QuasiNewtonMethod.set_minimum_loss_decrease(value: float) -> None
+METHOD: QuasiNewtonMethod.set_minimum_loss_decrease(minimum_loss_decrease: float) -> None
     Set the minimum loss decrease.
 
 
-METHOD: QuasiNewtonMethod.set_loss_goal(value: float) -> None
+METHOD: QuasiNewtonMethod.set_loss_goal(loss_goal: float) -> None
     Set the loss goal.
 
 
-METHOD: QuasiNewtonMethod.set_maximum_validation_failures(n: int) -> None
+METHOD: QuasiNewtonMethod.set_maximum_validation_failures(maximum_validation_failures: int) -> None
     Set the maximum validation failures.
 
 
-METHOD: QuasiNewtonMethod.set_maximum_epochs(n: int) -> None
+METHOD: QuasiNewtonMethod.set_maximum_epochs(maximum_epochs: int) -> None
     Set the maximum epochs.
 
 
-METHOD: QuasiNewtonMethod.set_maximum_time(value: float) -> None
+METHOD: QuasiNewtonMethod.set_maximum_time(maximum_time: float) -> None
     Set the maximum time.
 
 
-METHOD: QuasiNewtonMethod.train() -> dict
+METHOD: QuasiNewtonMethod.train() -> dict[str, int | list[float] | str | float]
     Train.
 
 
-METHOD: QuasiNewtonMethod.to_string_matrix() -> list
+METHOD: QuasiNewtonMethod.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 ----------------------------------------------------------------------------
@@ -3586,7 +3646,7 @@ METHOD: StochasticGradientDescent.set_default() -> None
     Set the default.
 
 
-METHOD: StochasticGradientDescent.set_batch_size(n: int) -> None
+METHOD: StochasticGradientDescent.set_batch_size(batch_size: int) -> None
     Set the batch size.
 
 
@@ -3594,43 +3654,43 @@ METHOD: StochasticGradientDescent.get_samples_number() -> int
     The samples number.
 
 
-METHOD: StochasticGradientDescent.set_initial_learning_rate(value: float) -> None
+METHOD: StochasticGradientDescent.set_initial_learning_rate(initial_learning_rate: float) -> None
     Set the initial learning rate.
 
 
-METHOD: StochasticGradientDescent.set_initial_decay(value: float) -> None
+METHOD: StochasticGradientDescent.set_initial_decay(initial_decay: float) -> None
     Set the initial decay.
 
 
-METHOD: StochasticGradientDescent.set_momentum(value: float) -> None
+METHOD: StochasticGradientDescent.set_momentum(momentum: float) -> None
     Set the momentum.
 
 
-METHOD: StochasticGradientDescent.set_nesterov(flag: bool) -> None
+METHOD: StochasticGradientDescent.set_nesterov(nesterov: bool) -> None
     Set the nesterov.
 
 
-METHOD: StochasticGradientDescent.set_maximum_epochs(n: int) -> None
+METHOD: StochasticGradientDescent.set_maximum_epochs(maximum_epochs: int) -> None
     Set the maximum epochs.
 
 
-METHOD: StochasticGradientDescent.set_maximum_validation_failures(n: int) -> None
+METHOD: StochasticGradientDescent.set_maximum_validation_failures(maximum_validation_failures: int) -> None
     Set the maximum validation failures.
 
 
-METHOD: StochasticGradientDescent.set_loss_goal(value: float) -> None
+METHOD: StochasticGradientDescent.set_loss_goal(loss_goal: float) -> None
     Set the loss goal.
 
 
-METHOD: StochasticGradientDescent.set_maximum_time(value: float) -> None
+METHOD: StochasticGradientDescent.set_maximum_time(maximum_time: float) -> None
     Set the maximum time.
 
 
-METHOD: StochasticGradientDescent.train() -> dict
+METHOD: StochasticGradientDescent.train() -> dict[str, int | list[float] | str | float]
     Train.
 
 
-METHOD: StochasticGradientDescent.to_string_matrix() -> list
+METHOD: StochasticGradientDescent.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 ----------------------------------------------------------------------------
@@ -3682,31 +3742,31 @@ METHOD: InputsSelection.get_maximum_inputs_number() -> int
     The maximum inputs number.
 
 
-METHOD: InputsSelection.set(trainingstrategy?: TrainingStrategy) -> None
+METHOD: InputsSelection.set(training_strategy?: TrainingStrategy) -> None
     Set.
 
 
-METHOD: InputsSelection.set_trials_number(n: int) -> None
+METHOD: InputsSelection.set_trials_number(trials_number: int) -> None
     Set the trials number.
 
 
-METHOD: InputsSelection.set_display(flag: bool) -> None
+METHOD: InputsSelection.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
-METHOD: InputsSelection.set_validation_error_goal(value: float) -> None
+METHOD: InputsSelection.set_validation_error_goal(validation_error_goal: float) -> None
     Set the validation error goal.
 
 
-METHOD: InputsSelection.set_maximum_epochs(n: int) -> None
+METHOD: InputsSelection.set_maximum_epochs(maximum_epochs: int) -> None
     Set the maximum epochs.
 
 
-METHOD: InputsSelection.set_maximum_time(value: float) -> None
+METHOD: InputsSelection.set_maximum_time(maximum_time: float) -> None
     Set the maximum time.
 
 
-METHOD: InputsSelection.write_stopping_condition(info: dict) -> str
+METHOD: InputsSelection.write_stopping_condition(results: dict[str, int | list[float] | str | float]) -> str
     The stopping condition, as text.
 
 
@@ -3714,7 +3774,7 @@ METHOD: InputsSelection.check() -> None
     Check.
 
 
-METHOD: InputsSelection.perform_input_selection() -> dict
+METHOD: InputsSelection.perform_input_selection() -> dict[str, list[float] | float | list[str] | list[int] | list[bool] | int | str]
     Perform the input selection.
 
 
@@ -3722,7 +3782,7 @@ METHOD: InputsSelection.get_name() -> str
     The name.
 
 
-METHOD: InputsSelection.to_string_matrix() -> list
+METHOD: InputsSelection.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 
@@ -3734,7 +3794,7 @@ CLASS: OpenNN.GeneticAlgorithm
     An OpenNN opennn::GeneticAlgorithm. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.GeneticAlgorithm(trainingstrategy?: TrainingStrategy) -> GeneticAlgorithm
+CONSTRUCTOR: OpenNN.GeneticAlgorithm(training_strategy?: TrainingStrategy) -> GeneticAlgorithm
     A new GeneticAlgorithm.
 
 
@@ -3790,43 +3850,43 @@ METHOD: GeneticAlgorithm.set_default() -> None
     Set the default.
 
 
-METHOD: GeneticAlgorithm.set_minimum_inputs_number(n: int) -> None
+METHOD: GeneticAlgorithm.set_minimum_inputs_number(minimum_inputs_number: int) -> None
     Set the minimum inputs number.
 
 
-METHOD: GeneticAlgorithm.set_maximum_inputs_number(n: int) -> None
+METHOD: GeneticAlgorithm.set_maximum_inputs_number(maximum_inputs_number: int) -> None
     Set the maximum inputs number.
 
 
-METHOD: GeneticAlgorithm.set_population(arg: list[list[bool]]) -> None
+METHOD: GeneticAlgorithm.set_population(population: list[list[bool]]) -> None
     Set the population.
 
 
-METHOD: GeneticAlgorithm.set_individuals_number(new_individuals_number?: int) -> None
+METHOD: GeneticAlgorithm.set_individuals_number(individuals_number?: int) -> None
     Set the individuals number.
 
 
-METHOD: GeneticAlgorithm.set_initialization_method(text: str) -> None
+METHOD: GeneticAlgorithm.set_initialization_method(initialization_method: str) -> None
     Set the initialization method.
 
 
-METHOD: GeneticAlgorithm.set_mutation_rate(value: float) -> None
+METHOD: GeneticAlgorithm.set_mutation_rate(mutation_rate: float) -> None
     Set the mutation rate.
 
 
-METHOD: GeneticAlgorithm.set_elitism_size(n: int) -> None
+METHOD: GeneticAlgorithm.set_elitism_size(elitism_size: int) -> None
     Set the elitism size.
 
 
-METHOD: GeneticAlgorithm.set_maximum_epochs(n: int) -> None
+METHOD: GeneticAlgorithm.set_maximum_epochs(maximum_epochs: int) -> None
     Set the maximum epochs.
 
 
-METHOD: GeneticAlgorithm.set_fitness(values: list[float]) -> None
+METHOD: GeneticAlgorithm.set_fitness(fitness: list[float]) -> None
     Set the fitness.
 
 
-METHOD: GeneticAlgorithm.set_selection(arg: list[bool]) -> None
+METHOD: GeneticAlgorithm.set_selection(selection: list[bool]) -> None
     Set the selection.
 
 
@@ -3854,7 +3914,7 @@ METHOD: GeneticAlgorithm.perform_selection() -> None
     Perform the selection.
 
 
-METHOD: GeneticAlgorithm.cross(arg: list[bool], arg2: list[bool]) -> list[bool]
+METHOD: GeneticAlgorithm.cross(parent: list[bool], other_parent: list[bool]) -> list[bool]
     Cross.
 
 
@@ -3874,15 +3934,15 @@ METHOD: GeneticAlgorithm.get_selected_individual_indices() -> list[int]
     The selected individual indices.
 
 
-METHOD: GeneticAlgorithm.get_variable_indices(arg: list[bool]) -> list[int]
+METHOD: GeneticAlgorithm.get_variable_indices(selection: list[bool]) -> list[int]
     The variable indices.
 
 
-METHOD: GeneticAlgorithm.perform_input_selection() -> dict
+METHOD: GeneticAlgorithm.perform_input_selection() -> dict[str, list[float] | float | list[str] | list[int] | list[bool] | int | str]
     Perform the input selection.
 
 
-METHOD: GeneticAlgorithm.to_string_matrix() -> list
+METHOD: GeneticAlgorithm.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 
@@ -3890,11 +3950,11 @@ METHOD: GeneticAlgorithm.print() -> None
     Print.
 
 
-METHOD: GeneticAlgorithm.save(text: str) -> None
+METHOD: GeneticAlgorithm.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: GeneticAlgorithm.load(text: str) -> None
+METHOD: GeneticAlgorithm.load(path: str) -> None
     Load from an XML file.
 
 ----------------------------------------------------------------------------
@@ -3902,7 +3962,7 @@ CLASS: OpenNN.GrowingInputs
     An OpenNN opennn::GrowingInputs. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.GrowingInputs(trainingstrategy?: TrainingStrategy) -> GrowingInputs
+CONSTRUCTOR: OpenNN.GrowingInputs(training_strategy?: TrainingStrategy) -> GrowingInputs
     A new GrowingInputs.
 
 
@@ -3922,39 +3982,39 @@ METHOD: GrowingInputs.set_default() -> None
     Set the default.
 
 
-METHOD: GrowingInputs.set_maximum_inputs_number(n: int) -> None
+METHOD: GrowingInputs.set_maximum_inputs_number(maximum_inputs_number: int) -> None
     Set the maximum inputs number.
 
 
-METHOD: GrowingInputs.set_minimum_inputs_number(n: int) -> None
+METHOD: GrowingInputs.set_minimum_inputs_number(minimum_inputs_number: int) -> None
     Set the minimum inputs number.
 
 
-METHOD: GrowingInputs.set_maximum_correlation(value: float) -> None
+METHOD: GrowingInputs.set_maximum_correlation(maximum_correlation: float) -> None
     Set the maximum correlation.
 
 
-METHOD: GrowingInputs.set_minimum_correlation(value: float) -> None
+METHOD: GrowingInputs.set_minimum_correlation(minimum_correlation: float) -> None
     Set the minimum correlation.
 
 
-METHOD: GrowingInputs.set_maximum_validation_failures(n: int) -> None
+METHOD: GrowingInputs.set_maximum_validation_failures(maximum_validation_failures: int) -> None
     Set the maximum validation failures.
 
 
-METHOD: GrowingInputs.perform_input_selection() -> dict
+METHOD: GrowingInputs.perform_input_selection() -> dict[str, list[float] | float | list[str] | list[int] | list[bool] | int | str]
     Perform the input selection.
 
 
-METHOD: GrowingInputs.to_string_matrix() -> list
+METHOD: GrowingInputs.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 
-METHOD: GrowingInputs.save(text: str) -> None
+METHOD: GrowingInputs.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: GrowingInputs.load(text: str) -> None
+METHOD: GrowingInputs.load(path: str) -> None
     Load from an XML file.
 
 ----------------------------------------------------------------------------
@@ -4006,11 +4066,11 @@ METHOD: NeuronSelection.get_maximum_time() -> float
     The maximum time.
 
 
-METHOD: NeuronSelection.set(trainingstrategy?: TrainingStrategy) -> None
+METHOD: NeuronSelection.set(training_strategy?: TrainingStrategy) -> None
     Set.
 
 
-METHOD: NeuronSelection.set_training_strategy(trainingstrategy: TrainingStrategy) -> None
+METHOD: NeuronSelection.set_training_strategy(training_strategy: TrainingStrategy) -> None
     Set the training strategy.
 
 
@@ -4018,35 +4078,35 @@ METHOD: NeuronSelection.set_default() -> None
     Set the default.
 
 
-METHOD: NeuronSelection.set_maximum_neurons(n: int) -> None
+METHOD: NeuronSelection.set_maximum_neurons(maximum_neurons: int) -> None
     Set the maximum neurons.
 
 
-METHOD: NeuronSelection.set_minimum_neurons(n: int) -> None
+METHOD: NeuronSelection.set_minimum_neurons(minimum_neurons: int) -> None
     Set the minimum neurons.
 
 
-METHOD: NeuronSelection.set_trials_number(n: int) -> None
+METHOD: NeuronSelection.set_trials_number(trials_number: int) -> None
     Set the trials number.
 
 
-METHOD: NeuronSelection.set_display(flag: bool) -> None
+METHOD: NeuronSelection.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
-METHOD: NeuronSelection.set_validation_error_goal(value: float) -> None
+METHOD: NeuronSelection.set_validation_error_goal(validation_error_goal: float) -> None
     Set the validation error goal.
 
 
-METHOD: NeuronSelection.set_maximum_epochs(n: int) -> None
+METHOD: NeuronSelection.set_maximum_epochs(maximum_epochs: int) -> None
     Set the maximum epochs.
 
 
-METHOD: NeuronSelection.set_maximum_time(value: float) -> None
+METHOD: NeuronSelection.set_maximum_time(maximum_time: float) -> None
     Set the maximum time.
 
 
-METHOD: NeuronSelection.write_stopping_condition(info: dict) -> str
+METHOD: NeuronSelection.write_stopping_condition(results: dict[str, int | list[float] | str | float]) -> str
     The stopping condition, as text.
 
 
@@ -4062,7 +4122,7 @@ METHOD: NeuronSelection.check() -> None
     Check.
 
 
-METHOD: NeuronSelection.perform_neurons_selection() -> dict
+METHOD: NeuronSelection.perform_neurons_selection() -> dict[str, list[int] | int | list[float] | float | str]
     Perform the neurons selection.
 
 
@@ -4070,7 +4130,7 @@ METHOD: NeuronSelection.get_name() -> str
     The name.
 
 
-METHOD: NeuronSelection.to_string_matrix() -> list
+METHOD: NeuronSelection.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 
@@ -4082,7 +4142,7 @@ CLASS: OpenNN.GrowingNeurons
     An OpenNN opennn::GrowingNeurons. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.GrowingNeurons(trainingstrategy?: TrainingStrategy) -> GrowingNeurons
+CONSTRUCTOR: OpenNN.GrowingNeurons(training_strategy?: TrainingStrategy) -> GrowingNeurons
     A new GrowingNeurons.
 
 
@@ -4098,27 +4158,27 @@ METHOD: GrowingNeurons.set_default() -> None
     Set the default.
 
 
-METHOD: GrowingNeurons.set_neurons_increment(n: int) -> None
+METHOD: GrowingNeurons.set_neurons_increment(neurons_increment: int) -> None
     Set the neurons increment.
 
 
-METHOD: GrowingNeurons.set_maximum_validation_failures(n: int) -> None
+METHOD: GrowingNeurons.set_maximum_validation_failures(maximum_validation_failures: int) -> None
     Set the maximum validation failures.
 
 
-METHOD: GrowingNeurons.perform_neurons_selection() -> dict
+METHOD: GrowingNeurons.perform_neurons_selection() -> dict[str, list[int] | int | list[float] | float | str]
     Perform the neurons selection.
 
 
-METHOD: GrowingNeurons.to_string_matrix() -> list
+METHOD: GrowingNeurons.to_string_matrix() -> list[list[str]]
     To string matrix.
 
 
-METHOD: GrowingNeurons.save(text: str) -> None
+METHOD: GrowingNeurons.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: GrowingNeurons.load(text: str) -> None
+METHOD: GrowingNeurons.load(path: str) -> None
     Load from an XML file.
 
 ----------------------------------------------------------------------------
@@ -4126,7 +4186,7 @@ CLASS: OpenNN.TrainingStrategy
     A network, a dataset, a loss and an optimizer together: train() returns the training results as a dict. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.TrainingStrategy(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> TrainingStrategy
+CONSTRUCTOR: OpenNN.TrainingStrategy(neural_network?: NeuralNetwork, dataset?: Dataset) -> TrainingStrategy
     A new TrainingStrategy.
 
 
@@ -4162,7 +4222,7 @@ METHOD: TrainingStrategy.has_dataset() -> bool
     True when it has dataset.
 
 
-METHOD: TrainingStrategy.set(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> None
+METHOD: TrainingStrategy.set(neural_network?: NeuralNetwork, dataset?: Dataset) -> None
     Set.
 
 
@@ -4174,11 +4234,11 @@ METHOD: TrainingStrategy.set_dataset(dataset: Dataset) -> None
     Set the dataset.
 
 
-METHOD: TrainingStrategy.set_neural_network(neuralnetwork: NeuralNetwork) -> None
+METHOD: TrainingStrategy.set_neural_network(neural_network: NeuralNetwork) -> None
     Set the neural network.
 
 
-METHOD: TrainingStrategy.set_loss(loss_method: LossMethod) -> None
+METHOD: TrainingStrategy.set_loss(loss: LossMethod) -> None
     Set the loss.
 
 
@@ -4186,7 +4246,7 @@ METHOD: TrainingStrategy.set_optimization_algorithm(optimization_algorithm: Opti
     Set the optimization algorithm.
 
 
-METHOD: TrainingStrategy.train() -> dict
+METHOD: TrainingStrategy.train() -> dict[str, int | list[float] | str | float]
     Train the network on the dataset. Returns {"loss", "training_error_history", "validation_error_history", "stopping_condition", "elapsed_time", ...}.
 
 
@@ -4198,11 +4258,11 @@ METHOD: TrainingStrategy.print() -> None
     Print.
 
 
-METHOD: TrainingStrategy.save(text: str) -> None
+METHOD: TrainingStrategy.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: TrainingStrategy.load(text: str) -> None
+METHOD: TrainingStrategy.load(path: str) -> None
     Load from an XML file.
 
 ----------------------------------------------------------------------------
@@ -4210,7 +4270,7 @@ CLASS: OpenNN.TestingAnalysis
     Measures a trained network on the testing samples of its dataset: errors, goodness of fit, confusion matrix, ROC curve, lift and gain charts. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.TestingAnalysis(neuralnetwork?: NeuralNetwork, dataset?: Dataset) -> TestingAnalysis
+CONSTRUCTOR: OpenNN.TestingAnalysis(neural_network?: NeuralNetwork, dataset?: Dataset) -> TestingAnalysis
     A new TestingAnalysis.
 
 
@@ -4238,7 +4298,7 @@ METHOD: TestingAnalysis.get_batch_size() -> int
     The batch size.
 
 
-METHOD: TestingAnalysis.set_neural_network(neuralnetwork: NeuralNetwork) -> None
+METHOD: TestingAnalysis.set_neural_network(neural_network: NeuralNetwork) -> None
     Set the neural network.
 
 
@@ -4246,11 +4306,11 @@ METHOD: TestingAnalysis.set_dataset(dataset: Dataset) -> None
     Set the dataset.
 
 
-METHOD: TestingAnalysis.set_display(flag: bool) -> None
+METHOD: TestingAnalysis.set_display(display: bool) -> None
     Print progress on the console (true) or not.
 
 
-METHOD: TestingAnalysis.set_batch_size(n: int) -> None
+METHOD: TestingAnalysis.set_batch_size(batch_size: int) -> None
     Set the batch size.
 
 
@@ -4258,7 +4318,7 @@ METHOD: TestingAnalysis.check() -> None
     Check.
 
 
-METHOD: TestingAnalysis.get_targets_and_outputs(text: str) -> list
+METHOD: TestingAnalysis.get_targets_and_outputs(role: str) -> list[list[list[float]]]
     The targets and outputs.
 
 
@@ -4266,7 +4326,7 @@ METHOD: TestingAnalysis.calculate_error() -> list[list[float]]
     Calculate the error.
 
 
-METHOD: TestingAnalysis.calculate_error_data() -> list
+METHOD: TestingAnalysis.calculate_error_data() -> list[list[list[float]]]
     Calculate the error data.
 
 
@@ -4274,15 +4334,15 @@ METHOD: TestingAnalysis.calculate_percentage_error_data() -> list[list[float]]
     Calculate the percentage error data.
 
 
-METHOD: TestingAnalysis.calculate_absolute_errors_descriptives(matrix?: list[list[float]], matrix2?: list[list[float]]) -> list
+METHOD: TestingAnalysis.calculate_absolute_errors_descriptives(targets?: list[list[float]], outputs?: list[list[float]]) -> list[dict[str, str | float]]
     Calculate the absolute errors descriptives.
 
 
-METHOD: TestingAnalysis.calculate_percentage_errors_descriptives(matrix?: list[list[float]], matrix2?: list[list[float]]) -> list
+METHOD: TestingAnalysis.calculate_percentage_errors_descriptives(targets?: list[list[float]], outputs?: list[list[float]]) -> list[dict[str, str | float]]
     Calculate the percentage errors descriptives.
 
 
-METHOD: TestingAnalysis.calculate_error_data_descriptives() -> list
+METHOD: TestingAnalysis.calculate_error_data_descriptives() -> list[list[dict[str, str | float]]]
     Calculate the error data descriptives.
 
 
@@ -4290,55 +4350,71 @@ METHOD: TestingAnalysis.print_error_data_descriptives() -> None
     Print the error data descriptives on the console.
 
 
-METHOD: TestingAnalysis.calculate_error_data_histograms(n?: int) -> list
+METHOD: TestingAnalysis.calculate_error_data_histograms(bins?: int) -> list[dict[str, list[float]]]
     Calculate the error data histograms.
 
 
-METHOD: TestingAnalysis.calculate_maximal_errors(n?: int) -> list
+METHOD: TestingAnalysis.calculate_maximal_errors(count?: int) -> list[list[int]]
     Calculate the maximal errors.
 
 
-METHOD: TestingAnalysis.calculate_errors(matrix?: list[list[float]] | str, matrix2?: list[list[float]]) -> list[list[float]] | list[float]
+METHOD: TestingAnalysis.calculate_errors() -> list[list[float]]
     Calculate the errors.
 
 
-METHOD: TestingAnalysis.calculate_binary_classification_errors(text?: str) -> list[list[float]] | list[float]
+METHOD: TestingAnalysis.calculate_errors(targets: list[list[float]], outputs: list[list[float]]) -> list[float]
+    Calculate the errors.
+
+
+METHOD: TestingAnalysis.calculate_errors(targets: str) -> list[float]
+    Calculate the errors.
+
+
+METHOD: TestingAnalysis.calculate_binary_classification_errors() -> list[list[float]]
     Calculate the binary classification errors.
 
 
-METHOD: TestingAnalysis.calculate_multiple_classification_errors(text?: str) -> list[list[float]] | list[float]
+METHOD: TestingAnalysis.calculate_binary_classification_errors(text: str) -> list[float]
+    Calculate the binary classification errors.
+
+
+METHOD: TestingAnalysis.calculate_multiple_classification_errors() -> list[list[float]]
     Calculate the multiple classification errors.
 
 
-METHOD: TestingAnalysis.calculate_normalized_squared_error(matrix: list[list[float]], matrix2: list[list[float]]) -> float
+METHOD: TestingAnalysis.calculate_multiple_classification_errors(text: str) -> list[float]
+    Calculate the multiple classification errors.
+
+
+METHOD: TestingAnalysis.calculate_normalized_squared_error(targets: list[list[float]], outputs: list[list[float]]) -> float
     Calculate the normalized squared error.
 
 
-METHOD: TestingAnalysis.calculate_cross_entropy_error(matrix: list[list[float]], matrix2: list[list[float]]) -> float
+METHOD: TestingAnalysis.calculate_cross_entropy_error(targets: list[list[float]], outputs: list[list[float]]) -> float
     Calculate the cross entropy error.
 
 
-METHOD: TestingAnalysis.calculate_cross_entropy_error_3d(data: list, matrix: list[list[float]]) -> float
+METHOD: TestingAnalysis.calculate_cross_entropy_error_3d(targets: list[list[list[float]]], outputs: list[list[float]]) -> float
     Calculate the cross entropy error 3d.
 
 
-METHOD: TestingAnalysis.calculate_weighted_squared_error(matrix: list[list[float]], matrix2: list[list[float]], values?: list[float]) -> float
+METHOD: TestingAnalysis.calculate_weighted_squared_error(targets: list[list[float]], outputs: list[list[float]], weights?: list[float]) -> float
     Calculate the weighted squared error.
 
 
-METHOD: TestingAnalysis.calculate_minkowski_error(matrix: list[list[float]], matrix2: list[list[float]], value?: float) -> float
+METHOD: TestingAnalysis.calculate_minkowski_error(targets: list[list[float]], outputs: list[list[float]], exponent?: float) -> float
     Calculate the Minkowski error.
 
 
-METHOD: TestingAnalysis.calculate_masked_accuracy(data: list, matrix: list[list[float]]) -> float
+METHOD: TestingAnalysis.calculate_masked_accuracy(targets: list[list[list[float]]], outputs: list[list[float]]) -> float
     Calculate the masked accuracy.
 
 
-METHOD: TestingAnalysis.calculate_determination(values: list[float], values2: list[float]) -> float
+METHOD: TestingAnalysis.calculate_determination(targets: list[float], outputs: list[float]) -> float
     Calculate the determination.
 
 
-METHOD: TestingAnalysis.linear_correlation(matrix?: list[list[float]], matrix2?: list[list[float]]) -> list
+METHOD: TestingAnalysis.linear_correlation(x?: list[list[float]], y?: list[list[float]]) -> list[dict[str, float | int]]
     Linear correlation.
 
 
@@ -4346,7 +4422,7 @@ METHOD: TestingAnalysis.print_linear_correlations() -> None
     Print the linear correlations on the console.
 
 
-METHOD: TestingAnalysis.perform_goodness_of_fit_analysis() -> list
+METHOD: TestingAnalysis.perform_goodness_of_fit_analysis() -> list[dict[str, float | list[float]]]
     Perform the goodness of fit analysis.
 
 
@@ -4354,7 +4430,7 @@ METHOD: TestingAnalysis.print_goodness_of_fit_analysis() -> None
     Print the goodness of fit analysis on the console.
 
 
-METHOD: TestingAnalysis.calculate_binary_classification_tests(value?: float) -> list[float]
+METHOD: TestingAnalysis.calculate_binary_classification_tests(threshold?: float) -> list[float]
     Calculate the binary classification tests.
 
 
@@ -4362,43 +4438,43 @@ METHOD: TestingAnalysis.print_binary_classification_tests() -> None
     Print the binary classification tests on the console.
 
 
-METHOD: TestingAnalysis.calculate_confusion_binary_classification(matrix: list[list[float]], matrix2: list[list[float]], value: float) -> list[list[int]]
+METHOD: TestingAnalysis.calculate_confusion_binary_classification(targets: list[list[float]], outputs: list[list[float]], threshold: float) -> list[list[int]]
     Calculate the confusion binary classification.
 
 
-METHOD: TestingAnalysis.calculate_confusion_multiple_classification(matrix: list[list[float]], matrix2: list[list[float]]) -> list[list[int]]
+METHOD: TestingAnalysis.calculate_confusion_multiple_classification(targets: list[list[float]], outputs: list[list[float]]) -> list[list[int]]
     Calculate the confusion multiple classification.
 
 
-METHOD: TestingAnalysis.calculate_multilabel_confusion(value: float) -> list[list[list[int]]]
+METHOD: TestingAnalysis.calculate_multilabel_confusion(threshold: float) -> list[list[list[int]]]
     Calculate the multilabel confusion.
 
 
-METHOD: TestingAnalysis.calculate_confusion(matrix?: list[list[float]] | float, matrix2?: list[list[float]], value?: float) -> list[list[int]]
+METHOD: TestingAnalysis.calculate_confusion(targets?: list[list[float]] | float, outputs?: list[list[float]], threshold?: float) -> list[list[int]]
     Calculate the confusion.
 
 
-METHOD: TestingAnalysis.calculate_positives_negatives_rate(matrix: list[list[float]], matrix2: list[list[float]]) -> list[int]
+METHOD: TestingAnalysis.calculate_positives_negatives_rate(targets: list[list[float]], outputs: list[list[float]]) -> list[int]
     Calculate the positives negatives rate.
 
 
-METHOD: TestingAnalysis.perform_roc_analysis() -> dict
+METHOD: TestingAnalysis.perform_roc_analysis() -> dict[str, list[list[float]] | float]
     Perform the roc analysis.
 
 
-METHOD: TestingAnalysis.calculate_roc_curve(matrix: list[list[float]], matrix2: list[list[float]]) -> list[list[float]]
+METHOD: TestingAnalysis.calculate_roc_curve(targets: list[list[float]], outputs: list[list[float]]) -> list[list[float]]
     Calculate the roc curve.
 
 
-METHOD: TestingAnalysis.calculate_area_under_curve(matrix: list[list[float]]) -> float
+METHOD: TestingAnalysis.calculate_area_under_curve(roc_curve: list[list[float]]) -> float
     Calculate the area under curve.
 
 
-METHOD: TestingAnalysis.calculate_area_under_curve_confidence_limit(matrix: list[list[float]], matrix2: list[list[float]]) -> float
+METHOD: TestingAnalysis.calculate_area_under_curve_confidence_limit(targets: list[list[float]], outputs: list[list[float]]) -> float
     Calculate the area under curve confidence limit.
 
 
-METHOD: TestingAnalysis.calculate_optimal_threshold(matrix: list[list[float]]) -> float
+METHOD: TestingAnalysis.calculate_optimal_threshold(roc_curve: list[list[float]]) -> float
     Calculate the optimal threshold.
 
 
@@ -4406,11 +4482,11 @@ METHOD: TestingAnalysis.perform_cumulative_gain_analysis() -> list[list[float]]
     Perform the cumulative gain analysis.
 
 
-METHOD: TestingAnalysis.calculate_cumulative_gain(matrix: list[list[float]], matrix2: list[list[float]]) -> list[list[float]]
+METHOD: TestingAnalysis.calculate_cumulative_gain(targets: list[list[float]], outputs: list[list[float]]) -> list[list[float]]
     Calculate the cumulative gain.
 
 
-METHOD: TestingAnalysis.calculate_negative_cumulative_gain(matrix: list[list[float]], matrix2: list[list[float]]) -> list[list[float]]
+METHOD: TestingAnalysis.calculate_negative_cumulative_gain(targets: list[list[float]], outputs: list[list[float]]) -> list[list[float]]
     Calculate the negative cumulative gain.
 
 
@@ -4418,39 +4494,39 @@ METHOD: TestingAnalysis.perform_lift_chart_analysis() -> list[list[float]]
     Perform the lift chart analysis.
 
 
-METHOD: TestingAnalysis.calculate_lift_chart(matrix: list[list[float]]) -> list[list[float]]
+METHOD: TestingAnalysis.calculate_lift_chart(cumulative_gain: list[list[float]]) -> list[list[float]]
     Calculate the lift chart.
 
 
-METHOD: TestingAnalysis.perform_kolmogorov_smirnov_analysis() -> dict
+METHOD: TestingAnalysis.perform_kolmogorov_smirnov_analysis() -> dict[str, list[list[float]] | list[float]]
     Perform the Kolmogorov Smirnov analysis.
 
 
-METHOD: TestingAnalysis.calculate_maximum_gain(matrix: list[list[float]], matrix2: list[list[float]]) -> list[float]
+METHOD: TestingAnalysis.calculate_maximum_gain(targets: list[list[float]], outputs: list[list[float]]) -> list[float]
     Calculate the maximum gain.
 
 
-METHOD: TestingAnalysis.calculate_output_histogram(matrix: list[list[float]], n?: int) -> list
+METHOD: TestingAnalysis.calculate_output_histogram(outputs: list[list[float]], bins?: int) -> list[dict[str, list[float]]]
     Calculate the output histogram.
 
 
-METHOD: TestingAnalysis.calculate_binary_classification_rates(value?: float) -> dict
+METHOD: TestingAnalysis.calculate_binary_classification_rates(threshold?: float) -> dict[str, list[int]]
     Calculate the binary classification rates.
 
 
-METHOD: TestingAnalysis.calculate_true_positive_samples(matrix: list[list[float]], matrix2: list[list[float]], indices: list[int], value: float) -> list[int]
+METHOD: TestingAnalysis.calculate_true_positive_samples(targets: list[list[float]], outputs: list[list[float]], testing_indices: list[int], threshold: float) -> list[int]
     Calculate the true positive samples.
 
 
-METHOD: TestingAnalysis.calculate_false_positive_samples(matrix: list[list[float]], matrix2: list[list[float]], indices: list[int], value: float) -> list[int]
+METHOD: TestingAnalysis.calculate_false_positive_samples(targets: list[list[float]], outputs: list[list[float]], testing_indices: list[int], threshold: float) -> list[int]
     Calculate the false positive samples.
 
 
-METHOD: TestingAnalysis.calculate_false_negative_samples(matrix: list[list[float]], matrix2: list[list[float]], indices: list[int], value: float) -> list[int]
+METHOD: TestingAnalysis.calculate_false_negative_samples(targets: list[list[float]], outputs: list[list[float]], testing_indices: list[int], threshold: float) -> list[int]
     Calculate the false negative samples.
 
 
-METHOD: TestingAnalysis.calculate_true_negative_samples(matrix: list[list[float]], matrix2: list[list[float]], indices: list[int], value: float) -> list[int]
+METHOD: TestingAnalysis.calculate_true_negative_samples(targets: list[list[float]], outputs: list[list[float]], testing_indices: list[int], threshold: float) -> list[int]
     Calculate the true negative samples.
 
 
@@ -4462,63 +4538,63 @@ METHOD: TestingAnalysis.calculate_multiple_classification_tests() -> list[list[f
     Calculate the multiple classification tests.
 
 
-METHOD: TestingAnalysis.calculate_multiple_classification_rates(matrix?: list[list[float]], matrix2?: list[list[float]], indices?: list[int]) -> list
+METHOD: TestingAnalysis.calculate_multiple_classification_rates(targets?: list[list[float]], outputs?: list[list[float]], testing_indices?: list[int]) -> list[list[list[int]]]
     Calculate the multiple classification rates.
 
 
-METHOD: TestingAnalysis.calculate_well_classified_samples(matrix: list[list[float]], matrix2: list[list[float]], names: list[str]) -> list
+METHOD: TestingAnalysis.calculate_well_classified_samples(targets: list[list[float]], outputs: list[list[float]], labels: list[str]) -> list[list[str]]
     Calculate the well classified samples.
 
 
-METHOD: TestingAnalysis.calculate_misclassified_samples(matrix: list[list[float]], matrix2: list[list[float]], names: list[str]) -> list
+METHOD: TestingAnalysis.calculate_misclassified_samples(targets: list[list[float]], outputs: list[list[float]], labels: list[str]) -> list[list[str]]
     Calculate the misclassified samples.
 
 
-METHOD: TestingAnalysis.save_confusion(text: str) -> None
+METHOD: TestingAnalysis.save_confusion(path: str) -> None
     Save the confusion.
 
 
-METHOD: TestingAnalysis.save_multiple_classification_tests(text: str) -> None
+METHOD: TestingAnalysis.save_multiple_classification_tests(path: str) -> None
     Save the multiple classification tests.
 
 
-METHOD: TestingAnalysis.save_well_classified_samples(matrix: list[list[float]], matrix2: list[list[float]], names: list[str], text: str) -> None
+METHOD: TestingAnalysis.save_well_classified_samples(targets: list[list[float]], outputs: list[list[float]], labels: list[str], path: str) -> None
     Save the well classified samples.
 
 
-METHOD: TestingAnalysis.save_misclassified_samples(matrix: list[list[float]], matrix2: list[list[float]], names: list[str], text: str) -> None
+METHOD: TestingAnalysis.save_misclassified_samples(targets: list[list[float]], outputs: list[list[float]], labels: list[str], path: str) -> None
     Save the misclassified samples.
 
 
-METHOD: TestingAnalysis.save_well_classified_samples_statistics(matrix: list[list[float]], matrix2: list[list[float]], names: list[str], text: str) -> None
+METHOD: TestingAnalysis.save_well_classified_samples_statistics(targets: list[list[float]], outputs: list[list[float]], labels: list[str], path: str) -> None
     Save the well classified samples statistics.
 
 
-METHOD: TestingAnalysis.save_misclassified_samples_statistics(matrix: list[list[float]], matrix2: list[list[float]], names: list[str], text: str) -> None
+METHOD: TestingAnalysis.save_misclassified_samples_statistics(targets: list[list[float]], outputs: list[list[float]], labels: list[str], path: str) -> None
     Save the misclassified samples statistics.
 
 
-METHOD: TestingAnalysis.save_well_classified_samples_probability_histogram(matrix: list[list[float]] | list, matrix2: list[list[float]] | str, names?: list[str], text?: str) -> None
+METHOD: TestingAnalysis.save_well_classified_samples_probability_histogram(targets: list[list[float]] | list[list[str]], outputs: list[list[float]] | str, labels?: list[str], path?: str) -> None
     Save the well classified samples probability histogram.
 
 
-METHOD: TestingAnalysis.save_misclassified_samples_probability_histogram(matrix: list[list[float]] | list, matrix2: list[list[float]] | str, names?: list[str], text?: str) -> None
+METHOD: TestingAnalysis.save_misclassified_samples_probability_histogram(targets: list[list[float]] | list[list[str]], outputs: list[list[float]] | str, labels?: list[str], path?: str) -> None
     Save the misclassified samples probability histogram.
 
 
-METHOD: TestingAnalysis.calculate_error_autocorrelation(n?: int) -> list[list[float]]
+METHOD: TestingAnalysis.calculate_error_autocorrelation(maximum_lag?: int) -> list[list[float]]
     Calculate the error autocorrelation.
 
 
-METHOD: TestingAnalysis.calculate_inputs_errors_cross_correlation(n?: int) -> list[list[float]]
+METHOD: TestingAnalysis.calculate_inputs_errors_cross_correlation(maximum_lag?: int) -> list[list[float]]
     Calculate the inputs errors cross correlation.
 
 
-METHOD: TestingAnalysis.save(text: str) -> None
+METHOD: TestingAnalysis.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: TestingAnalysis.load(text: str) -> None
+METHOD: TestingAnalysis.load(path: str) -> None
     Load from an XML file.
 
 ----------------------------------------------------------------------------
@@ -4526,7 +4602,7 @@ CLASS: OpenNN.ModelSelection
     Searches for the best number of neurons (neurons selection) and the best inputs (inputs selection). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.ModelSelection(trainingstrategy?: TrainingStrategy) -> ModelSelection
+CONSTRUCTOR: OpenNN.ModelSelection(training_strategy?: TrainingStrategy) -> ModelSelection
     A new ModelSelection.
 
 
@@ -4554,7 +4630,7 @@ METHOD: ModelSelection.get_inputs_selection() -> InputsSelection
     The inputs selection.
 
 
-METHOD: ModelSelection.set(trainingstrategy?: TrainingStrategy) -> None
+METHOD: ModelSelection.set(training_strategy?: TrainingStrategy) -> None
     Set.
 
 
@@ -4562,11 +4638,11 @@ METHOD: ModelSelection.set_default() -> None
     Set the default.
 
 
-METHOD: ModelSelection.set_neurons_selection(neurons_selection_method: NeuronsSelectionMethod) -> None
+METHOD: ModelSelection.set_neurons_selection(neurons_selection: NeuronsSelectionMethod) -> None
     Set the neurons selection.
 
 
-METHOD: ModelSelection.set_inputs_selection(inputs_selection_method: InputsSelectionMethod) -> None
+METHOD: ModelSelection.set_inputs_selection(inputs_selection: InputsSelectionMethod) -> None
     Set the inputs selection.
 
 
@@ -4574,11 +4650,11 @@ METHOD: ModelSelection.check() -> None
     Check.
 
 
-METHOD: ModelSelection.perform_neurons_selection() -> dict
+METHOD: ModelSelection.perform_neurons_selection() -> dict[str, list[int] | int | list[float] | float | str]
     Perform the neurons selection.
 
 
-METHOD: ModelSelection.perform_input_selection() -> dict
+METHOD: ModelSelection.perform_input_selection() -> dict[str, list[float] | float | list[str] | list[int] | list[bool] | int | str]
     Perform the input selection.
 
 
@@ -4586,11 +4662,11 @@ METHOD: ModelSelection.print() -> None
     Print.
 
 
-METHOD: ModelSelection.save(text: str) -> None
+METHOD: ModelSelection.save(path: str) -> None
     Save to an XML file.
 
 
-METHOD: ModelSelection.load(text: str) -> None
+METHOD: ModelSelection.load(path: str) -> None
     Load from an XML file.
 
 ----------------------------------------------------------------------------
@@ -4598,7 +4674,7 @@ CLASS: OpenNN.ResponseOptimization
     Searches the inputs of a trained network that best satisfy conditions on inputs and outputs (minimize, maximize, keep between bounds). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.ResponseOptimization(neuralnetwork?: NeuralNetwork) -> ResponseOptimization
+CONSTRUCTOR: OpenNN.ResponseOptimization(neural_network?: NeuralNetwork) -> ResponseOptimization
     A new ResponseOptimization.
 
 
@@ -4610,7 +4686,7 @@ METHOD: ResponseOptimization.closed() -> bool
     True once the resource was released.
 
 
-METHOD: ResponseOptimization.set(neuralnetwork?: NeuralNetwork) -> None
+METHOD: ResponseOptimization.set(neural_network?: NeuralNetwork) -> None
     Set.
 
 
@@ -4618,7 +4694,7 @@ METHOD: ResponseOptimization.clear_conditions(name?: str) -> None
     Clear conditions.
 
 
-METHOD: ResponseOptimization.get_condition(name: str) -> dict
+METHOD: ResponseOptimization.get_condition(name: str) -> dict[str, int | float]
     The condition.
 
 
@@ -4626,7 +4702,7 @@ METHOD: ResponseOptimization.set_condition(name: str, condition?: ConditionType,
     Set the condition.
 
 
-METHOD: ResponseOptimization.set_formula_constraint(expression: str | function, op: ConditionType, low?: float, up?: float) -> None
+METHOD: ResponseOptimization.set_formula_constraint(expression: str | function[(list[float], list[float]) -> float], op: ConditionType, low?: float, up?: float) -> None
     Set the formula constraint.
 
 
@@ -4634,15 +4710,15 @@ METHOD: ResponseOptimization.clear_formula_constraints() -> None
     Clear formula constraints.
 
 
-METHOD: ResponseOptimization.set_min_feasible_ratio(new_ratio: float) -> None
+METHOD: ResponseOptimization.set_min_feasible_ratio(ratio: float) -> None
     Set the min feasible ratio.
 
 
-METHOD: ResponseOptimization.set_max_oversample_factor(new_factor: int) -> None
+METHOD: ResponseOptimization.set_max_oversample_factor(factor: int) -> None
     Set the max oversample factor.
 
 
-METHOD: ResponseOptimization.set_fixed_history(history: list) -> None
+METHOD: ResponseOptimization.set_fixed_history(history: list[list[list[float]]]) -> None
     Set the fixed history.
 
 
@@ -4650,19 +4726,19 @@ METHOD: ResponseOptimization.set_iterations(iterations: int) -> None
     Set the iterations.
 
 
-METHOD: ResponseOptimization.set_zoom_factor(new_zoom_factor: float) -> None
+METHOD: ResponseOptimization.set_zoom_factor(zoom_factor: float) -> None
     Set the zoom factor.
 
 
-METHOD: ResponseOptimization.set_evaluations_number(new_evaluations_number: int) -> None
+METHOD: ResponseOptimization.set_evaluations_number(evaluations_number: int) -> None
     Set the evaluations number.
 
 
-METHOD: ResponseOptimization.set_relative_tolerance(new_relative_tolerance: float) -> None
+METHOD: ResponseOptimization.set_relative_tolerance(relative_tolerance: float) -> None
     Set the relative tolerance.
 
 
-METHOD: ResponseOptimization.set_deformation_domain_factor(new_deformation_domain_factor: float) -> None
+METHOD: ResponseOptimization.set_deformation_domain_factor(deformation_domain_factor: float) -> None
     Set the deformation domain factor.
 
 
@@ -4670,11 +4746,11 @@ METHOD: ResponseOptimization.get_deformation_domain_factor() -> float
     The deformation domain factor.
 
 
-METHOD: ResponseOptimization.get_descriptives(text: str) -> list
+METHOD: ResponseOptimization.get_descriptives(index: str) -> list[dict[str, str | float]]
     The descriptives.
 
 
-METHOD: ResponseOptimization.get_variables_and_descriptives(role: VariableRole) -> list
+METHOD: ResponseOptimization.get_variables_and_descriptives(role: VariableRole) -> list[list[dict[str, str | int | list[str]]] | list[dict[str, str | float]]]
     The variables and descriptives.
 
 
@@ -4682,11 +4758,11 @@ METHOD: ResponseOptimization.get_utopian_point() -> list[float]
     The utopian point.
 
 
-METHOD: ResponseOptimization.get_advised_point(pareto_front: list[list[float]], importance_scale?: list[float]) -> list
+METHOD: ResponseOptimization.get_advised_point(pareto_front: list[list[float]], importance_scale?: list[float]) -> list[int | list[float]]
     The advised point.
 
 
-METHOD: ResponseOptimization.combine_input(present_random_values: list[list[float]]) -> list
+METHOD: ResponseOptimization.combine_input(present_random_values: list[list[float]]) -> list[list[list[float]]]
     Combine input.
 
 
@@ -4694,7 +4770,7 @@ METHOD: ResponseOptimization.calculate_outputs(input: list[list[float]]) -> list
     Calculate the outputs.
 
 
-METHOD: ResponseOptimization.calculate_pareto(inputs: list[list[float]], outputs: list[list[float]], objective_matrix: list[list[float]]) -> list
+METHOD: ResponseOptimization.calculate_pareto(inputs: list[list[float]], outputs: list[list[float]], objective_matrix: list[list[float]]) -> list[list[list[float]]]
     Calculate the pareto.
 
 
@@ -4718,7 +4794,7 @@ CLASS: OpenNN.ModelExpression
     Writes a trained network as source code in C, Python or JavaScript. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.ModelExpression(neuralnetwork: NeuralNetwork) -> ModelExpression
+CONSTRUCTOR: OpenNN.ModelExpression(neural_network: NeuralNetwork) -> ModelExpression
     A new ModelExpression.
 
 
@@ -4754,7 +4830,7 @@ METHOD: ModelExpression.write_softmax_c() -> str
     The softmax c, as text.
 
 
-METHOD: ModelExpression.get_expression_c(data: list) -> str
+METHOD: ModelExpression.get_expression_c(variables: list[dict[str, str | int | list[str]]]) -> str
     The expression c.
 
 
@@ -4766,7 +4842,7 @@ METHOD: ModelExpression.write_subheader_python() -> str
     The subheader python, as text.
 
 
-METHOD: ModelExpression.get_expression_python(data: list) -> str
+METHOD: ModelExpression.get_expression_python(variables: list[dict[str, str | int | list[str]]]) -> str
     The expression python.
 
 
@@ -4778,7 +4854,7 @@ METHOD: ModelExpression.write_subheader_api() -> str
     The subheader api, as text.
 
 
-METHOD: ModelExpression.get_expression_api(data: list) -> str
+METHOD: ModelExpression.get_expression_api(variables: list[dict[str, str | int | list[str]]]) -> str
     The expression api.
 
 
@@ -4814,7 +4890,7 @@ METHOD: ModelExpression.subheader_javascript() -> str
     Subheader javascript.
 
 
-METHOD: ModelExpression.get_expression_javascript(data: list) -> str
+METHOD: ModelExpression.get_expression_javascript(variables: list[dict[str, str | int | list[str]]]) -> str
     The expression javascript.
 
 
@@ -4834,19 +4910,19 @@ METHOD: ModelExpression.fix_output_names(names: list[str]) -> list[str]
     Fix output names.
 
 
-METHOD: ModelExpression.save_python(text: str, data: list) -> None
+METHOD: ModelExpression.save_python(path: str, variables: list[dict[str, str | int | list[str]]]) -> None
     Save the python.
 
 
-METHOD: ModelExpression.save_c(text: str, data: list) -> None
+METHOD: ModelExpression.save_c(path: str, variables: list[dict[str, str | int | list[str]]]) -> None
     Save the c.
 
 
-METHOD: ModelExpression.save_javascript(text: str, data: list) -> None
+METHOD: ModelExpression.save_javascript(path: str, variables: list[dict[str, str | int | list[str]]]) -> None
     Save the javascript.
 
 
-METHOD: ModelExpression.save_api(text: str, data: list) -> None
+METHOD: ModelExpression.save_api(path: str, variables: list[dict[str, str | int | list[str]]]) -> None
     Save the api.
 
 ----------------------------------------------------------------------------
@@ -4854,7 +4930,7 @@ CLASS: OpenNN.KMeans
     K-means clustering of the rows of a matrix. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 
 
-CONSTRUCTOR: OpenNN.KMeans(clusters?: int, n?: int) -> KMeans
+CONSTRUCTOR: OpenNN.KMeans(clusters?: int, maximum_iterations?: int) -> KMeans
     A new KMeans.
 
 
@@ -4866,11 +4942,11 @@ METHOD: KMeans.closed() -> bool
     True once the resource was released.
 
 
-METHOD: KMeans.calculate_outputs(matrix: list[list[float]]) -> list[int]
+METHOD: KMeans.calculate_outputs(inputs: list[list[float]]) -> list[int]
     Calculate the outputs.
 
 
-METHOD: KMeans.elbow_method(matrix: list[list[float]], n?: int) -> list[float]
+METHOD: KMeans.elbow_method(data: list[list[float]], maximum_clusters?: int) -> list[float]
     Elbow method.
 
 
@@ -4894,9 +4970,9 @@ METHOD: KMeans.fit(matrix: list[list[float]]) -> None
     Fit.
 
 
-METHOD: KMeans.set_cluster_number(n: int) -> None
+METHOD: KMeans.set_cluster_number(cluster_number: int) -> None
     Set the cluster number.
 
 
-METHOD: KMeans.set_centers_random(matrix: list[list[float]]) -> None
+METHOD: KMeans.set_centers_random(data: list[list[float]]) -> None
     Set the centers random.

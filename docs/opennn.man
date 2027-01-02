@@ -4,11 +4,11 @@ OpenNN \- Neural networks with OpenNN 8.0.1: datasets, networks built from layer
 .SH SYNOPSIS
 import OpenNN
 .SH FUNCTION
-.B OpenNN.minimum(matrix: list[list[float]] | list[float], indices?: list[int]) \-> float
+.B OpenNN.minimum(values: list[list[float]] | list[float], indices?: list[int]) \-> float
 .PP
 Minimum.
 .SH FUNCTION
-.B OpenNN.maximum(matrix: list[list[float]] | list[float], indices?: list[int]) \-> float
+.B OpenNN.maximum(values: list[list[float]] | list[float], indices?: list[int]) \-> float
 .PP
 Maximum.
 .SH FUNCTION
@@ -16,11 +16,39 @@ Maximum.
 .PP
 Range.
 .SH FUNCTION
-.B OpenNN.mean(values: list[float] | list[list[float]], n?: int | list[int], n2?: int | list[int]) \-> float | list[float]
+.B OpenNN.mean(values: list[float]) \-> float
 .PP
 Mean.
 .SH FUNCTION
-.B OpenNN.median(values: list[float] | list[list[float]], n?: int | list[int], indices?: list[int]) \-> float | list[float]
+.B OpenNN.mean(values: list[float], row_indices: int, column_indices: int) \-> float
+.PP
+Mean.
+.SH FUNCTION
+.B OpenNN.mean(values: list[list[float]], row_indices: int) \-> float
+.PP
+Mean.
+.SH FUNCTION
+.B OpenNN.mean(values: list[list[float]]) \-> list[float]
+.PP
+Mean.
+.SH FUNCTION
+.B OpenNN.mean(values: list[list[float]], row_indices: list[int], column_indices: list[int]) \-> list[float]
+.PP
+Mean.
+.SH FUNCTION
+.B OpenNN.median(values: list[float]) \-> float
+.PP
+Median.
+.SH FUNCTION
+.B OpenNN.median(values: list[list[float]], row_indices: int) \-> float
+.PP
+Median.
+.SH FUNCTION
+.B OpenNN.median(values: list[list[float]]) \-> list[float]
+.PP
+Median.
+.SH FUNCTION
+.B OpenNN.median(values: list[list[float]], row_indices: list[int], column_indices: list[int]) \-> list[float]
 .PP
 Median.
 .SH FUNCTION
@@ -36,27 +64,27 @@ Standard deviation.
 .PP
 Quartiles.
 .SH FUNCTION
-.B OpenNN.box_plot(values: list[float], indices?: list[int]) \-> dict
+.B OpenNN.box_plot(values: list[float], indices?: list[int]) \-> dict[str, float]
 .PP
 Box plot.
 .SH FUNCTION
-.B OpenNN.vector_descriptives(values: list[float]) \-> dict
+.B OpenNN.vector_descriptives(values: list[float]) \-> dict[str, str | float]
 .PP
 Vector descriptives.
 .SH FUNCTION
-.B OpenNN.descriptives(matrix: list[list[float]], indices?: list[int], indices2?: list[int]) \-> list
+.B OpenNN.descriptives(matrix: list[list[float]], row_indices?: list[int], column_indices?: list[int]) \-> list[dict[str, str | float]]
 .PP
 Descriptives.
 .SH FUNCTION
-.B OpenNN.histogram(values: list[float] | list[bool], n?: int) \-> dict
+.B OpenNN.histogram(values: list[float] | list[bool], bins?: int) \-> dict[str, list[float]]
 .PP
 Histogram.
 .SH FUNCTION
-.B OpenNN.histogram_centered(values: list[float], value?: float, n?: int) \-> dict
+.B OpenNN.histogram_centered(values: list[float], center?: float, bins?: int) \-> dict[str, list[float]]
 .PP
 Histogram centered.
 .SH FUNCTION
-.B OpenNN.histograms(matrix: list[list[float]], n?: int) \-> list
+.B OpenNN.histograms(matrix: list[list[float]], bins?: int) \-> list[dict[str, list[float]]]
 .PP
 Histograms.
 .SH FUNCTION
@@ -64,7 +92,7 @@ Histograms.
 .PP
 Minimal index.
 .SH FUNCTION
-.B OpenNN.minimal_indices(values: list[float] | list[list[float]], n?: int) \-> list[int]
+.B OpenNN.minimal_indices(values: list[float] | list[list[float]], count?: int) \-> list[int]
 .PP
 Minimal indices.
 .SH FUNCTION
@@ -72,7 +100,7 @@ Minimal indices.
 .PP
 Maximal index.
 .SH FUNCTION
-.B OpenNN.maximal_indices(values: list[float] | list[list[float]], n?: int) \-> list[int]
+.B OpenNN.maximal_indices(values: list[float] | list[list[float]], count?: int) \-> list[int]
 .PP
 Maximal indices.
 .SH FUNCTION
@@ -80,51 +108,51 @@ Maximal indices.
 .PP
 Percentiles.
 .SH FUNCTION
-.B OpenNN.linear_correlation(values: list[float], values2: list[float]) \-> dict
+.B OpenNN.linear_correlation(x: list[float], y: list[float]) \-> dict[str, float | int]
 .PP
 Linear correlation.
 .SH FUNCTION
-.B OpenNN.logarithmic_correlation(values: list[float], values2: list[float]) \-> dict
+.B OpenNN.logarithmic_correlation(x: list[float], y: list[float]) \-> dict[str, float | int]
 .PP
 Logarithmic correlation.
 .SH FUNCTION
-.B OpenNN.exponential_correlation(values: list[float], values2: list[float]) \-> dict
+.B OpenNN.exponential_correlation(x: list[float], y: list[float]) \-> dict[str, float | int]
 .PP
 Exponential correlation.
 .SH FUNCTION
-.B OpenNN.power_correlation(values: list[float], values2: list[float]) \-> dict
+.B OpenNN.power_correlation(x: list[float], y: list[float]) \-> dict[str, float | int]
 .PP
 Power correlation.
 .SH FUNCTION
-.B OpenNN.logistic_correlation_vector_vector(values: list[float], values2: list[float]) \-> dict
+.B OpenNN.logistic_correlation_vector_vector(x: list[float], y: list[float]) \-> dict[str, float | int]
 .PP
 Logistic correlation vector vector.
 .SH FUNCTION
-.B OpenNN.logistic_correlation_vector_matrix(values: list[float], matrix: list[list[float]]) \-> dict
+.B OpenNN.logistic_correlation_vector_matrix(x: list[float], y: list[list[float]]) \-> dict[str, float | int]
 .PP
 Logistic correlation vector matrix.
 .SH FUNCTION
-.B OpenNN.logistic_correlation_matrix_vector(matrix: list[list[float]], values: list[float]) \-> dict
+.B OpenNN.logistic_correlation_matrix_vector(x: list[list[float]], y: list[float]) \-> dict[str, float | int]
 .PP
 Logistic correlation matrix vector.
 .SH FUNCTION
-.B OpenNN.logistic_correlation_matrix_matrix(matrix: list[list[float]], matrix2: list[list[float]]) \-> dict
+.B OpenNN.logistic_correlation_matrix_matrix(x: list[list[float]], y: list[list[float]]) \-> dict[str, float | int]
 .PP
 Logistic correlation matrix matrix.
 .SH FUNCTION
-.B OpenNN.point_biserial_correlation(continuous: list[float], binary: list[float]) \-> dict
+.B OpenNN.point_biserial_correlation(continuous: list[float], binary: list[float]) \-> dict[str, float | int]
 .PP
 Point biserial correlation.
 .SH FUNCTION
-.B OpenNN.eta_squared_correlation(continuous: list[float], categorical: list[list[float]]) \-> dict
+.B OpenNN.eta_squared_correlation(continuous: list[float], categorical: list[list[float]]) \-> dict[str, float | int]
 .PP
 Eta squared correlation.
 .SH FUNCTION
-.B OpenNN.correlation(matrix: list[list[float]], matrix2: list[list[float]]) \-> dict
+.B OpenNN.correlation(x: list[list[float]], y: list[list[float]]) \-> dict[str, float | int]
 .PP
 Correlation.
 .SH FUNCTION
-.B OpenNN.linear_correlation_spearman(values: list[float], values2: list[float]) \-> dict
+.B OpenNN.linear_correlation_spearman(x: list[float], y: list[float]) \-> dict[str, float | int]
 .PP
 Linear correlation spearman.
 .SH FUNCTION
@@ -132,35 +160,35 @@ Linear correlation spearman.
 .PP
 Calculate the spearman ranks.
 .SH FUNCTION
-.B OpenNN.logistic_correlation_vector_vector_spearman(values: list[float], values2: list[float]) \-> dict
+.B OpenNN.logistic_correlation_vector_vector_spearman(x: list[float], y: list[float]) \-> dict[str, float | int]
 .PP
 Logistic correlation vector vector spearman.
 .SH FUNCTION
-.B OpenNN.correlation_spearman(matrix: list[list[float]], matrix2: list[list[float]]) \-> dict
+.B OpenNN.correlation_spearman(x: list[list[float]], y: list[list[float]]) \-> dict[str, float | int]
 .PP
 Correlation spearman.
 .SH FUNCTION
-.B OpenNN.r_correlation_to_z_correlation(value: float) \-> float
+.B OpenNN.r_correlation_to_z_correlation(r: float) \-> float
 .PP
 R correlation to z correlation.
 .SH FUNCTION
-.B OpenNN.z_correlation_to_r_correlation(value: float) \-> float
+.B OpenNN.z_correlation_to_r_correlation(z: float) \-> float
 .PP
 Z correlation to r correlation.
 .SH FUNCTION
-.B OpenNN.confidence_interval_z_correlation(value: float, n: int) \-> list[float]
+.B OpenNN.confidence_interval_z_correlation(z: float, samples_number: int) \-> list[float]
 .PP
 Confidence interval z correlation.
 .SH FUNCTION
-.B OpenNN.autocorrelations(values: list[float], n?: int) \-> list[float]
+.B OpenNN.autocorrelations(values: list[float], maximum_lag?: int) \-> list[float]
 .PP
 Autocorrelations.
 .SH FUNCTION
-.B OpenNN.cross_correlations(values: list[float], values2: list[float], n: int) \-> list[float]
+.B OpenNN.cross_correlations(x: list[float], y: list[float], maximum_lag: int) \-> list[float]
 .PP
 Cross correlations.
 .SH FUNCTION
-.B OpenNN.get_correlation_values(data: list) \-> list[list[float]]
+.B OpenNN.get_correlation_values(correlations: list[list[dict[str, float | int]]]) \-> list[list[float]]
 .PP
 The correlation values.
 .SH FUNCTION
@@ -168,87 +196,87 @@ The correlation values.
 .PP
 Register optimization algorithms.
 .SH FUNCTION
-.B OpenNN.scale_mean_standard_deviation(matrix: list[list[float]], n: int, info: dict) \-> None
+.B OpenNN.scale_mean_standard_deviation(matrix: list[list[float]], column: int, descriptives: dict[str, str | float]) \-> None
 .PP
 Scale the mean standard deviation.
 .SH FUNCTION
-.B OpenNN.scale_standard_deviation(matrix: list[list[float]], n: int, info: dict) \-> None
+.B OpenNN.scale_standard_deviation(matrix: list[list[float]], column: int, descriptives: dict[str, str | float]) \-> None
 .PP
 Scale the standard deviation.
 .SH FUNCTION
-.B OpenNN.scale_minimum_maximum(matrix: list[list[float]], n: int, info: dict, value?: float, value2?: float) \-> None
+.B OpenNN.scale_minimum_maximum(matrix: list[list[float]], column: int, descriptives: dict[str, str | float], minimum?: float, maximum?: float) \-> None
 .PP
 Scale the minimum maximum.
 .SH FUNCTION
-.B OpenNN.scale_logarithmic(matrix: list[list[float]], n: int) \-> None
+.B OpenNN.scale_logarithmic(matrix: list[list[float]], column: int) \-> None
 .PP
 Scale the logarithmic.
 .SH FUNCTION
-.B OpenNN.scale_mean_standard_deviation_3d(data: list, n: int, info: dict) \-> None
+.B OpenNN.scale_mean_standard_deviation_3d(data: list[list[list[float]]], column: int, descriptives: dict[str, str | float]) \-> None
 .PP
 Scale the mean standard deviation 3d.
 .SH FUNCTION
-.B OpenNN.scale_standard_deviation_3d(data: list, n: int, info: dict) \-> None
+.B OpenNN.scale_standard_deviation_3d(data: list[list[list[float]]], column: int, descriptives: dict[str, str | float]) \-> None
 .PP
 Scale the standard deviation 3d.
 .SH FUNCTION
-.B OpenNN.scale_minimum_maximum_3d(data: list, n: int, info: dict, value: float, value2: float) \-> None
+.B OpenNN.scale_minimum_maximum_3d(data: list[list[list[float]]], column: int, descriptives: dict[str, str | float], minimum: float, maximum: float) \-> None
 .PP
 Scale the minimum maximum 3d.
 .SH FUNCTION
-.B OpenNN.scale_logarithmic_3d(data: list, n: int) \-> None
+.B OpenNN.scale_logarithmic_3d(data: list[list[list[float]]], column: int) \-> None
 .PP
 Scale the logarithmic 3d.
 .SH FUNCTION
-.B OpenNN.unscale_minimum_maximum(matrix: list[list[float]], n: int, info: dict, value?: float, value2?: float) \-> None
+.B OpenNN.unscale_minimum_maximum(matrix: list[list[float]], column: int, descriptives: dict[str, str | float], minimum?: float, maximum?: float) \-> None
 .PP
 Undo the scaling of the minimum maximum.
 .SH FUNCTION
-.B OpenNN.unscale_mean_standard_deviation(matrix: list[list[float]], n: int, info: dict) \-> None
+.B OpenNN.unscale_mean_standard_deviation(matrix: list[list[float]], column: int, descriptives: dict[str, str | float]) \-> None
 .PP
 Undo the scaling of the mean standard deviation.
 .SH FUNCTION
-.B OpenNN.unscale_standard_deviation(matrix: list[list[float]], n: int, info: dict) \-> None
+.B OpenNN.unscale_standard_deviation(matrix: list[list[float]], column: int, descriptives: dict[str, str | float]) \-> None
 .PP
 Undo the scaling of the standard deviation.
 .SH FUNCTION
-.B OpenNN.unscale_logarithmic(matrix: list[list[float]], n: int) \-> None
+.B OpenNN.unscale_logarithmic(matrix: list[list[float]], column: int) \-> None
 .PP
 Undo the scaling of the logarithmic.
 .SH FUNCTION
-.B OpenNN.unscale_image_minimum_maximum(matrix: list[list[float]], n: int) \-> None
+.B OpenNN.unscale_image_minimum_maximum(matrix: list[list[float]], column: int) \-> None
 .PP
 Undo the scaling of the image minimum maximum.
 .SH FUNCTION
-.B OpenNN.load_image(text: str) \-> list
+.B OpenNN.load_image(path: str) \-> list[list[list[float]]]
 .PP
 Load the image.
 .SH FUNCTION
-.B OpenNN.resize_image(data: list, n: int, n2: int) \-> list
+.B OpenNN.resize_image(image: list[list[list[float]]], width: int, height: int) \-> list[list[list[float]]]
 .PP
 Resize image.
 .SH FUNCTION
-.B OpenNN.reflect_image_x(data: list) \-> None
+.B OpenNN.reflect_image_x(image: list[list[list[float]]]) \-> None
 .PP
 Reflect image x.
 .SH FUNCTION
-.B OpenNN.reflect_image_y(data: list) \-> None
+.B OpenNN.reflect_image_y(image: list[list[list[float]]]) \-> None
 .PP
 Reflect image y.
 .SH FUNCTION
-.B OpenNN.rotate_image(data: list, data2: list, value: float) \-> None
+.B OpenNN.rotate_image(image: list[list[list[float]]], result: list[list[list[float]]], angle: float) \-> None
 .PP
 Rotate image.
 .SH FUNCTION
-.B OpenNN.translate_image_x(data: list, data2: list, n: int) \-> None
+.B OpenNN.translate_image_x(image: list[list[list[float]]], result: list[list[list[float]]], shift: int) \-> None
 .PP
 Translate image x.
 .SH FUNCTION
-.B OpenNN.translate_image_y(data: list, data2: list, n: int) \-> None
+.B OpenNN.translate_image_y(image: list[list[list[float]]], result: list[list[list[float]]], shift: int) \-> None
 .PP
 Translate image y.
 .SH FUNCTION
-.B OpenNN.set_seed(n: int) \-> None
+.B OpenNN.set_seed(seed: int) \-> None
 .PP
 Set the seed.
 .SH FUNCTION
@@ -256,39 +284,39 @@ Set the seed.
 .PP
 The seed.
 .SH FUNCTION
-.B OpenNN.random_uniform(value?: float, value2?: float) \-> float
+.B OpenNN.random_uniform(minimum?: float, maximum?: float) \-> float
 .PP
 Random uniform.
 .SH FUNCTION
-.B OpenNN.random_normal(value?: float, value2?: float) \-> float
+.B OpenNN.random_normal(mean?: float, standard_deviation?: float) \-> float
 .PP
 Random normal.
 .SH FUNCTION
-.B OpenNN.random_integer(n: int, n2: int) \-> int
+.B OpenNN.random_integer(minimum: int, maximum: int) \-> int
 .PP
 Random integer.
 .SH FUNCTION
-.B OpenNN.random_bool(value?: float) \-> bool
+.B OpenNN.random_bool(probability?: float) \-> bool
 .PP
 Random bool.
 .SH FUNCTION
-.B OpenNN.set_random_uniform(values: list[float] | list[list[float]], value?: float, value2?: float) \-> None
+.B OpenNN.set_random_uniform(values: list[float] | list[list[float]], minimum?: float, maximum?: float) \-> None
 .PP
 Set the random uniform.
 .SH FUNCTION
-.B OpenNN.set_random_integer(matrix: list[list[float]], n: int, n2: int) \-> None
+.B OpenNN.set_random_integer(matrix: list[list[float]], minimum: int, maximum: int) \-> None
 .PP
 Set the random integer.
 .SH FUNCTION
-.B OpenNN.shuffle(v: list[bool]) \-> None
+.B OpenNN.shuffle(values: list[bool]) \-> None
 .PP
 Shuffle.
 .SH FUNCTION
-.B OpenNN.shuffle_vector_blocks(indices: list[int], n?: int) \-> None
+.B OpenNN.shuffle_vector_blocks(values: list[int], block_size?: int) \-> None
 .PP
 Shuffle vector blocks.
 .SH FUNCTION
-.B OpenNN.get_random_element(indices: list[int]) \-> int
+.B OpenNN.get_random_element(values: list[int]) \-> int
 .PP
 The random element.
 .SH ENUM
@@ -392,7 +420,7 @@ OpenNN's VariableType. Members: NONE = 0, NUMERIC = 1, BINARY = 2, CATEGORICAL =
 .PP
 A table of samples (rows) and variables (columns), with a role for each: a VariableRole (INPUT, TARGET, TIME, ...) for variables, a SampleRole (TRAINING, VALIDATION, TESTING, NONE) for samples. Read from a CSV file or filled with set_data. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Dataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) \-> Dataset
+.B OpenNN.Dataset(samples_number_or_path?: int | str, input_shape_or_separator?: list[int] | str, target_shape_or_has_header?: list[int] | bool, has_sample_ids?: bool, codification?: Codification) \-> Dataset
 .PP
 A new Dataset.
 .SH METHOD
@@ -420,7 +448,7 @@ The sample indices.
 .PP
 The used sample indices.
 .SH METHOD
-.B Dataset.get_sample_role(n: int) \-> SampleRole
+.B Dataset.get_sample_role(sample: int) \-> SampleRole
 .PP
 The sample role.
 .SH METHOD
@@ -444,15 +472,15 @@ The variables number.
 .PP
 The used variables number.
 .SH METHOD
-.B Dataset.get_variables(variable_role?: VariableRole) \-> list
+.B Dataset.get_variables(variable_role?: VariableRole) \-> list[dict[str, str | int | list[str]]]
 .PP
 The variables.
 .SH METHOD
-.B Dataset.get_variable_index(text: str | int) \-> int
+.B Dataset.get_variable_index(variable: str | int) \-> int
 .PP
 The variable index.
 .SH METHOD
-.B Dataset.get_variable_indices(variable_role: VariableRole) \-> list[int]
+.B Dataset.get_variable_indices(selection: VariableRole) \-> list[int]
 .PP
 The variable indices.
 .SH METHOD
@@ -484,7 +512,15 @@ The used features number.
 .PP
 The feature names.
 .SH METHOD
-.B Dataset.get_feature_indices(n?: int | VariableRole) \-> list[list[int]] | list[int]
+.B Dataset.get_feature_indices() \-> list[list[int]]
+.PP
+The feature indices.
+.SH METHOD
+.B Dataset.get_feature_indices(role: int) \-> list[int]
+.PP
+The feature indices.
+.SH METHOD
+.B Dataset.get_feature_indices(role: VariableRole) \-> list[int]
 .PP
 The feature indices.
 .SH METHOD
@@ -516,31 +552,31 @@ The data samples.
 .PP
 The feature data.
 .SH METHOD
-.B Dataset.get_data_from_indices(indices: list[int], indices2: list[int]) \-> list[list[float]]
+.B Dataset.get_data_from_indices(samples: list[int], variables: list[int]) \-> list[list[float]]
 .PP
 The data from indices.
 .SH METHOD
-.B Dataset.get_sample_data(n: int, indices?: list[int]) \-> list[float]
+.B Dataset.get_sample_data(sample: int, variables?: list[int]) \-> list[float]
 .PP
 The sample data.
 .SH METHOD
-.B Dataset.get_sample_input_data(n: int) \-> list[list[float]]
+.B Dataset.get_sample_input_data(sample: int) \-> list[list[float]]
 .PP
 The sample input data.
 .SH METHOD
-.B Dataset.get_sample_target_data(n: int) \-> list[list[float]]
+.B Dataset.get_sample_target_data(sample: int) \-> list[list[float]]
 .PP
 The sample target data.
 .SH METHOD
-.B Dataset.get_variable_data(n: int | str, indices?: list[int]) \-> list[list[float]]
+.B Dataset.get_variable_data(variable: int | str, samples?: list[int]) \-> list[list[float]]
 .PP
 The variable data.
 .SH METHOD
-.B Dataset.get_sample_category(n: int, n2: int) \-> str
+.B Dataset.get_sample_category(sample: int, variable: int) \-> str
 .PP
 The sample category.
 .SH METHOD
-.B Dataset.get_sample(n: int) \-> list[float]
+.B Dataset.get_sample(sample: int) \-> list[float]
 .PP
 The sample.
 .SH METHOD
@@ -624,7 +660,7 @@ The input shape.
 .PP
 The target shape.
 .SH METHOD
-.B Dataset.set(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) \-> None
+.B Dataset.set(samples_number_or_path?: int | str, input_shape_or_separator?: list[int] | str, target_shape_or_has_header?: list[int] | bool, has_sample_ids?: bool, codification?: Codification) \-> None
 .PP
 Set.
 .SH METHOD
@@ -632,15 +668,15 @@ Set.
 .PP
 Set the default.
 .SH METHOD
-.B Dataset.set_sample_roles(sample_role: SampleRole | list[SampleRole] | list[int], sample_role2?: SampleRole) \-> None
+.B Dataset.set_sample_roles(sample_roles: SampleRole | list[SampleRole] | list[int], sample_role?: SampleRole) \-> None
 .PP
 Set the sample roles.
 .SH METHOD
-.B Dataset.set_sample_role(n: int, sample_role: SampleRole) \-> None
+.B Dataset.set_sample_role(sample: int, role: SampleRole) \-> None
 .PP
 Set the sample role.
 .SH METHOD
-.B Dataset.set_variables(data: list | VariableRole) \-> None
+.B Dataset.set_variables(variables: list[dict[str, str | int | list[str]]] | VariableRole) \-> None
 .PP
 Set the variables.
 .SH METHOD
@@ -656,11 +692,11 @@ Set the default variable roles.
 .PP
 Set the default variable roles forecasting.
 .SH METHOD
-.B Dataset.set_variable_roles(arg: list[VariableRole] | VariableRole) \-> None
+.B Dataset.set_variable_roles(variable_roles: list[VariableRole] | VariableRole) \-> None
 .PP
 Set the variable roles.
 .SH METHOD
-.B Dataset.set_variable_indices(indices: list[int], indices2: list[int]) \-> None
+.B Dataset.set_variable_indices(inputs: list[int], targets: list[int]) \-> None
 .PP
 Set the variable indices.
 .SH METHOD
@@ -668,27 +704,27 @@ Set the variable indices.
 .PP
 Set the input variables unused.
 .SH METHOD
-.B Dataset.set_variable_role(n: int | str, variable_role: VariableRole) \-> None
+.B Dataset.set_variable_role(variable: int | str, role: VariableRole) \-> None
 .PP
 Set the variable role.
 .SH METHOD
-.B Dataset.set_variable_type(n: int | str, variable_type: VariableType) \-> None
+.B Dataset.set_variable_type(variable: int | str, type: VariableType) \-> None
 .PP
 Set the variable type.
 .SH METHOD
-.B Dataset.set_variable_types(variable_type: VariableType) \-> None
+.B Dataset.set_variable_types(type: VariableType) \-> None
 .PP
 Set the variable types.
 .SH METHOD
-.B Dataset.set_variable_names(names: list[str]) \-> None
+.B Dataset.set_variable_names(variable_names: list[str]) \-> None
 .PP
 Set the variable names.
 .SH METHOD
-.B Dataset.set_variables_number(n: int) \-> None
+.B Dataset.set_variables_number(variables_number: int) \-> None
 .PP
 Set the variables number.
 .SH METHOD
-.B Dataset.set_variable_scalers(scaler: Scaler | list[Scaler]) \-> None
+.B Dataset.set_variable_scalers(variable_scalers: Scaler | list[Scaler]) \-> None
 .PP
 Set the variable scalers.
 .SH METHOD
@@ -700,27 +736,27 @@ Set the binary variables.
 .PP
 Mark as unused: constant variables.
 .SH METHOD
-.B Dataset.set_feature_names(names: list[str]) \-> None
+.B Dataset.set_feature_names(feature_names: list[str]) \-> None
 .PP
 Set the feature names.
 .SH METHOD
-.B Dataset.set_shape(variable_role: VariableRole, indices: list[int]) \-> None
+.B Dataset.set_shape(role: VariableRole, shape: list[int]) \-> None
 .PP
 Set the shape.
 .SH METHOD
-.B Dataset.set_data(matrix: list[list[float]]) \-> None
+.B Dataset.set_data(data: list[list[float]]) \-> None
 .PP
 Replace all the data with a matrix (a list of rows).
 .SH METHOD
-.B Dataset.set_data_path(text: str) \-> None
+.B Dataset.set_data_path(path: str) \-> None
 .PP
 Set the data path.
 .SH METHOD
-.B Dataset.set_has_header(flag: bool) \-> None
+.B Dataset.set_has_header(has_header: bool) \-> None
 .PP
 Set the has header.
 .SH METHOD
-.B Dataset.set_has_ids(flag: bool) \-> None
+.B Dataset.set_has_ids(has_ids: bool) \-> None
 .PP
 Set the has ids.
 .SH METHOD
@@ -728,11 +764,11 @@ Set the has ids.
 .PP
 Set the separator.
 .SH METHOD
-.B Dataset.set_separator_string(text: str) \-> None
+.B Dataset.set_separator_string(separator_string: str) \-> None
 .PP
 Set the separator string.
 .SH METHOD
-.B Dataset.set_separator_name(separator: Separator) \-> None
+.B Dataset.set_separator_name(separator_name: Separator) \-> None
 .PP
 Set the separator name.
 .SH METHOD
@@ -740,7 +776,7 @@ Set the separator name.
 .PP
 Set the codification.
 .SH METHOD
-.B Dataset.set_missing_values_label(text: str) \-> None
+.B Dataset.set_missing_values_label(missing_values_label: str) \-> None
 .PP
 Set the missing values label.
 .SH METHOD
@@ -748,15 +784,15 @@ Set the missing values label.
 .PP
 Set the missing values method.
 .SH METHOD
-.B Dataset.set_gmt(n: int) \-> None
+.B Dataset.set_gmt(gmt: int) \-> None
 .PP
 Set the gmt.
 .SH METHOD
-.B Dataset.set_display(flag: bool) \-> None
+.B Dataset.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
-.B Dataset.is_sample_used(n: int) \-> bool
+.B Dataset.is_sample_used(sample: int) \-> bool
 .PP
 True when it is sample used.
 .SH METHOD
@@ -792,35 +828,35 @@ Give the samples the roles Training, Validation and Testing in order, in these p
 .PP
 Give the samples the roles Training, Validation and Testing at random, in these proportions.
 .SH METHOD
-.B Dataset.unuse_uncorrelated_variables(value?: float) \-> list[str]
+.B Dataset.unuse_uncorrelated_variables(minimum_correlation?: float) \-> list[str]
 .PP
 Mark as unused: uncorrelated variables.
 .SH METHOD
-.B Dataset.unuse_collinear_variables(value?: float) \-> list[str]
+.B Dataset.unuse_collinear_variables(maximum_correlation?: float) \-> list[str]
 .PP
 Mark as unused: collinear variables.
 .SH METHOD
-.B Dataset.set_data_constant(value: float) \-> None
+.B Dataset.set_data_constant(data_constant: float) \-> None
 .PP
 Set the data constant.
 .SH METHOD
-.B Dataset.calculate_feature_descriptives(variable_role?: VariableRole) \-> list
+.B Dataset.calculate_feature_descriptives(variable_role?: VariableRole) \-> list[dict[str, str | float]]
 .PP
 Calculate the feature descriptives.
 .SH METHOD
-.B Dataset.calculate_variable_descriptives_positive_samples() \-> list
+.B Dataset.calculate_variable_descriptives_positive_samples() \-> list[dict[str, str | float]]
 .PP
 Calculate the variable descriptives positive samples.
 .SH METHOD
-.B Dataset.calculate_variable_descriptives_negative_samples() \-> list
+.B Dataset.calculate_variable_descriptives_negative_samples() \-> list[dict[str, str | float]]
 .PP
 Calculate the variable descriptives negative samples.
 .SH METHOD
-.B Dataset.calculate_variable_descriptives_categories(n: int) \-> list
+.B Dataset.calculate_variable_descriptives_categories(variable: int) \-> list[dict[str, str | float]]
 .PP
 Calculate the variable descriptives categories.
 .SH METHOD
-.B Dataset.calculate_testing_target_variable_descriptives() \-> list
+.B Dataset.calculate_testing_target_variable_descriptives() \-> list[dict[str, str | float]]
 .PP
 Calculate the testing target variable descriptives.
 .SH METHOD
@@ -828,27 +864,27 @@ Calculate the testing target variable descriptives.
 .PP
 Calculate the means.
 .SH METHOD
-.B Dataset.calculate_used_negatives(n: int) \-> int
+.B Dataset.calculate_used_negatives(target: int) \-> int
 .PP
 Calculate the used negatives.
 .SH METHOD
-.B Dataset.calculate_negatives(n: int, sample_role: SampleRole) \-> int
+.B Dataset.calculate_negatives(target: int, sample_role: SampleRole) \-> int
 .PP
 Calculate the negatives.
 .SH METHOD
-.B Dataset.calculate_variable_distributions(n?: int) \-> list
+.B Dataset.calculate_variable_distributions(bins?: int) \-> list[dict[str, list[float]]]
 .PP
 Calculate the variable distributions.
 .SH METHOD
-.B Dataset.calculate_variables_box_plots() \-> list
+.B Dataset.calculate_variables_box_plots() \-> list[dict[str, float]]
 .PP
 Calculate the variables box plots.
 .SH METHOD
-.B Dataset.calculate_input_variable_pearson_correlations() \-> list
+.B Dataset.calculate_input_variable_pearson_correlations() \-> list[list[dict[str, float | int]]]
 .PP
 Calculate the input variable pearson correlations.
 .SH METHOD
-.B Dataset.calculate_input_variable_spearman_correlations() \-> list
+.B Dataset.calculate_input_variable_spearman_correlations() \-> list[list[dict[str, float | int]]]
 .PP
 Calculate the input variable spearman correlations.
 .SH METHOD
@@ -860,11 +896,11 @@ Print the inputs correlations on the console.
 .PP
 Print the top inputs correlations on the console.
 .SH METHOD
-.B Dataset.calculate_input_target_variable_pearson_correlations() \-> list
+.B Dataset.calculate_input_target_variable_pearson_correlations() \-> list[list[dict[str, float | int]]]
 .PP
 Calculate the input target variable pearson correlations.
 .SH METHOD
-.B Dataset.calculate_input_target_variable_spearman_correlations() \-> list
+.B Dataset.calculate_input_target_variable_spearman_correlations() \-> list[list[dict[str, float | int]]]
 .PP
 Calculate the input target variable spearman correlations.
 .SH METHOD
@@ -880,7 +916,7 @@ Print the input target variables correlations on the console.
 .PP
 Print the top input target variables correlations on the console.
 .SH METHOD
-.B Dataset.filter_data(values: list[float], values2: list[float]) \-> list[int]
+.B Dataset.filter_data(minimums: list[float], maximums: list[float]) \-> list[int]
 .PP
 Filter data.
 .SH METHOD
@@ -888,15 +924,15 @@ Filter data.
 .PP
 Set the default variable scalers.
 .SH METHOD
-.B Dataset.scale_data() \-> list
+.B Dataset.scale_data() \-> list[dict[str, str | float]]
 .PP
 Scale the data.
 .SH METHOD
-.B Dataset.scale_features(variable_role: VariableRole) \-> list
+.B Dataset.scale_features(variable_role: VariableRole) \-> list[dict[str, str | float]]
 .PP
 Scale the features.
 .SH METHOD
-.B Dataset.unscale_features(variable_role: VariableRole, data: list) \-> None
+.B Dataset.unscale_features(role: VariableRole, descriptives: list[dict[str, str | float]]) \-> None
 .PP
 Undo the scaling of the features.
 .SH METHOD
@@ -904,15 +940,15 @@ Undo the scaling of the features.
 .PP
 Calculate the target distribution.
 .SH METHOD
-.B Dataset.calculate_tukey_outliers(value?: float) \-> list[list[int]]
+.B Dataset.calculate_tukey_outliers(cleaning_parameter?: float) \-> list[list[int]]
 .PP
 Calculate the Tukey outliers.
 .SH METHOD
-.B Dataset.replace_tukey_outliers_with_nan(value?: float) \-> list[list[int]]
+.B Dataset.replace_tukey_outliers_with_nan(cleaning_parameter?: float) \-> list[list[int]]
 .PP
 Replace Tukey outliers with NaN.
 .SH METHOD
-.B Dataset.unuse_tukey_outliers(value?: float) \-> None
+.B Dataset.unuse_tukey_outliers(cleaning_parameter?: float) \-> None
 .PP
 Mark as unused: Tukey outliers.
 .SH METHOD
@@ -936,11 +972,11 @@ Set the data binary classification.
 .PP
 Print.
 .SH METHOD
-.B Dataset.save(text: str) \-> None
+.B Dataset.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B Dataset.load(text: str) \-> None
+.B Dataset.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH METHOD
@@ -964,7 +1000,7 @@ Print the data file preview on the console.
 .PP
 Save the data.
 .SH METHOD
-.B Dataset.save_data_binary(text: str) \-> None
+.B Dataset.save_data_binary(path: str) \-> None
 .PP
 Save the data binary.
 .SH METHOD
@@ -980,7 +1016,7 @@ The missing values number.
 .PP
 True when it has nan.
 .SH METHOD
-.B Dataset.has_nan_row(n: int) \-> bool
+.B Dataset.has_nan_row(row: int) \-> bool
 .PP
 True when it has nan row.
 .SH METHOD
@@ -1044,7 +1080,7 @@ Read csv.
 .PP
 A Dataset of images: one folder per class, read from BMP files. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.ImageDataset(n?: int | str, indices?: list[int], indices2?: list[int]) \-> ImageDataset
+.B OpenNN.ImageDataset(samples_number_or_path?: int | str, input_shape?: list[int], target_shape?: list[int]) \-> ImageDataset
 .PP
 A new ImageDataset.
 .SH METHOD
@@ -1108,67 +1144,67 @@ The random vertical translation maximum.
 .PP
 Set the data random.
 .SH METHOD
-.B ImageDataset.set_channels_number(n: int) \-> None
+.B ImageDataset.set_channels_number(channels_number: int) \-> None
 .PP
 Set the channels number.
 .SH METHOD
-.B ImageDataset.set_image_width(n: int) \-> None
+.B ImageDataset.set_image_width(image_width: int) \-> None
 .PP
 Set the image width.
 .SH METHOD
-.B ImageDataset.set_image_height(n: int) \-> None
+.B ImageDataset.set_image_height(image_height: int) \-> None
 .PP
 Set the image height.
 .SH METHOD
-.B ImageDataset.set_image_padding(n: int) \-> None
+.B ImageDataset.set_image_padding(image_padding: int) \-> None
 .PP
 Set the image padding.
 .SH METHOD
-.B ImageDataset.set_augmentation(flag: bool) \-> None
+.B ImageDataset.set_augmentation(augmentation: bool) \-> None
 .PP
 Set the augmentation.
 .SH METHOD
-.B ImageDataset.set_random_reflection_axis_x(flag: bool) \-> None
+.B ImageDataset.set_random_reflection_axis_x(random_reflection_axis_x: bool) \-> None
 .PP
 Set the random reflection axis x.
 .SH METHOD
-.B ImageDataset.set_random_reflection_axis_y(flag: bool) \-> None
+.B ImageDataset.set_random_reflection_axis_y(random_reflection_axis_y: bool) \-> None
 .PP
 Set the random reflection axis y.
 .SH METHOD
-.B ImageDataset.set_random_rotation_minimum(value: float) \-> None
+.B ImageDataset.set_random_rotation_minimum(random_rotation_minimum: float) \-> None
 .PP
 Set the random rotation minimum.
 .SH METHOD
-.B ImageDataset.set_random_rotation_maximum(value: float) \-> None
+.B ImageDataset.set_random_rotation_maximum(random_rotation_maximum: float) \-> None
 .PP
 Set the random rotation maximum.
 .SH METHOD
-.B ImageDataset.set_random_horizontal_translation_minimum(value: float) \-> None
+.B ImageDataset.set_random_horizontal_translation_minimum(random_horizontal_translation_minimum: float) \-> None
 .PP
 Set the random horizontal translation minimum.
 .SH METHOD
-.B ImageDataset.set_random_horizontal_translation_maximum(value: float) \-> None
+.B ImageDataset.set_random_horizontal_translation_maximum(random_horizontal_translation_maximum: float) \-> None
 .PP
 Set the random horizontal translation maximum.
 .SH METHOD
-.B ImageDataset.set_random_vertical_translation_minimum(value: float) \-> None
+.B ImageDataset.set_random_vertical_translation_minimum(random_vertical_translation_minimum: float) \-> None
 .PP
 Set the random vertical translation minimum.
 .SH METHOD
-.B ImageDataset.set_random_vertical_translation_maximum(value: float) \-> None
+.B ImageDataset.set_random_vertical_translation_maximum(random_vertical_translation_maximum: float) \-> None
 .PP
 Set the random vertical translation maximum.
 .SH METHOD
-.B ImageDataset.scale_features(variable_role: VariableRole) \-> list
+.B ImageDataset.scale_features(variable_role: VariableRole) \-> list[dict[str, str | float]]
 .PP
 Scale the features.
 .SH METHOD
-.B ImageDataset.unscale_features(variable_role: VariableRole) \-> None
+.B ImageDataset.unscale_features(role: VariableRole) \-> None
 .PP
 Undo the scaling of the features.
 .SH METHOD
-.B ImageDataset.read_bmp(new_input_shape?: list[int]) \-> None
+.B ImageDataset.read_bmp(input_shape?: list[int]) \-> None
 .PP
 Read bmp.
 .SH METHOD
@@ -1184,7 +1220,7 @@ Print.
 .PP
 A Dataset of text: sequences of words with input and target vocabularies. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.LanguageDataset(text?: str | int, n?: int, n2?: int) \-> LanguageDataset
+.B OpenNN.LanguageDataset(path_or_samples_number?: str | int, input_sequence_length?: int, input_vocabulary_size?: int) \-> LanguageDataset
 .PP
 A new LanguageDataset.
 .SH METHOD
@@ -1212,15 +1248,15 @@ The maximum input sequence length.
 .PP
 The maximum target sequence length.
 .SH METHOD
-.B LanguageDataset.set_input_vocabulary(names: list[str]) \-> None
+.B LanguageDataset.set_input_vocabulary(input_vocabulary: list[str]) \-> None
 .PP
 Set the input vocabulary.
 .SH METHOD
-.B LanguageDataset.set_target_vocabulary(names: list[str]) \-> None
+.B LanguageDataset.set_target_vocabulary(target_vocabulary: list[str]) \-> None
 .PP
 Set the target vocabulary.
 .SH METHOD
-.B LanguageDataset.set_classification_target(flag: bool) \-> None
+.B LanguageDataset.set_classification_target(classification_target: bool) \-> None
 .PP
 Set the classification target.
 .SH METHOD
@@ -1228,19 +1264,19 @@ Set the classification target.
 .PP
 Read csv.
 .SH METHOD
-.B LanguageDataset.create_vocabulary(arg: list[list[str]], names: list[str]) \-> None
+.B LanguageDataset.create_vocabulary(documents: list[list[str]], vocabulary: list[str]) \-> None
 .PP
 Create vocabulary.
 .SH METHOD
-.B LanguageDataset.encode_input(arg: list[list[str]]) \-> None
+.B LanguageDataset.encode_input(documents: list[list[str]]) \-> None
 .PP
 Encode input.
 .SH METHOD
-.B LanguageDataset.encode_decoder_target_sequence_to_sequence(arg: list[list[str]]) \-> None
+.B LanguageDataset.encode_decoder_target_sequence_to_sequence(documents: list[list[str]]) \-> None
 .PP
 Encode decoder target sequence to sequence.
 .SH METHOD
-.B LanguageDataset.encode_target_classification(arg: list[list[str]]) \-> None
+.B LanguageDataset.encode_target_classification(documents: list[list[str]]) \-> None
 .PP
 Encode target classification.
 .SH METHOD
@@ -1252,7 +1288,7 @@ Print.
 .PP
 A Dataset where each sample is a point in time; inputs are the past time steps, targets the future ones. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.TimeSeriesDataset(n?: int | str, indices?: list[int] | str, indices2?: list[int] | bool, flag?: bool, codification?: Codification) \-> TimeSeriesDataset
+.B OpenNN.TimeSeriesDataset(samples_number_or_path?: int | str, input_shape_or_separator?: list[int] | str, target_shape_or_has_header?: list[int] | bool, has_sample_ids?: bool, codification?: Codification) \-> TimeSeriesDataset
 .PP
 A new TimeSeriesDataset.
 .SH METHOD
@@ -1272,23 +1308,23 @@ The time variable index.
 .PP
 The multi target.
 .SH METHOD
-.B TimeSeriesDataset.get_data(sample_role: SampleRole, feature_role: VariableRole) \-> list
+.B TimeSeriesDataset.get_data(sample_role: SampleRole, feature_role: VariableRole) \-> list[list[list[float]]]
 .PP
 The data.
 .SH METHOD
-.B TimeSeriesDataset.set_past_time_steps(n: int) \-> None
+.B TimeSeriesDataset.set_past_time_steps(past_time_steps: int) \-> None
 .PP
 Set the past time steps.
 .SH METHOD
-.B TimeSeriesDataset.set_future_time_steps(n: int) \-> None
+.B TimeSeriesDataset.set_future_time_steps(future_time_steps: int) \-> None
 .PP
 Set the future time steps.
 .SH METHOD
-.B TimeSeriesDataset.set_time_variable_index(n: int) \-> None
+.B TimeSeriesDataset.set_time_variable_index(time_variable_index: int) \-> None
 .PP
 Set the time variable index.
 .SH METHOD
-.B TimeSeriesDataset.set_multi_target(flag: bool) \-> None
+.B TimeSeriesDataset.set_multi_target(multi_target: bool) \-> None
 .PP
 Set the multi target.
 .SH METHOD
@@ -1300,15 +1336,15 @@ Update shapes.
 .PP
 Mark invalid samples.
 .SH METHOD
-.B TimeSeriesDataset.calculate_autocorrelations(n?: int) \-> list[list[float]]
+.B TimeSeriesDataset.calculate_autocorrelations(maximum_lag?: int) \-> list[list[float]]
 .PP
 Calculate the autocorrelations.
 .SH METHOD
-.B TimeSeriesDataset.calculate_cross_correlations(n?: int) \-> list
+.B TimeSeriesDataset.calculate_cross_correlations(maximum_lag?: int) \-> list[list[list[float]]]
 .PP
 Calculate the cross correlations.
 .SH METHOD
-.B TimeSeriesDataset.calculate_cross_correlations_spearman(n?: int) \-> list
+.B TimeSeriesDataset.calculate_cross_correlations_spearman(maximum_lag?: int) \-> list[list[list[float]]]
 .PP
 Calculate the cross correlations spearman.
 .SH METHOD
@@ -1332,7 +1368,7 @@ Fill in missing values: missing values interpolate.
 .PP
 A network of layers. Build it with add_layer, or use one of the ready\-made networks (ApproximationNetwork, ClassificationNetwork, ...). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.NeuralNetwork(text?: str) \-> NeuralNetwork
+.B OpenNN.NeuralNetwork(path?: str) \-> NeuralNetwork
 .PP
 A new NeuralNetwork.
 .SH METHOD
@@ -1344,7 +1380,7 @@ Release the resource now. Safe to call twice.
 .PP
 True once the resource was released.
 .SH METHOD
-.B NeuralNetwork.add_layer(layer: Layer, indices?: list[int]) \-> None
+.B NeuralNetwork.add_layer(layer: Layer, input_layers?: list[int]) \-> None
 .PP
 Add a layer at the end; with a list of layer indices, the new layer takes its inputs from those layers. The layer then belongs to this network.
 .SH METHOD
@@ -1352,11 +1388,11 @@ Add a layer at the end; with a list of layer indices, the new layer takes its in
 .PP
 Compile.
 .SH METHOD
-.B NeuralNetwork.validate_name(text: str) \-> bool
+.B NeuralNetwork.validate_name(name: str) \-> bool
 .PP
 Validate name.
 .SH METHOD
-.B NeuralNetwork.has(text: str) \-> bool
+.B NeuralNetwork.has(name: str) \-> bool
 .PP
 Has.
 .SH METHOD
@@ -1368,7 +1404,7 @@ True when it is empty.
 .PP
 The parameters.
 .SH METHOD
-.B NeuralNetwork.get_input_variables() \-> list
+.B NeuralNetwork.get_input_variables() \-> list[dict[str, str | int | list[str]]]
 .PP
 The input variables.
 .SH METHOD
@@ -1376,7 +1412,7 @@ The input variables.
 .PP
 The input feature names.
 .SH METHOD
-.B NeuralNetwork.get_output_variables() \-> list
+.B NeuralNetwork.get_output_variables() \-> list[dict[str, str | int | list[str]]]
 .PP
 The output variables.
 .SH METHOD
@@ -1388,11 +1424,11 @@ The output feature names.
 .PP
 The layers.
 .SH METHOD
-.B NeuralNetwork.get_layer(n: int | str) \-> Layer
+.B NeuralNetwork.get_layer(layer: int | str) \-> Layer
 .PP
 The layer.
 .SH METHOD
-.B NeuralNetwork.get_layer_index(text: str) \-> int
+.B NeuralNetwork.get_layer_index(name: str) \-> int
 .PP
 The layer index.
 .SH METHOD
@@ -1404,11 +1440,11 @@ The layer input indices.
 .PP
 The layer output indices.
 .SH METHOD
-.B NeuralNetwork.find_input_index(indices: list[int], n: int) \-> int
+.B NeuralNetwork.find_input_index(input_layers: list[int], layer: int) \-> int
 .PP
 Find input index.
 .SH METHOD
-.B NeuralNetwork.get_first(text: str) \-> Layer
+.B NeuralNetwork.get_first(name: str) \-> Layer
 .PP
 The first.
 .SH METHOD
@@ -1416,35 +1452,35 @@ The first.
 .PP
 The display.
 .SH METHOD
-.B NeuralNetwork.set(text: str) \-> None
+.B NeuralNetwork.set(path: str) \-> None
 .PP
 Set.
 .SH METHOD
-.B NeuralNetwork.set_layers_number(n: int) \-> None
+.B NeuralNetwork.set_layers_number(layers_number: int) \-> None
 .PP
 Set the layers number.
 .SH METHOD
-.B NeuralNetwork.set_layer_input_indices(arg: list[list[int]] | int | str, indices?: list[int] | list[str] | str) \-> None
+.B NeuralNetwork.set_layer_input_indices(layer: list[list[int]] | int | str, input_layers?: list[int] | list[str] | str) \-> None
 .PP
 Set the layer input indices.
 .SH METHOD
-.B NeuralNetwork.set_input_variables(data: list) \-> None
+.B NeuralNetwork.set_input_variables(variables: list[dict[str, str | int | list[str]]]) \-> None
 .PP
 Set the input variables.
 .SH METHOD
-.B NeuralNetwork.set_output_variables(data: list) \-> None
+.B NeuralNetwork.set_output_variables(variables: list[dict[str, str | int | list[str]]]) \-> None
 .PP
 Set the output variables.
 .SH METHOD
-.B NeuralNetwork.set_input_names(names: list[str]) \-> None
+.B NeuralNetwork.set_input_names(input_names: list[str]) \-> None
 .PP
 Set the input names.
 .SH METHOD
-.B NeuralNetwork.set_output_names(names: list[str]) \-> None
+.B NeuralNetwork.set_output_names(output_names: list[str]) \-> None
 .PP
 Set the output names.
 .SH METHOD
-.B NeuralNetwork.set_input_shape(indices: list[int]) \-> None
+.B NeuralNetwork.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
@@ -1452,11 +1488,11 @@ Set the input shape.
 .PP
 Set the default.
 .SH METHOD
-.B NeuralNetwork.set_display(flag: bool) \-> None
+.B NeuralNetwork.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
-.B NeuralNetwork.get_layers_number(text?: str) \-> int
+.B NeuralNetwork.get_layers_number(type?: str) \-> int
 .PP
 The layers number.
 .SH METHOD
@@ -1492,7 +1528,7 @@ The parameters number.
 .PP
 The layer parameter numbers.
 .SH METHOD
-.B NeuralNetwork.set_parameters(values: list[float]) \-> None
+.B NeuralNetwork.set_parameters(parameters: list[float]) \-> None
 .PP
 Set the parameters.
 .SH METHOD
@@ -1504,31 +1540,43 @@ Set the parameters random.
 .PP
 Set the parameters glorot.
 .SH METHOD
-.B NeuralNetwork.calculate_outputs(data: list | list[list[float]], data2?: list) \-> list | list[list[float]]
+.B NeuralNetwork.calculate_outputs(inputs: list[list[list[float]]], tensor: list[list[list[float]]]) \-> list[list[list[float]]]
 .PP
 The outputs for a list of input samples; each sample has the network's input shape.
 .SH METHOD
-.B NeuralNetwork.calculate_directional_inputs(n: int, values: list[float], value: float, value2: float, n2?: int) \-> list[list[float]]
+.B NeuralNetwork.calculate_outputs(inputs: list[list[float]]) \-> list[list[float]]
+.PP
+The outputs for a list of input samples; each sample has the network's input shape.
+.SH METHOD
+.B NeuralNetwork.calculate_outputs(inputs: list[list[list[float]]]) \-> list[list[float]]
+.PP
+The outputs for a list of input samples; each sample has the network's input shape.
+.SH METHOD
+.B NeuralNetwork.calculate_outputs(inputs: list[list[list[list[float]]]]) \-> list[list[float]]
+.PP
+The outputs for a list of input samples; each sample has the network's input shape.
+.SH METHOD
+.B NeuralNetwork.calculate_directional_inputs(input_index: int, direction: list[float], minimum: float, maximum: float, points_number?: int) \-> list[list[float]]
 .PP
 Calculate the directional inputs.
 .SH METHOD
-.B NeuralNetwork.calculate_image_output(text: str) \-> int
+.B NeuralNetwork.calculate_image_output(path: str) \-> int
 .PP
 Calculate the image output.
 .SH METHOD
-.B NeuralNetwork.calculate_text_outputs(names: list[str]) \-> list[list[float]]
+.B NeuralNetwork.calculate_text_outputs(texts: list[str]) \-> list[list[float]]
 .PP
 Calculate the text outputs.
 .SH METHOD
-.B NeuralNetwork.get_dense2d_layers_information() \-> list
+.B NeuralNetwork.get_dense2d_layers_information() \-> list[list[str]]
 .PP
 The dense2d layers information.
 .SH METHOD
-.B NeuralNetwork.get_convolutional_layers_information() \-> list
+.B NeuralNetwork.get_convolutional_layers_information() \-> list[list[str]]
 .PP
 The convolutional layers information.
 .SH METHOD
-.B NeuralNetwork.get_pooling_layers_information() \-> list
+.B NeuralNetwork.get_pooling_layers_information() \-> list[list[str]]
 .PP
 The pooling layers information.
 .SH METHOD
@@ -1536,23 +1584,23 @@ The pooling layers information.
 .PP
 Print.
 .SH METHOD
-.B NeuralNetwork.save(text: str) \-> None
+.B NeuralNetwork.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B NeuralNetwork.save_parameters(text: str) \-> None
+.B NeuralNetwork.save_parameters(path: str) \-> None
 .PP
 Save the parameters.
 .SH METHOD
-.B NeuralNetwork.save_parameters_binary(text: str) \-> None
+.B NeuralNetwork.save_parameters_binary(path: str) \-> None
 .PP
 Save the parameters binary.
 .SH METHOD
-.B NeuralNetwork.load(text: str) \-> None
+.B NeuralNetwork.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH METHOD
-.B NeuralNetwork.load_parameters_binary(text: str) \-> None
+.B NeuralNetwork.load_parameters_binary(path: str) \-> None
 .PP
 Load the parameters binary.
 .SH METHOD
@@ -1564,7 +1612,7 @@ The layer labels.
 .PP
 The names string.
 .SH METHOD
-.B NeuralNetwork.save_outputs(matrix: list[list[float]] | list, text: str) \-> None
+.B NeuralNetwork.save_outputs(outputs: list[list[float]] | list[list[list[float]]], path: str) \-> None
 .PP
 Save the outputs.
 .SH METHOD
@@ -1644,11 +1692,11 @@ A new TextClassificationNetwork.
 .PP
 An encoder\-decoder transformer for sequence to sequence tasks such as translation. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Transformer(n?: int, n2?: int, n3?: int, n4?: int, n5?: int, n6?: int, n7?: int, n8?: int) \-> Transformer
+.B OpenNN.Transformer(input_sequence_length?: int, decoder_sequence_length?: int, input_vocabulary_size?: int, output_vocabulary_size?: int, embedding_dimension?: int, heads_number?: int, feed_forward_dimension?: int, layers_number?: int) \-> Transformer
 .PP
 A new Transformer.
 .SH METHOD
-.B Transformer.set(n?: int, n2?: int, n3?: int, n4?: int, n5?: int, n6?: int, n7?: int, n8?: int) \-> None
+.B Transformer.set(input_sequence_length?: int, decoder_sequence_length?: int, input_vocabulary_size?: int, output_vocabulary_size?: int, embedding_dimension?: int, heads_number?: int, feed_forward_dimension?: int, layers_number?: int) \-> None
 .PP
 Set.
 .SH METHOD
@@ -1668,19 +1716,19 @@ The embedding dimension.
 .PP
 The heads number.
 .SH METHOD
-.B Transformer.set_dropout_rate(value: float) \-> None
+.B Transformer.set_dropout_rate(dropout_rate: float) \-> None
 .PP
 Set the dropout rate.
 .SH METHOD
-.B Transformer.set_input_vocabulary(names: list[str]) \-> None
+.B Transformer.set_input_vocabulary(input_vocabulary: list[str]) \-> None
 .PP
 Set the input vocabulary.
 .SH METHOD
-.B Transformer.set_output_vocabulary(names: list[str]) \-> None
+.B Transformer.set_output_vocabulary(output_vocabulary: list[str]) \-> None
 .PP
 Set the output vocabulary.
 .SH METHOD
-.B Transformer.calculate_outputs(text: str) \-> str
+.B Transformer.calculate_outputs(inputs: str) \-> str
 .PP
 Calculate the outputs.
 .SH CLASS
@@ -1708,19 +1756,19 @@ The display.
 .PP
 The name.
 .SH METHOD
-.B Layer.set_input_shape(indices: list[int]) \-> None
+.B Layer.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Layer.set_output_shape(indices: list[int]) \-> None
+.B Layer.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
-.B Layer.set_label(text: str) \-> None
+.B Layer.set_label(label: str) \-> None
 .PP
 Set the label.
 .SH METHOD
-.B Layer.set_display(flag: bool) \-> None
+.B Layer.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
@@ -1752,7 +1800,7 @@ The inputs number.
 .PP
 The outputs number.
 .SH METHOD
-.B Layer.get_expression(names?: list[str], names2?: list[str]) \-> str
+.B Layer.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH METHOD
@@ -1780,7 +1828,7 @@ The is first layer.
 .PP
 An OpenNN opennn::Addition<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Addition3d(new_input_shape?: list[int], new_name?: str) \-> Addition3d
+.B OpenNN.Addition3d(input_shape?: list[int], name?: str) \-> Addition3d
 .PP
 A new Addition3d.
 .SH METHOD
@@ -1792,7 +1840,7 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Addition3d.set(new_input_shape: list[int], new_label: str) \-> None
+.B Addition3d.set(input_shape: list[int], label: str) \-> None
 .PP
 Set.
 .SH CLASS
@@ -1800,7 +1848,7 @@ Set.
 .PP
 An OpenNN opennn::Addition<4>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Addition4d(new_input_shape?: list[int], new_name?: str) \-> Addition4d
+.B OpenNN.Addition4d(input_shape?: list[int], name?: str) \-> Addition4d
 .PP
 A new Addition4d.
 .SH METHOD
@@ -1812,7 +1860,7 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Addition4d.set(new_input_shape: list[int], new_label: str) \-> None
+.B Addition4d.set(input_shape: list[int], label: str) \-> None
 .PP
 Set.
 .SH CLASS
@@ -1820,7 +1868,7 @@ Set.
 .PP
 An OpenNN opennn::Bounding. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Bounding(indices?: list[int], text?: str) \-> Bounding
+.B OpenNN.Bounding(input_shape?: list[int], label?: str) \-> Bounding
 .PP
 A new Bounding.
 .SH METHOD
@@ -1844,7 +1892,7 @@ The bounding method string.
 .PP
 The lower bounds.
 .SH METHOD
-.B Bounding.get_lower_bound(n: int) \-> float
+.B Bounding.get_lower_bound(index: int) \-> float
 .PP
 The lower bound.
 .SH METHOD
@@ -1852,19 +1900,19 @@ The lower bound.
 .PP
 The upper bounds.
 .SH METHOD
-.B Bounding.get_upper_bound(n: int) \-> float
+.B Bounding.get_upper_bound(index: int) \-> float
 .PP
 The upper bound.
 .SH METHOD
-.B Bounding.set(indices?: list[int], text?: str) \-> None
+.B Bounding.set(input_shape?: list[int], label?: str) \-> None
 .PP
 Set.
 .SH METHOD
-.B Bounding.set_input_shape(indices: list[int]) \-> None
+.B Bounding.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Bounding.set_output_shape(indices: list[int]) \-> None
+.B Bounding.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
@@ -1872,23 +1920,23 @@ Set the output shape.
 .PP
 Set the bounding method.
 .SH METHOD
-.B Bounding.set_lower_bounds(values: list[float]) \-> None
+.B Bounding.set_lower_bounds(lower_bounds: list[float]) \-> None
 .PP
 Set the lower bounds.
 .SH METHOD
-.B Bounding.set_lower_bound(n: int, value: float) \-> None
+.B Bounding.set_lower_bound(index: int, value: float) \-> None
 .PP
 Set the lower bound.
 .SH METHOD
-.B Bounding.set_upper_bounds(values: list[float]) \-> None
+.B Bounding.set_upper_bounds(upper_bounds: list[float]) \-> None
 .PP
 Set the upper bounds.
 .SH METHOD
-.B Bounding.set_upper_bound(n: int, value: float) \-> None
+.B Bounding.set_upper_bound(index: int, value: float) \-> None
 .PP
 Set the upper bound.
 .SH METHOD
-.B Bounding.get_expression(names?: list[str], names2?: list[str]) \-> str
+.B Bounding.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH METHOD
@@ -1900,7 +1948,7 @@ Print.
 .PP
 An OpenNN opennn::Convolutional. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Convolutional(indices?: list[int], indices2?: list[int], activation_function?: ActivationFunction, indices3?: list[int], convolution_type?: ConvolutionType, flag?: bool, text?: str) \-> Convolutional
+.B OpenNN.Convolutional(input_shape?: list[int], kernel_shape?: list[int], activation_function?: ActivationFunction, stride_shape?: list[int], convolution_type?: ConvolutionType, batch_normalization?: bool, label?: str) \-> Convolutional
 .PP
 A new Convolutional.
 .SH METHOD
@@ -1920,11 +1968,11 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Convolutional.get_padding() \-> list
+.B Convolutional.get_padding() \-> list[int]
 .PP
 The padding.
 .SH METHOD
-.B Convolutional.get_paddings() \-> list
+.B Convolutional.get_paddings() \-> list[list[int]]
 .PP
 The paddings.
 .SH METHOD
@@ -1984,7 +2032,7 @@ The input height.
 .PP
 The input width.
 .SH METHOD
-.B Convolutional.set(indices?: list[int], indices2?: list[int], activation_function?: ActivationFunction, indices3?: list[int], convolution_type?: ConvolutionType, flag?: bool, text?: str) \-> None
+.B Convolutional.set(input_shape?: list[int], kernel_shape?: list[int], activation_function?: ActivationFunction, stride_shape?: list[int], convolution_type?: ConvolutionType, batch_normalization?: bool, label?: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -1992,7 +2040,7 @@ Set.
 .PP
 Set the activation function.
 .SH METHOD
-.B Convolutional.set_batch_normalization(flag: bool) \-> None
+.B Convolutional.set_batch_normalization(batch_normalization: bool) \-> None
 .PP
 Set the batch normalization.
 .SH METHOD
@@ -2000,15 +2048,15 @@ Set the batch normalization.
 .PP
 Set the convolution type.
 .SH METHOD
-.B Convolutional.set_row_stride(n: int) \-> None
+.B Convolutional.set_row_stride(row_stride: int) \-> None
 .PP
 Set the row stride.
 .SH METHOD
-.B Convolutional.set_column_stride(n: int) \-> None
+.B Convolutional.set_column_stride(column_stride: int) \-> None
 .PP
 Set the column stride.
 .SH METHOD
-.B Convolutional.set_input_shape(indices: list[int]) \-> None
+.B Convolutional.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
@@ -2028,7 +2076,7 @@ Print.
 .PP
 An OpenNN opennn::Dense<2>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Dense2d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: ActivationFunction | int, new_batch_normalization?: bool | ActivationFunction, new_label?: str) \-> Dense2d
+.B OpenNN.Dense2d(input_shape?: list[int] | int, output_shape?: list[int] | int, activation_function?: ActivationFunction | int, batch_normalization?: bool | ActivationFunction, label?: str) \-> Dense2d
 .PP
 A new Dense2d.
 .SH METHOD
@@ -2076,7 +2124,7 @@ The batch normalization.
 .PP
 The activation function.
 .SH METHOD
-.B Dense2d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: ActivationFunction, new_batch_normalization?: bool, new_label?: str) \-> None
+.B Dense2d.set(input_shape?: list[int], output_shape?: list[int], activation_function?: ActivationFunction, batch_normalization?: bool, label?: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2088,27 +2136,27 @@ Set the parameters glorot.
 .PP
 Set the parameters random.
 .SH METHOD
-.B Dense2d.set_input_shape(new_input_shape: list[int]) \-> None
+.B Dense2d.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Dense2d.set_output_shape(new_output_shape: list[int]) \-> None
+.B Dense2d.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
-.B Dense2d.set_activation_function(new_activation_function: ActivationFunction) \-> None
+.B Dense2d.set_activation_function(activation_function: ActivationFunction) \-> None
 .PP
 Set the activation function.
 .SH METHOD
-.B Dense2d.set_dropout_rate(new_dropout_rate: float) \-> None
+.B Dense2d.set_dropout_rate(dropout_rate: float) \-> None
 .PP
 Set the dropout rate.
 .SH METHOD
-.B Dense2d.set_batch_normalization(new_batch_normalization: bool) \-> None
+.B Dense2d.set_batch_normalization(batch_normalization: bool) \-> None
 .PP
 Set the batch normalization.
 .SH METHOD
-.B Dense2d.get_expression(new_input_names?: list[str], new_output_names?: list[str]) \-> str
+.B Dense2d.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH METHOD
@@ -2120,7 +2168,7 @@ Print.
 .PP
 An OpenNN opennn::Dense<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Dense3d(new_input_shape?: list[int] | int, new_output_shape?: list[int] | int, new_activation_function?: ActivationFunction | int, new_batch_normalization?: bool | ActivationFunction, new_label?: str) \-> Dense3d
+.B OpenNN.Dense3d(input_shape?: list[int] | int, output_shape?: list[int] | int, activation_function?: ActivationFunction | int, batch_normalization?: bool | ActivationFunction, label?: str) \-> Dense3d
 .PP
 A new Dense3d.
 .SH METHOD
@@ -2168,7 +2216,7 @@ The batch normalization.
 .PP
 The activation function.
 .SH METHOD
-.B Dense3d.set(new_input_shape?: list[int], new_output_shape?: list[int], new_activation_function?: ActivationFunction, new_batch_normalization?: bool, new_label?: str) \-> None
+.B Dense3d.set(input_shape?: list[int], output_shape?: list[int], activation_function?: ActivationFunction, batch_normalization?: bool, label?: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2180,27 +2228,27 @@ Set the parameters glorot.
 .PP
 Set the parameters random.
 .SH METHOD
-.B Dense3d.set_input_shape(new_input_shape: list[int]) \-> None
+.B Dense3d.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Dense3d.set_output_shape(new_output_shape: list[int]) \-> None
+.B Dense3d.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
-.B Dense3d.set_activation_function(new_activation_function: ActivationFunction) \-> None
+.B Dense3d.set_activation_function(activation_function: ActivationFunction) \-> None
 .PP
 Set the activation function.
 .SH METHOD
-.B Dense3d.set_dropout_rate(new_dropout_rate: float) \-> None
+.B Dense3d.set_dropout_rate(dropout_rate: float) \-> None
 .PP
 Set the dropout rate.
 .SH METHOD
-.B Dense3d.set_batch_normalization(new_batch_normalization: bool) \-> None
+.B Dense3d.set_batch_normalization(batch_normalization: bool) \-> None
 .PP
 Set the batch normalization.
 .SH METHOD
-.B Dense3d.get_expression(new_input_names?: list[str], new_output_names?: list[str]) \-> str
+.B Dense3d.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH METHOD
@@ -2212,7 +2260,7 @@ Print.
 .PP
 An OpenNN opennn::Embedding. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Embedding(indices?: list[int], n?: int, text?: str) \-> Embedding
+.B OpenNN.Embedding(input_shape?: list[int], embedding_dimension?: int, label?: str) \-> Embedding
 .PP
 A new Embedding.
 .SH METHOD
@@ -2236,19 +2284,19 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Embedding.set(n?: int, n2?: int, n3?: int, text?: str) \-> None
+.B Embedding.set(vocabulary_size?: int, sequence_length?: int, embedding_dimension?: int, label?: str) \-> None
 .PP
 Set.
 .SH METHOD
-.B Embedding.set_scale_embedding(flag: bool) \-> None
+.B Embedding.set_scale_embedding(scale_embedding: bool) \-> None
 .PP
 Set the scale embedding.
 .SH METHOD
-.B Embedding.set_add_positional_encoding(flag: bool) \-> None
+.B Embedding.set_add_positional_encoding(add_positional_encoding: bool) \-> None
 .PP
 Set the add positional encoding.
 .SH METHOD
-.B Embedding.set_dropout_rate(value: float) \-> None
+.B Embedding.set_dropout_rate(dropout_rate: float) \-> None
 .PP
 Set the dropout rate.
 .SH METHOD
@@ -2268,7 +2316,7 @@ Print.
 .PP
 An OpenNN opennn::Flatten<2>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Flatten2d(new_input_shape?: list[int]) \-> Flatten2d
+.B OpenNN.Flatten2d(input_shape?: list[int]) \-> Flatten2d
 .PP
 A new Flatten2d.
 .SH METHOD
@@ -2292,7 +2340,7 @@ The input width.
 .PP
 The input channels.
 .SH METHOD
-.B Flatten2d.set(new_input_shape: list[int]) \-> None
+.B Flatten2d.set(input_shape: list[int]) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2304,7 +2352,7 @@ Print.
 .PP
 An OpenNN opennn::Flatten<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Flatten3d(new_input_shape?: list[int]) \-> Flatten3d
+.B OpenNN.Flatten3d(input_shape?: list[int]) \-> Flatten3d
 .PP
 A new Flatten3d.
 .SH METHOD
@@ -2328,7 +2376,7 @@ The input width.
 .PP
 The input channels.
 .SH METHOD
-.B Flatten3d.set(new_input_shape: list[int]) \-> None
+.B Flatten3d.set(input_shape: list[int]) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2340,7 +2388,7 @@ Print.
 .PP
 An OpenNN opennn::Flatten<4>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Flatten4d(new_input_shape?: list[int]) \-> Flatten4d
+.B OpenNN.Flatten4d(input_shape?: list[int]) \-> Flatten4d
 .PP
 A new Flatten4d.
 .SH METHOD
@@ -2364,7 +2412,7 @@ The input width.
 .PP
 The input channels.
 .SH METHOD
-.B Flatten4d.set(new_input_shape: list[int]) \-> None
+.B Flatten4d.set(input_shape: list[int]) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2376,7 +2424,7 @@ Print.
 .PP
 An OpenNN opennn::MultiHeadAttention. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.MultiHeadAttention(indices?: list[int], n?: int | list[int], text?: str | int, text2?: str) \-> MultiHeadAttention
+.B OpenNN.MultiHeadAttention(query_shape?: list[int], source_shape_or_heads_number?: int | list[int], heads_number_or_label?: str | int, label?: str) \-> MultiHeadAttention
 .PP
 A new MultiHeadAttention.
 .SH METHOD
@@ -2412,11 +2460,11 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B MultiHeadAttention.set(n?: int, n2?: int, n3?: int, n4?: int, flag?: bool, text?: str) \-> None
+.B MultiHeadAttention.set(query_sequence_length?: int, source_sequence_length?: int, embedding_dimension?: int, heads_number?: int, use_causal_mask?: bool, label?: str) \-> None
 .PP
 Set.
 .SH METHOD
-.B MultiHeadAttention.set_dropout_rate(value: float) \-> None
+.B MultiHeadAttention.set_dropout_rate(dropout_rate: float) \-> None
 .PP
 Set the dropout rate.
 .SH METHOD
@@ -2428,7 +2476,7 @@ Print.
 .PP
 An OpenNN opennn::Normalization3d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Normalization3d(indices?: list[int], text?: str) \-> Normalization3d
+.B OpenNN.Normalization3d(input_shape?: list[int], label?: str) \-> Normalization3d
 .PP
 A new Normalization3d.
 .SH METHOD
@@ -2448,7 +2496,7 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Normalization3d.set(n?: int, n2?: int, text?: str) \-> None
+.B Normalization3d.set(sequence_length?: int, embedding_dimension?: int, label?: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2464,11 +2512,11 @@ Set the parameters glorot.
 .PP
 An OpenNN opennn::Pooling. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Pooling(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], pooling_method?: PoolingMethod, text?: str) \-> Pooling
+.B OpenNN.Pooling(input_shape?: list[int], pool_shape?: list[int], stride_shape?: list[int], padding_shape?: list[int], pooling_method?: PoolingMethod, label?: str) \-> Pooling
 .PP
 A new Pooling.
 .SH METHOD
-.B Pooling.set(indices?: list[int], indices2?: list[int], indices3?: list[int], indices4?: list[int], pooling_method?: PoolingMethod, text?: str) \-> None
+.B Pooling.set(input_shape?: list[int], pool_shape?: list[int], stride_shape?: list[int], padding_shape?: list[int], pooling_method?: PoolingMethod, label?: str) \-> None
 .PP
 Set.
 .SH METHOD
@@ -2528,27 +2576,27 @@ The pool width.
 .PP
 The pooling method.
 .SH METHOD
-.B Pooling.set_input_shape(indices: list[int]) \-> None
+.B Pooling.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Pooling.set_padding_height(n: int) \-> None
+.B Pooling.set_padding_height(padding_height: int) \-> None
 .PP
 Set the padding height.
 .SH METHOD
-.B Pooling.set_padding_width(n: int) \-> None
+.B Pooling.set_padding_width(padding_width: int) \-> None
 .PP
 Set the padding width.
 .SH METHOD
-.B Pooling.set_row_stride(n: int) \-> None
+.B Pooling.set_row_stride(row_stride: int) \-> None
 .PP
 Set the row stride.
 .SH METHOD
-.B Pooling.set_column_stride(n: int) \-> None
+.B Pooling.set_column_stride(column_stride: int) \-> None
 .PP
 Set the column stride.
 .SH METHOD
-.B Pooling.set_pool_size(n: int, n2: int) \-> None
+.B Pooling.set_pool_size(height: int, width: int) \-> None
 .PP
 Set the pool size.
 .SH METHOD
@@ -2564,7 +2612,7 @@ Print.
 .PP
 An OpenNN opennn::Pooling3d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Pooling3d(indices?: list[int], pooling_method?: PoolingMethod, text?: str) \-> Pooling3d
+.B OpenNN.Pooling3d(input_shape?: list[int], pooling_method?: PoolingMethod, label?: str) \-> Pooling3d
 .PP
 A new Pooling3d.
 .SH METHOD
@@ -2584,11 +2632,11 @@ The pooling method.
 .PP
 The pooling method, as text.
 .SH METHOD
-.B Pooling3d.set(indices: list[int], pooling_method: PoolingMethod, text: str) \-> None
+.B Pooling3d.set(input_shape: list[int], pooling_method: PoolingMethod, label: str) \-> None
 .PP
 Set.
 .SH METHOD
-.B Pooling3d.set_input_shape(indices: list[int]) \-> None
+.B Pooling3d.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
@@ -2604,7 +2652,7 @@ Print.
 .PP
 An OpenNN opennn::Recurrent. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Recurrent(indices?: list[int], indices2?: list[int]) \-> Recurrent
+.B OpenNN.Recurrent(input_shape?: list[int], output_shape?: list[int]) \-> Recurrent
 .PP
 A new Recurrent.
 .SH METHOD
@@ -2620,15 +2668,15 @@ The output shape.
 .PP
 The activation function.
 .SH METHOD
-.B Recurrent.set(indices?: list[int], indices2?: list[int]) \-> None
+.B Recurrent.set(input_shape?: list[int], output_shape?: list[int]) \-> None
 .PP
 Set.
 .SH METHOD
-.B Recurrent.set_input_shape(indices: list[int]) \-> None
+.B Recurrent.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Recurrent.set_output_shape(indices: list[int]) \-> None
+.B Recurrent.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
@@ -2636,7 +2684,7 @@ Set the output shape.
 .PP
 Set the activation function.
 .SH METHOD
-.B Recurrent.get_expression(names?: list[str], names2?: list[str]) \-> str
+.B Recurrent.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH METHOD
@@ -2648,7 +2696,7 @@ Print.
 .PP
 An OpenNN opennn::Scaling<2>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Scaling2d(new_input_shape?: list[int]) \-> Scaling2d
+.B OpenNN.Scaling2d(input_shape?: list[int]) \-> Scaling2d
 .PP
 A new Scaling2d.
 .SH METHOD
@@ -2660,7 +2708,11 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Scaling2d.get_descriptives(index?: int) \-> list | dict
+.B Scaling2d.get_descriptives() \-> list[dict[str, str | float]]
+.PP
+The descriptives.
+.SH METHOD
+.B Scaling2d.get_descriptives(index: int) \-> dict[str, str | float]
 .PP
 The descriptives.
 .SH METHOD
@@ -2684,19 +2736,19 @@ The standard deviations.
 .PP
 The scalers.
 .SH METHOD
-.B Scaling2d.set(new_input_shape?: list[int]) \-> None
+.B Scaling2d.set(input_shape?: list[int]) \-> None
 .PP
 Set.
 .SH METHOD
-.B Scaling2d.set_input_shape(new_input_shape: list[int]) \-> None
+.B Scaling2d.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Scaling2d.set_output_shape(new_output_shape: list[int]) \-> None
+.B Scaling2d.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
-.B Scaling2d.set_descriptives(new_descriptives: list) \-> None
+.B Scaling2d.set_descriptives(descriptives: list[dict[str, str | float]]) \-> None
 .PP
 Set the descriptives.
 .SH METHOD
@@ -2704,7 +2756,7 @@ Set the descriptives.
 .PP
 Set the min max range.
 .SH METHOD
-.B Scaling2d.set_scalers(new_scalers: list[Scaler] | Scaler) \-> None
+.B Scaling2d.set_scalers(scalers: list[Scaler] | Scaler) \-> None
 .PP
 Set the scalers.
 .SH METHOD
@@ -2724,7 +2776,7 @@ The mean standard deviation expression, as text.
 .PP
 The standard deviation expression, as text.
 .SH METHOD
-.B Scaling2d.get_expression(new_input_names?: list[str], names?: list[str]) \-> str
+.B Scaling2d.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH METHOD
@@ -2736,7 +2788,7 @@ Print.
 .PP
 An OpenNN opennn::Scaling<3>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Scaling3d(new_input_shape?: list[int]) \-> Scaling3d
+.B OpenNN.Scaling3d(input_shape?: list[int]) \-> Scaling3d
 .PP
 A new Scaling3d.
 .SH METHOD
@@ -2748,7 +2800,11 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Scaling3d.get_descriptives(index?: int) \-> list | dict
+.B Scaling3d.get_descriptives() \-> list[dict[str, str | float]]
+.PP
+The descriptives.
+.SH METHOD
+.B Scaling3d.get_descriptives(index: int) \-> dict[str, str | float]
 .PP
 The descriptives.
 .SH METHOD
@@ -2772,19 +2828,19 @@ The standard deviations.
 .PP
 The scalers.
 .SH METHOD
-.B Scaling3d.set(new_input_shape?: list[int]) \-> None
+.B Scaling3d.set(input_shape?: list[int]) \-> None
 .PP
 Set.
 .SH METHOD
-.B Scaling3d.set_input_shape(new_input_shape: list[int]) \-> None
+.B Scaling3d.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Scaling3d.set_output_shape(new_output_shape: list[int]) \-> None
+.B Scaling3d.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
-.B Scaling3d.set_descriptives(new_descriptives: list) \-> None
+.B Scaling3d.set_descriptives(descriptives: list[dict[str, str | float]]) \-> None
 .PP
 Set the descriptives.
 .SH METHOD
@@ -2792,7 +2848,7 @@ Set the descriptives.
 .PP
 Set the min max range.
 .SH METHOD
-.B Scaling3d.set_scalers(new_scalers: list[Scaler] | Scaler) \-> None
+.B Scaling3d.set_scalers(scalers: list[Scaler] | Scaler) \-> None
 .PP
 Set the scalers.
 .SH METHOD
@@ -2812,7 +2868,7 @@ The mean standard deviation expression, as text.
 .PP
 The standard deviation expression, as text.
 .SH METHOD
-.B Scaling3d.get_expression(new_input_names?: list[str], names?: list[str]) \-> str
+.B Scaling3d.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH METHOD
@@ -2824,7 +2880,7 @@ Print.
 .PP
 An OpenNN opennn::Scaling<4>. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Scaling4d(new_input_shape?: list[int]) \-> Scaling4d
+.B OpenNN.Scaling4d(input_shape?: list[int]) \-> Scaling4d
 .PP
 A new Scaling4d.
 .SH METHOD
@@ -2836,7 +2892,11 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Scaling4d.get_descriptives(index?: int) \-> list | dict
+.B Scaling4d.get_descriptives() \-> list[dict[str, str | float]]
+.PP
+The descriptives.
+.SH METHOD
+.B Scaling4d.get_descriptives(index: int) \-> dict[str, str | float]
 .PP
 The descriptives.
 .SH METHOD
@@ -2860,19 +2920,19 @@ The standard deviations.
 .PP
 The scalers.
 .SH METHOD
-.B Scaling4d.set(new_input_shape?: list[int]) \-> None
+.B Scaling4d.set(input_shape?: list[int]) \-> None
 .PP
 Set.
 .SH METHOD
-.B Scaling4d.set_input_shape(new_input_shape: list[int]) \-> None
+.B Scaling4d.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Scaling4d.set_output_shape(new_output_shape: list[int]) \-> None
+.B Scaling4d.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
-.B Scaling4d.set_descriptives(new_descriptives: list) \-> None
+.B Scaling4d.set_descriptives(descriptives: list[dict[str, str | float]]) \-> None
 .PP
 Set the descriptives.
 .SH METHOD
@@ -2880,7 +2940,7 @@ Set the descriptives.
 .PP
 Set the min max range.
 .SH METHOD
-.B Scaling4d.set_scalers(new_scalers: list[Scaler] | Scaler) \-> None
+.B Scaling4d.set_scalers(scalers: list[Scaler] | Scaler) \-> None
 .PP
 Set the scalers.
 .SH METHOD
@@ -2900,7 +2960,7 @@ The mean standard deviation expression, as text.
 .PP
 The standard deviation expression, as text.
 .SH METHOD
-.B Scaling4d.get_expression(new_input_names?: list[str], names?: list[str]) \-> str
+.B Scaling4d.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH METHOD
@@ -2912,7 +2972,7 @@ Print.
 .PP
 An OpenNN opennn::Unscaling. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.Unscaling(indices?: list[int], text?: str) \-> Unscaling
+.B OpenNN.Unscaling(input_shape?: list[int], label?: str) \-> Unscaling
 .PP
 A new Unscaling.
 .SH METHOD
@@ -2924,7 +2984,7 @@ The input shape.
 .PP
 The output shape.
 .SH METHOD
-.B Unscaling.get_descriptives() \-> list
+.B Unscaling.get_descriptives() \-> list[dict[str, str | float]]
 .PP
 The descriptives.
 .SH METHOD
@@ -2940,27 +3000,27 @@ The maximums.
 .PP
 The scalers.
 .SH METHOD
-.B Unscaling.set(n?: int, text?: str) \-> None
+.B Unscaling.set(neurons_number?: int, label?: str) \-> None
 .PP
 Set.
 .SH METHOD
-.B Unscaling.set_input_shape(indices: list[int]) \-> None
+.B Unscaling.set_input_shape(input_shape: list[int]) \-> None
 .PP
 Set the input shape.
 .SH METHOD
-.B Unscaling.set_output_shape(indices: list[int]) \-> None
+.B Unscaling.set_output_shape(output_shape: list[int]) \-> None
 .PP
 Set the output shape.
 .SH METHOD
-.B Unscaling.set_descriptives(data: list) \-> None
+.B Unscaling.set_descriptives(descriptives: list[dict[str, str | float]]) \-> None
 .PP
 Set the descriptives.
 .SH METHOD
-.B Unscaling.set_min_max_range(value: float, value2: float) \-> None
+.B Unscaling.set_min_max_range(minimum: float, maximum: float) \-> None
 .PP
 Set the min max range.
 .SH METHOD
-.B Unscaling.set_scalers(arg: list[Scaler] | Scaler) \-> None
+.B Unscaling.set_scalers(scalers: list[Scaler] | Scaler) \-> None
 .PP
 Set the scalers.
 .SH METHOD
@@ -2968,7 +3028,7 @@ Set the scalers.
 .PP
 Print.
 .SH METHOD
-.B Unscaling.get_expression(names?: list[str], names2?: list[str]) \-> str
+.B Unscaling.get_expression(input_names?: list[str], output_names?: list[str]) \-> str
 .PP
 The expression.
 .SH CLASS
@@ -3012,11 +3072,11 @@ True when it has dataset.
 .PP
 The regularization method.
 .SH METHOD
-.B Loss.set(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> None
+.B Loss.set(neural_network?: NeuralNetwork, dataset?: Dataset) \-> None
 .PP
 Set.
 .SH METHOD
-.B Loss.set_neural_network(neuralnetwork: NeuralNetwork) \-> None
+.B Loss.set_neural_network(neural_network: NeuralNetwork) \-> None
 .PP
 Set the neural network.
 .SH METHOD
@@ -3028,11 +3088,11 @@ Set the dataset.
 .PP
 Set the regularization method.
 .SH METHOD
-.B Loss.set_regularization_weight(value: float) \-> None
+.B Loss.set_regularization_weight(regularization_weight: float) \-> None
 .PP
 Set the regularization weight.
 .SH METHOD
-.B Loss.set_display(flag: bool) \-> None
+.B Loss.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
@@ -3092,7 +3152,7 @@ Print.
 .PP
 An OpenNN opennn::CrossEntropyError2d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.CrossEntropyError2d(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> CrossEntropyError2d
+.B OpenNN.CrossEntropyError2d(neural_network?: NeuralNetwork, dataset?: Dataset) \-> CrossEntropyError2d
 .PP
 A new CrossEntropyError2d.
 .SH CLASS
@@ -3100,7 +3160,7 @@ A new CrossEntropyError2d.
 .PP
 An OpenNN opennn::CrossEntropyError3d. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.CrossEntropyError3d(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> CrossEntropyError3d
+.B OpenNN.CrossEntropyError3d(neural_network?: NeuralNetwork, dataset?: Dataset) \-> CrossEntropyError3d
 .PP
 A new CrossEntropyError3d.
 .SH CLASS
@@ -3108,7 +3168,7 @@ A new CrossEntropyError3d.
 .PP
 An OpenNN opennn::MeanSquaredError. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.MeanSquaredError(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> MeanSquaredError
+.B OpenNN.MeanSquaredError(neural_network?: NeuralNetwork, dataset?: Dataset) \-> MeanSquaredError
 .PP
 A new MeanSquaredError.
 .SH CLASS
@@ -3116,7 +3176,7 @@ A new MeanSquaredError.
 .PP
 An OpenNN opennn::MinkowskiError. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.MinkowskiError(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> MinkowskiError
+.B OpenNN.MinkowskiError(neural_network?: NeuralNetwork, dataset?: Dataset) \-> MinkowskiError
 .PP
 A new MinkowskiError.
 .SH METHOD
@@ -3128,7 +3188,7 @@ The Minkowski parameter.
 .PP
 Set the default.
 .SH METHOD
-.B MinkowskiError.set_minkowski_parameter(value: float) \-> None
+.B MinkowskiError.set_minkowski_parameter(minkowski_parameter: float) \-> None
 .PP
 Set the Minkowski parameter.
 .SH CLASS
@@ -3136,7 +3196,7 @@ Set the Minkowski parameter.
 .PP
 An OpenNN opennn::NormalizedSquaredError. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.NormalizedSquaredError(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> NormalizedSquaredError
+.B OpenNN.NormalizedSquaredError(neural_network?: NeuralNetwork, dataset?: Dataset) \-> NormalizedSquaredError
 .PP
 A new NormalizedSquaredError.
 .SH METHOD
@@ -3156,7 +3216,7 @@ Set the default.
 .PP
 Set the dataset.
 .SH METHOD
-.B NormalizedSquaredError.calculate_normalization_coefficient(matrix: list[list[float]], values: list[float]) \-> float
+.B NormalizedSquaredError.calculate_normalization_coefficient(targets: list[list[float]], targets_mean: list[float]) \-> float
 .PP
 Calculate the normalization coefficient.
 .SH CLASS
@@ -3164,7 +3224,7 @@ Calculate the normalization coefficient.
 .PP
 An OpenNN opennn::WeightedSquaredError. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.WeightedSquaredError(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> WeightedSquaredError
+.B OpenNN.WeightedSquaredError(neural_network?: NeuralNetwork, dataset?: Dataset) \-> WeightedSquaredError
 .PP
 A new WeightedSquaredError.
 .SH METHOD
@@ -3180,7 +3240,7 @@ The negatives weight.
 .PP
 The normalizaton coefficient.
 .SH METHOD
-.B WeightedSquaredError.set(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> None
+.B WeightedSquaredError.set(neural_network?: NeuralNetwork, dataset?: Dataset) \-> None
 .PP
 Set.
 .SH METHOD
@@ -3188,15 +3248,15 @@ Set.
 .PP
 Set the default.
 .SH METHOD
-.B WeightedSquaredError.set_positives_weight(value: float) \-> None
+.B WeightedSquaredError.set_positives_weight(positives_weight: float) \-> None
 .PP
 Set the positives weight.
 .SH METHOD
-.B WeightedSquaredError.set_negatives_weight(value: float) \-> None
+.B WeightedSquaredError.set_negatives_weight(negatives_weight: float) \-> None
 .PP
 Set the negatives weight.
 .SH METHOD
-.B WeightedSquaredError.set_weights(value?: float, value2?: float) \-> None
+.B WeightedSquaredError.set_weights(positives?: float, negatives?: float) \-> None
 .PP
 Set the weights.
 .SH METHOD
@@ -3228,7 +3288,7 @@ The loss.
 .PP
 The hardware use.
 .SH METHOD
-.B Optimizer.set_hardware_use(text: str) \-> None
+.B Optimizer.set_hardware_use(hardware_use: str) \-> None
 .PP
 Set the hardware use.
 .SH METHOD
@@ -3260,19 +3320,19 @@ Set.
 .PP
 Set the loss.
 .SH METHOD
-.B Optimizer.set_display(flag: bool) \-> None
+.B Optimizer.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
-.B Optimizer.set_display_period(n: int) \-> None
+.B Optimizer.set_display_period(display_period: int) \-> None
 .PP
 Set the display period.
 .SH METHOD
-.B Optimizer.set_save_period(n: int) \-> None
+.B Optimizer.set_save_period(save_period: int) \-> None
 .PP
 Set the save period.
 .SH METHOD
-.B Optimizer.set_neural_network_file_name(text: str) \-> None
+.B Optimizer.set_neural_network_file_name(neural_network_file_name: str) \-> None
 .PP
 Set the neural network file name.
 .SH METHOD
@@ -3280,7 +3340,7 @@ Set the neural network file name.
 .PP
 Check.
 .SH METHOD
-.B Optimizer.train() \-> dict
+.B Optimizer.train() \-> dict[str, int | list[float] | str | float]
 .PP
 Train.
 .SH METHOD
@@ -3292,15 +3352,15 @@ The name.
 .PP
 Print.
 .SH METHOD
-.B Optimizer.to_string_matrix() \-> list
+.B Optimizer.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH METHOD
-.B Optimizer.save(text: str) \-> None
+.B Optimizer.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B Optimizer.load(text: str) \-> None
+.B Optimizer.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH METHOD
@@ -3344,7 +3404,7 @@ The beta 2.
 .PP
 The loss goal.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_batch_size(new_batch_size: int) \-> None
+.B AdaptiveMomentEstimation.set_batch_size(batch_size: int) \-> None
 .PP
 Set the batch size.
 .SH METHOD
@@ -3352,7 +3412,7 @@ Set the batch size.
 .PP
 Set the default.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_display(flag: bool) \-> None
+.B AdaptiveMomentEstimation.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
@@ -3360,43 +3420,43 @@ Print progress on the console (true) or not.
 .PP
 The samples number.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_learning_rate(value: float) \-> None
+.B AdaptiveMomentEstimation.set_learning_rate(learning_rate: float) \-> None
 .PP
 Set the learning rate.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_beta_1(value: float) \-> None
+.B AdaptiveMomentEstimation.set_beta_1(beta_1: float) \-> None
 .PP
 Set the beta 1.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_beta_2(value: float) \-> None
+.B AdaptiveMomentEstimation.set_beta_2(beta_2: float) \-> None
 .PP
 Set the beta 2.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_maximum_epochs(n: int) \-> None
+.B AdaptiveMomentEstimation.set_maximum_epochs(maximum_epochs: int) \-> None
 .PP
 Set the maximum epochs.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_loss_goal(value: float) \-> None
+.B AdaptiveMomentEstimation.set_loss_goal(loss_goal: float) \-> None
 .PP
 Set the loss goal.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_accuracy_goal(value: float) \-> None
+.B AdaptiveMomentEstimation.set_accuracy_goal(accuracy_goal: float) \-> None
 .PP
 Set the accuracy goal.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_maximum_time(value: float) \-> None
+.B AdaptiveMomentEstimation.set_maximum_time(maximum_time: float) \-> None
 .PP
 Set the maximum time.
 .SH METHOD
-.B AdaptiveMomentEstimation.set_gradient_clip_norm(value: float) \-> None
+.B AdaptiveMomentEstimation.set_gradient_clip_norm(gradient_clip_norm: float) \-> None
 .PP
 Set the gradient clip norm.
 .SH METHOD
-.B AdaptiveMomentEstimation.train() \-> dict
+.B AdaptiveMomentEstimation.train() \-> dict[str, int | list[float] | str | float]
 .PP
 Train.
 .SH METHOD
-.B AdaptiveMomentEstimation.to_string_matrix() \-> list
+.B AdaptiveMomentEstimation.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH CLASS
@@ -3440,39 +3500,39 @@ The maximum damping parameter.
 .PP
 Set the default.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_damping_parameter(value: float) \-> None
+.B LevenbergMarquardtAlgorithm.set_damping_parameter(damping_parameter: float) \-> None
 .PP
 Set the damping parameter.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_damping_parameter_factor(value: float) \-> None
+.B LevenbergMarquardtAlgorithm.set_damping_parameter_factor(damping_parameter_factor: float) \-> None
 .PP
 Set the damping parameter factor.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_minimum_damping_parameter(value: float) \-> None
+.B LevenbergMarquardtAlgorithm.set_minimum_damping_parameter(minimum_damping_parameter: float) \-> None
 .PP
 Set the minimum damping parameter.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_maximum_damping_parameter(value: float) \-> None
+.B LevenbergMarquardtAlgorithm.set_maximum_damping_parameter(maximum_damping_parameter: float) \-> None
 .PP
 Set the maximum damping parameter.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_minimum_loss_decrease(value: float) \-> None
+.B LevenbergMarquardtAlgorithm.set_minimum_loss_decrease(minimum_loss_decrease: float) \-> None
 .PP
 Set the minimum loss decrease.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_loss_goal(value: float) \-> None
+.B LevenbergMarquardtAlgorithm.set_loss_goal(loss_goal: float) \-> None
 .PP
 Set the loss goal.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_maximum_validation_failures(n: int) \-> None
+.B LevenbergMarquardtAlgorithm.set_maximum_validation_failures(maximum_validation_failures: int) \-> None
 .PP
 Set the maximum validation failures.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_maximum_epochs(n: int) \-> None
+.B LevenbergMarquardtAlgorithm.set_maximum_epochs(maximum_epochs: int) \-> None
 .PP
 Set the maximum epochs.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.set_maximum_time(value: float) \-> None
+.B LevenbergMarquardtAlgorithm.set_maximum_time(maximum_time: float) \-> None
 .PP
 Set the maximum time.
 .SH METHOD
@@ -3480,11 +3540,11 @@ Set the maximum time.
 .PP
 Check.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.train() \-> dict
+.B LevenbergMarquardtAlgorithm.train() \-> dict[str, int | list[float] | str | float]
 .PP
 Train.
 .SH METHOD
-.B LevenbergMarquardtAlgorithm.to_string_matrix() \-> list
+.B LevenbergMarquardtAlgorithm.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH CLASS
@@ -3512,7 +3572,7 @@ The maximum validation failures.
 .PP
 Set the loss.
 .SH METHOD
-.B QuasiNewtonMethod.set_display(flag: bool) \-> None
+.B QuasiNewtonMethod.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
@@ -3520,31 +3580,31 @@ Print progress on the console (true) or not.
 .PP
 Set the default.
 .SH METHOD
-.B QuasiNewtonMethod.set_minimum_loss_decrease(value: float) \-> None
+.B QuasiNewtonMethod.set_minimum_loss_decrease(minimum_loss_decrease: float) \-> None
 .PP
 Set the minimum loss decrease.
 .SH METHOD
-.B QuasiNewtonMethod.set_loss_goal(value: float) \-> None
+.B QuasiNewtonMethod.set_loss_goal(loss_goal: float) \-> None
 .PP
 Set the loss goal.
 .SH METHOD
-.B QuasiNewtonMethod.set_maximum_validation_failures(n: int) \-> None
+.B QuasiNewtonMethod.set_maximum_validation_failures(maximum_validation_failures: int) \-> None
 .PP
 Set the maximum validation failures.
 .SH METHOD
-.B QuasiNewtonMethod.set_maximum_epochs(n: int) \-> None
+.B QuasiNewtonMethod.set_maximum_epochs(maximum_epochs: int) \-> None
 .PP
 Set the maximum epochs.
 .SH METHOD
-.B QuasiNewtonMethod.set_maximum_time(value: float) \-> None
+.B QuasiNewtonMethod.set_maximum_time(maximum_time: float) \-> None
 .PP
 Set the maximum time.
 .SH METHOD
-.B QuasiNewtonMethod.train() \-> dict
+.B QuasiNewtonMethod.train() \-> dict[str, int | list[float] | str | float]
 .PP
 Train.
 .SH METHOD
-.B QuasiNewtonMethod.to_string_matrix() \-> list
+.B QuasiNewtonMethod.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH CLASS
@@ -3584,7 +3644,7 @@ The loss goal.
 .PP
 Set the default.
 .SH METHOD
-.B StochasticGradientDescent.set_batch_size(n: int) \-> None
+.B StochasticGradientDescent.set_batch_size(batch_size: int) \-> None
 .PP
 Set the batch size.
 .SH METHOD
@@ -3592,43 +3652,43 @@ Set the batch size.
 .PP
 The samples number.
 .SH METHOD
-.B StochasticGradientDescent.set_initial_learning_rate(value: float) \-> None
+.B StochasticGradientDescent.set_initial_learning_rate(initial_learning_rate: float) \-> None
 .PP
 Set the initial learning rate.
 .SH METHOD
-.B StochasticGradientDescent.set_initial_decay(value: float) \-> None
+.B StochasticGradientDescent.set_initial_decay(initial_decay: float) \-> None
 .PP
 Set the initial decay.
 .SH METHOD
-.B StochasticGradientDescent.set_momentum(value: float) \-> None
+.B StochasticGradientDescent.set_momentum(momentum: float) \-> None
 .PP
 Set the momentum.
 .SH METHOD
-.B StochasticGradientDescent.set_nesterov(flag: bool) \-> None
+.B StochasticGradientDescent.set_nesterov(nesterov: bool) \-> None
 .PP
 Set the nesterov.
 .SH METHOD
-.B StochasticGradientDescent.set_maximum_epochs(n: int) \-> None
+.B StochasticGradientDescent.set_maximum_epochs(maximum_epochs: int) \-> None
 .PP
 Set the maximum epochs.
 .SH METHOD
-.B StochasticGradientDescent.set_maximum_validation_failures(n: int) \-> None
+.B StochasticGradientDescent.set_maximum_validation_failures(maximum_validation_failures: int) \-> None
 .PP
 Set the maximum validation failures.
 .SH METHOD
-.B StochasticGradientDescent.set_loss_goal(value: float) \-> None
+.B StochasticGradientDescent.set_loss_goal(loss_goal: float) \-> None
 .PP
 Set the loss goal.
 .SH METHOD
-.B StochasticGradientDescent.set_maximum_time(value: float) \-> None
+.B StochasticGradientDescent.set_maximum_time(maximum_time: float) \-> None
 .PP
 Set the maximum time.
 .SH METHOD
-.B StochasticGradientDescent.train() \-> dict
+.B StochasticGradientDescent.train() \-> dict[str, int | list[float] | str | float]
 .PP
 Train.
 .SH METHOD
-.B StochasticGradientDescent.to_string_matrix() \-> list
+.B StochasticGradientDescent.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH CLASS
@@ -3680,31 +3740,31 @@ The minimum inputs number.
 .PP
 The maximum inputs number.
 .SH METHOD
-.B InputsSelection.set(trainingstrategy?: TrainingStrategy) \-> None
+.B InputsSelection.set(training_strategy?: TrainingStrategy) \-> None
 .PP
 Set.
 .SH METHOD
-.B InputsSelection.set_trials_number(n: int) \-> None
+.B InputsSelection.set_trials_number(trials_number: int) \-> None
 .PP
 Set the trials number.
 .SH METHOD
-.B InputsSelection.set_display(flag: bool) \-> None
+.B InputsSelection.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
-.B InputsSelection.set_validation_error_goal(value: float) \-> None
+.B InputsSelection.set_validation_error_goal(validation_error_goal: float) \-> None
 .PP
 Set the validation error goal.
 .SH METHOD
-.B InputsSelection.set_maximum_epochs(n: int) \-> None
+.B InputsSelection.set_maximum_epochs(maximum_epochs: int) \-> None
 .PP
 Set the maximum epochs.
 .SH METHOD
-.B InputsSelection.set_maximum_time(value: float) \-> None
+.B InputsSelection.set_maximum_time(maximum_time: float) \-> None
 .PP
 Set the maximum time.
 .SH METHOD
-.B InputsSelection.write_stopping_condition(info: dict) \-> str
+.B InputsSelection.write_stopping_condition(results: dict[str, int | list[float] | str | float]) \-> str
 .PP
 The stopping condition, as text.
 .SH METHOD
@@ -3712,7 +3772,7 @@ The stopping condition, as text.
 .PP
 Check.
 .SH METHOD
-.B InputsSelection.perform_input_selection() \-> dict
+.B InputsSelection.perform_input_selection() \-> dict[str, list[float] | float | list[str] | list[int] | list[bool] | int | str]
 .PP
 Perform the input selection.
 .SH METHOD
@@ -3720,7 +3780,7 @@ Perform the input selection.
 .PP
 The name.
 .SH METHOD
-.B InputsSelection.to_string_matrix() \-> list
+.B InputsSelection.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH METHOD
@@ -3732,7 +3792,7 @@ Print.
 .PP
 An OpenNN opennn::GeneticAlgorithm. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.GeneticAlgorithm(trainingstrategy?: TrainingStrategy) \-> GeneticAlgorithm
+.B OpenNN.GeneticAlgorithm(training_strategy?: TrainingStrategy) \-> GeneticAlgorithm
 .PP
 A new GeneticAlgorithm.
 .SH METHOD
@@ -3788,43 +3848,43 @@ The initialization method.
 .PP
 Set the default.
 .SH METHOD
-.B GeneticAlgorithm.set_minimum_inputs_number(n: int) \-> None
+.B GeneticAlgorithm.set_minimum_inputs_number(minimum_inputs_number: int) \-> None
 .PP
 Set the minimum inputs number.
 .SH METHOD
-.B GeneticAlgorithm.set_maximum_inputs_number(n: int) \-> None
+.B GeneticAlgorithm.set_maximum_inputs_number(maximum_inputs_number: int) \-> None
 .PP
 Set the maximum inputs number.
 .SH METHOD
-.B GeneticAlgorithm.set_population(arg: list[list[bool]]) \-> None
+.B GeneticAlgorithm.set_population(population: list[list[bool]]) \-> None
 .PP
 Set the population.
 .SH METHOD
-.B GeneticAlgorithm.set_individuals_number(new_individuals_number?: int) \-> None
+.B GeneticAlgorithm.set_individuals_number(individuals_number?: int) \-> None
 .PP
 Set the individuals number.
 .SH METHOD
-.B GeneticAlgorithm.set_initialization_method(text: str) \-> None
+.B GeneticAlgorithm.set_initialization_method(initialization_method: str) \-> None
 .PP
 Set the initialization method.
 .SH METHOD
-.B GeneticAlgorithm.set_mutation_rate(value: float) \-> None
+.B GeneticAlgorithm.set_mutation_rate(mutation_rate: float) \-> None
 .PP
 Set the mutation rate.
 .SH METHOD
-.B GeneticAlgorithm.set_elitism_size(n: int) \-> None
+.B GeneticAlgorithm.set_elitism_size(elitism_size: int) \-> None
 .PP
 Set the elitism size.
 .SH METHOD
-.B GeneticAlgorithm.set_maximum_epochs(n: int) \-> None
+.B GeneticAlgorithm.set_maximum_epochs(maximum_epochs: int) \-> None
 .PP
 Set the maximum epochs.
 .SH METHOD
-.B GeneticAlgorithm.set_fitness(values: list[float]) \-> None
+.B GeneticAlgorithm.set_fitness(fitness: list[float]) \-> None
 .PP
 Set the fitness.
 .SH METHOD
-.B GeneticAlgorithm.set_selection(arg: list[bool]) \-> None
+.B GeneticAlgorithm.set_selection(selection: list[bool]) \-> None
 .PP
 Set the selection.
 .SH METHOD
@@ -3852,7 +3912,7 @@ Perform the fitness assignment.
 .PP
 Perform the selection.
 .SH METHOD
-.B GeneticAlgorithm.cross(arg: list[bool], arg2: list[bool]) \-> list[bool]
+.B GeneticAlgorithm.cross(parent: list[bool], other_parent: list[bool]) \-> list[bool]
 .PP
 Cross.
 .SH METHOD
@@ -3872,15 +3932,15 @@ The selected individuals number.
 .PP
 The selected individual indices.
 .SH METHOD
-.B GeneticAlgorithm.get_variable_indices(arg: list[bool]) \-> list[int]
+.B GeneticAlgorithm.get_variable_indices(selection: list[bool]) \-> list[int]
 .PP
 The variable indices.
 .SH METHOD
-.B GeneticAlgorithm.perform_input_selection() \-> dict
+.B GeneticAlgorithm.perform_input_selection() \-> dict[str, list[float] | float | list[str] | list[int] | list[bool] | int | str]
 .PP
 Perform the input selection.
 .SH METHOD
-.B GeneticAlgorithm.to_string_matrix() \-> list
+.B GeneticAlgorithm.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH METHOD
@@ -3888,11 +3948,11 @@ To string matrix.
 .PP
 Print.
 .SH METHOD
-.B GeneticAlgorithm.save(text: str) \-> None
+.B GeneticAlgorithm.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B GeneticAlgorithm.load(text: str) \-> None
+.B GeneticAlgorithm.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH CLASS
@@ -3900,7 +3960,7 @@ Load from an XML file.
 .PP
 An OpenNN opennn::GrowingInputs. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.GrowingInputs(trainingstrategy?: TrainingStrategy) \-> GrowingInputs
+.B OpenNN.GrowingInputs(training_strategy?: TrainingStrategy) \-> GrowingInputs
 .PP
 A new GrowingInputs.
 .SH METHOD
@@ -3920,39 +3980,39 @@ The maximum validation failures.
 .PP
 Set the default.
 .SH METHOD
-.B GrowingInputs.set_maximum_inputs_number(n: int) \-> None
+.B GrowingInputs.set_maximum_inputs_number(maximum_inputs_number: int) \-> None
 .PP
 Set the maximum inputs number.
 .SH METHOD
-.B GrowingInputs.set_minimum_inputs_number(n: int) \-> None
+.B GrowingInputs.set_minimum_inputs_number(minimum_inputs_number: int) \-> None
 .PP
 Set the minimum inputs number.
 .SH METHOD
-.B GrowingInputs.set_maximum_correlation(value: float) \-> None
+.B GrowingInputs.set_maximum_correlation(maximum_correlation: float) \-> None
 .PP
 Set the maximum correlation.
 .SH METHOD
-.B GrowingInputs.set_minimum_correlation(value: float) \-> None
+.B GrowingInputs.set_minimum_correlation(minimum_correlation: float) \-> None
 .PP
 Set the minimum correlation.
 .SH METHOD
-.B GrowingInputs.set_maximum_validation_failures(n: int) \-> None
+.B GrowingInputs.set_maximum_validation_failures(maximum_validation_failures: int) \-> None
 .PP
 Set the maximum validation failures.
 .SH METHOD
-.B GrowingInputs.perform_input_selection() \-> dict
+.B GrowingInputs.perform_input_selection() \-> dict[str, list[float] | float | list[str] | list[int] | list[bool] | int | str]
 .PP
 Perform the input selection.
 .SH METHOD
-.B GrowingInputs.to_string_matrix() \-> list
+.B GrowingInputs.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH METHOD
-.B GrowingInputs.save(text: str) \-> None
+.B GrowingInputs.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B GrowingInputs.load(text: str) \-> None
+.B GrowingInputs.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH CLASS
@@ -4004,11 +4064,11 @@ The maximum epochs number.
 .PP
 The maximum time.
 .SH METHOD
-.B NeuronSelection.set(trainingstrategy?: TrainingStrategy) \-> None
+.B NeuronSelection.set(training_strategy?: TrainingStrategy) \-> None
 .PP
 Set.
 .SH METHOD
-.B NeuronSelection.set_training_strategy(trainingstrategy: TrainingStrategy) \-> None
+.B NeuronSelection.set_training_strategy(training_strategy: TrainingStrategy) \-> None
 .PP
 Set the training strategy.
 .SH METHOD
@@ -4016,35 +4076,35 @@ Set the training strategy.
 .PP
 Set the default.
 .SH METHOD
-.B NeuronSelection.set_maximum_neurons(n: int) \-> None
+.B NeuronSelection.set_maximum_neurons(maximum_neurons: int) \-> None
 .PP
 Set the maximum neurons.
 .SH METHOD
-.B NeuronSelection.set_minimum_neurons(n: int) \-> None
+.B NeuronSelection.set_minimum_neurons(minimum_neurons: int) \-> None
 .PP
 Set the minimum neurons.
 .SH METHOD
-.B NeuronSelection.set_trials_number(n: int) \-> None
+.B NeuronSelection.set_trials_number(trials_number: int) \-> None
 .PP
 Set the trials number.
 .SH METHOD
-.B NeuronSelection.set_display(flag: bool) \-> None
+.B NeuronSelection.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
-.B NeuronSelection.set_validation_error_goal(value: float) \-> None
+.B NeuronSelection.set_validation_error_goal(validation_error_goal: float) \-> None
 .PP
 Set the validation error goal.
 .SH METHOD
-.B NeuronSelection.set_maximum_epochs(n: int) \-> None
+.B NeuronSelection.set_maximum_epochs(maximum_epochs: int) \-> None
 .PP
 Set the maximum epochs.
 .SH METHOD
-.B NeuronSelection.set_maximum_time(value: float) \-> None
+.B NeuronSelection.set_maximum_time(maximum_time: float) \-> None
 .PP
 Set the maximum time.
 .SH METHOD
-.B NeuronSelection.write_stopping_condition(info: dict) \-> str
+.B NeuronSelection.write_stopping_condition(results: dict[str, int | list[float] | str | float]) \-> str
 .PP
 The stopping condition, as text.
 .SH METHOD
@@ -4060,7 +4120,7 @@ Delete training error history.
 .PP
 Check.
 .SH METHOD
-.B NeuronSelection.perform_neurons_selection() \-> dict
+.B NeuronSelection.perform_neurons_selection() \-> dict[str, list[int] | int | list[float] | float | str]
 .PP
 Perform the neurons selection.
 .SH METHOD
@@ -4068,7 +4128,7 @@ Perform the neurons selection.
 .PP
 The name.
 .SH METHOD
-.B NeuronSelection.to_string_matrix() \-> list
+.B NeuronSelection.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH METHOD
@@ -4080,7 +4140,7 @@ Print.
 .PP
 An OpenNN opennn::GrowingNeurons. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.GrowingNeurons(trainingstrategy?: TrainingStrategy) \-> GrowingNeurons
+.B OpenNN.GrowingNeurons(training_strategy?: TrainingStrategy) \-> GrowingNeurons
 .PP
 A new GrowingNeurons.
 .SH METHOD
@@ -4096,27 +4156,27 @@ The maximum validation failures.
 .PP
 Set the default.
 .SH METHOD
-.B GrowingNeurons.set_neurons_increment(n: int) \-> None
+.B GrowingNeurons.set_neurons_increment(neurons_increment: int) \-> None
 .PP
 Set the neurons increment.
 .SH METHOD
-.B GrowingNeurons.set_maximum_validation_failures(n: int) \-> None
+.B GrowingNeurons.set_maximum_validation_failures(maximum_validation_failures: int) \-> None
 .PP
 Set the maximum validation failures.
 .SH METHOD
-.B GrowingNeurons.perform_neurons_selection() \-> dict
+.B GrowingNeurons.perform_neurons_selection() \-> dict[str, list[int] | int | list[float] | float | str]
 .PP
 Perform the neurons selection.
 .SH METHOD
-.B GrowingNeurons.to_string_matrix() \-> list
+.B GrowingNeurons.to_string_matrix() \-> list[list[str]]
 .PP
 To string matrix.
 .SH METHOD
-.B GrowingNeurons.save(text: str) \-> None
+.B GrowingNeurons.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B GrowingNeurons.load(text: str) \-> None
+.B GrowingNeurons.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH CLASS
@@ -4124,7 +4184,7 @@ Load from an XML file.
 .PP
 A network, a dataset, a loss and an optimizer together: train() returns the training results as a dict. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.TrainingStrategy(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> TrainingStrategy
+.B OpenNN.TrainingStrategy(neural_network?: NeuralNetwork, dataset?: Dataset) \-> TrainingStrategy
 .PP
 A new TrainingStrategy.
 .SH METHOD
@@ -4160,7 +4220,7 @@ True when it has neural network.
 .PP
 True when it has dataset.
 .SH METHOD
-.B TrainingStrategy.set(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> None
+.B TrainingStrategy.set(neural_network?: NeuralNetwork, dataset?: Dataset) \-> None
 .PP
 Set.
 .SH METHOD
@@ -4172,11 +4232,11 @@ Set the default.
 .PP
 Set the dataset.
 .SH METHOD
-.B TrainingStrategy.set_neural_network(neuralnetwork: NeuralNetwork) \-> None
+.B TrainingStrategy.set_neural_network(neural_network: NeuralNetwork) \-> None
 .PP
 Set the neural network.
 .SH METHOD
-.B TrainingStrategy.set_loss(loss_method: LossMethod) \-> None
+.B TrainingStrategy.set_loss(loss: LossMethod) \-> None
 .PP
 Set the loss.
 .SH METHOD
@@ -4184,7 +4244,7 @@ Set the loss.
 .PP
 Set the optimization algorithm.
 .SH METHOD
-.B TrainingStrategy.train() \-> dict
+.B TrainingStrategy.train() \-> dict[str, int | list[float] | str | float]
 .PP
 Train the network on the dataset. Returns {"loss", "training_error_history", "validation_error_history", "stopping_condition", "elapsed_time", ...}.
 .SH METHOD
@@ -4196,11 +4256,11 @@ Fix forecasting.
 .PP
 Print.
 .SH METHOD
-.B TrainingStrategy.save(text: str) \-> None
+.B TrainingStrategy.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B TrainingStrategy.load(text: str) \-> None
+.B TrainingStrategy.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH CLASS
@@ -4208,7 +4268,7 @@ Load from an XML file.
 .PP
 Measures a trained network on the testing samples of its dataset: errors, goodness of fit, confusion matrix, ROC curve, lift and gain charts. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.TestingAnalysis(neuralnetwork?: NeuralNetwork, dataset?: Dataset) \-> TestingAnalysis
+.B OpenNN.TestingAnalysis(neural_network?: NeuralNetwork, dataset?: Dataset) \-> TestingAnalysis
 .PP
 A new TestingAnalysis.
 .SH METHOD
@@ -4236,7 +4296,7 @@ The display.
 .PP
 The batch size.
 .SH METHOD
-.B TestingAnalysis.set_neural_network(neuralnetwork: NeuralNetwork) \-> None
+.B TestingAnalysis.set_neural_network(neural_network: NeuralNetwork) \-> None
 .PP
 Set the neural network.
 .SH METHOD
@@ -4244,11 +4304,11 @@ Set the neural network.
 .PP
 Set the dataset.
 .SH METHOD
-.B TestingAnalysis.set_display(flag: bool) \-> None
+.B TestingAnalysis.set_display(display: bool) \-> None
 .PP
 Print progress on the console (true) or not.
 .SH METHOD
-.B TestingAnalysis.set_batch_size(n: int) \-> None
+.B TestingAnalysis.set_batch_size(batch_size: int) \-> None
 .PP
 Set the batch size.
 .SH METHOD
@@ -4256,7 +4316,7 @@ Set the batch size.
 .PP
 Check.
 .SH METHOD
-.B TestingAnalysis.get_targets_and_outputs(text: str) \-> list
+.B TestingAnalysis.get_targets_and_outputs(role: str) \-> list[list[list[float]]]
 .PP
 The targets and outputs.
 .SH METHOD
@@ -4264,7 +4324,7 @@ The targets and outputs.
 .PP
 Calculate the error.
 .SH METHOD
-.B TestingAnalysis.calculate_error_data() \-> list
+.B TestingAnalysis.calculate_error_data() \-> list[list[list[float]]]
 .PP
 Calculate the error data.
 .SH METHOD
@@ -4272,15 +4332,15 @@ Calculate the error data.
 .PP
 Calculate the percentage error data.
 .SH METHOD
-.B TestingAnalysis.calculate_absolute_errors_descriptives(matrix?: list[list[float]], matrix2?: list[list[float]]) \-> list
+.B TestingAnalysis.calculate_absolute_errors_descriptives(targets?: list[list[float]], outputs?: list[list[float]]) \-> list[dict[str, str | float]]
 .PP
 Calculate the absolute errors descriptives.
 .SH METHOD
-.B TestingAnalysis.calculate_percentage_errors_descriptives(matrix?: list[list[float]], matrix2?: list[list[float]]) \-> list
+.B TestingAnalysis.calculate_percentage_errors_descriptives(targets?: list[list[float]], outputs?: list[list[float]]) \-> list[dict[str, str | float]]
 .PP
 Calculate the percentage errors descriptives.
 .SH METHOD
-.B TestingAnalysis.calculate_error_data_descriptives() \-> list
+.B TestingAnalysis.calculate_error_data_descriptives() \-> list[list[dict[str, str | float]]]
 .PP
 Calculate the error data descriptives.
 .SH METHOD
@@ -4288,55 +4348,71 @@ Calculate the error data descriptives.
 .PP
 Print the error data descriptives on the console.
 .SH METHOD
-.B TestingAnalysis.calculate_error_data_histograms(n?: int) \-> list
+.B TestingAnalysis.calculate_error_data_histograms(bins?: int) \-> list[dict[str, list[float]]]
 .PP
 Calculate the error data histograms.
 .SH METHOD
-.B TestingAnalysis.calculate_maximal_errors(n?: int) \-> list
+.B TestingAnalysis.calculate_maximal_errors(count?: int) \-> list[list[int]]
 .PP
 Calculate the maximal errors.
 .SH METHOD
-.B TestingAnalysis.calculate_errors(matrix?: list[list[float]] | str, matrix2?: list[list[float]]) \-> list[list[float]] | list[float]
+.B TestingAnalysis.calculate_errors() \-> list[list[float]]
 .PP
 Calculate the errors.
 .SH METHOD
-.B TestingAnalysis.calculate_binary_classification_errors(text?: str) \-> list[list[float]] | list[float]
+.B TestingAnalysis.calculate_errors(targets: list[list[float]], outputs: list[list[float]]) \-> list[float]
+.PP
+Calculate the errors.
+.SH METHOD
+.B TestingAnalysis.calculate_errors(targets: str) \-> list[float]
+.PP
+Calculate the errors.
+.SH METHOD
+.B TestingAnalysis.calculate_binary_classification_errors() \-> list[list[float]]
 .PP
 Calculate the binary classification errors.
 .SH METHOD
-.B TestingAnalysis.calculate_multiple_classification_errors(text?: str) \-> list[list[float]] | list[float]
+.B TestingAnalysis.calculate_binary_classification_errors(text: str) \-> list[float]
+.PP
+Calculate the binary classification errors.
+.SH METHOD
+.B TestingAnalysis.calculate_multiple_classification_errors() \-> list[list[float]]
 .PP
 Calculate the multiple classification errors.
 .SH METHOD
-.B TestingAnalysis.calculate_normalized_squared_error(matrix: list[list[float]], matrix2: list[list[float]]) \-> float
+.B TestingAnalysis.calculate_multiple_classification_errors(text: str) \-> list[float]
+.PP
+Calculate the multiple classification errors.
+.SH METHOD
+.B TestingAnalysis.calculate_normalized_squared_error(targets: list[list[float]], outputs: list[list[float]]) \-> float
 .PP
 Calculate the normalized squared error.
 .SH METHOD
-.B TestingAnalysis.calculate_cross_entropy_error(matrix: list[list[float]], matrix2: list[list[float]]) \-> float
+.B TestingAnalysis.calculate_cross_entropy_error(targets: list[list[float]], outputs: list[list[float]]) \-> float
 .PP
 Calculate the cross entropy error.
 .SH METHOD
-.B TestingAnalysis.calculate_cross_entropy_error_3d(data: list, matrix: list[list[float]]) \-> float
+.B TestingAnalysis.calculate_cross_entropy_error_3d(targets: list[list[list[float]]], outputs: list[list[float]]) \-> float
 .PP
 Calculate the cross entropy error 3d.
 .SH METHOD
-.B TestingAnalysis.calculate_weighted_squared_error(matrix: list[list[float]], matrix2: list[list[float]], values?: list[float]) \-> float
+.B TestingAnalysis.calculate_weighted_squared_error(targets: list[list[float]], outputs: list[list[float]], weights?: list[float]) \-> float
 .PP
 Calculate the weighted squared error.
 .SH METHOD
-.B TestingAnalysis.calculate_minkowski_error(matrix: list[list[float]], matrix2: list[list[float]], value?: float) \-> float
+.B TestingAnalysis.calculate_minkowski_error(targets: list[list[float]], outputs: list[list[float]], exponent?: float) \-> float
 .PP
 Calculate the Minkowski error.
 .SH METHOD
-.B TestingAnalysis.calculate_masked_accuracy(data: list, matrix: list[list[float]]) \-> float
+.B TestingAnalysis.calculate_masked_accuracy(targets: list[list[list[float]]], outputs: list[list[float]]) \-> float
 .PP
 Calculate the masked accuracy.
 .SH METHOD
-.B TestingAnalysis.calculate_determination(values: list[float], values2: list[float]) \-> float
+.B TestingAnalysis.calculate_determination(targets: list[float], outputs: list[float]) \-> float
 .PP
 Calculate the determination.
 .SH METHOD
-.B TestingAnalysis.linear_correlation(matrix?: list[list[float]], matrix2?: list[list[float]]) \-> list
+.B TestingAnalysis.linear_correlation(x?: list[list[float]], y?: list[list[float]]) \-> list[dict[str, float | int]]
 .PP
 Linear correlation.
 .SH METHOD
@@ -4344,7 +4420,7 @@ Linear correlation.
 .PP
 Print the linear correlations on the console.
 .SH METHOD
-.B TestingAnalysis.perform_goodness_of_fit_analysis() \-> list
+.B TestingAnalysis.perform_goodness_of_fit_analysis() \-> list[dict[str, float | list[float]]]
 .PP
 Perform the goodness of fit analysis.
 .SH METHOD
@@ -4352,7 +4428,7 @@ Perform the goodness of fit analysis.
 .PP
 Print the goodness of fit analysis on the console.
 .SH METHOD
-.B TestingAnalysis.calculate_binary_classification_tests(value?: float) \-> list[float]
+.B TestingAnalysis.calculate_binary_classification_tests(threshold?: float) \-> list[float]
 .PP
 Calculate the binary classification tests.
 .SH METHOD
@@ -4360,43 +4436,43 @@ Calculate the binary classification tests.
 .PP
 Print the binary classification tests on the console.
 .SH METHOD
-.B TestingAnalysis.calculate_confusion_binary_classification(matrix: list[list[float]], matrix2: list[list[float]], value: float) \-> list[list[int]]
+.B TestingAnalysis.calculate_confusion_binary_classification(targets: list[list[float]], outputs: list[list[float]], threshold: float) \-> list[list[int]]
 .PP
 Calculate the confusion binary classification.
 .SH METHOD
-.B TestingAnalysis.calculate_confusion_multiple_classification(matrix: list[list[float]], matrix2: list[list[float]]) \-> list[list[int]]
+.B TestingAnalysis.calculate_confusion_multiple_classification(targets: list[list[float]], outputs: list[list[float]]) \-> list[list[int]]
 .PP
 Calculate the confusion multiple classification.
 .SH METHOD
-.B TestingAnalysis.calculate_multilabel_confusion(value: float) \-> list[list[list[int]]]
+.B TestingAnalysis.calculate_multilabel_confusion(threshold: float) \-> list[list[list[int]]]
 .PP
 Calculate the multilabel confusion.
 .SH METHOD
-.B TestingAnalysis.calculate_confusion(matrix?: list[list[float]] | float, matrix2?: list[list[float]], value?: float) \-> list[list[int]]
+.B TestingAnalysis.calculate_confusion(targets?: list[list[float]] | float, outputs?: list[list[float]], threshold?: float) \-> list[list[int]]
 .PP
 Calculate the confusion.
 .SH METHOD
-.B TestingAnalysis.calculate_positives_negatives_rate(matrix: list[list[float]], matrix2: list[list[float]]) \-> list[int]
+.B TestingAnalysis.calculate_positives_negatives_rate(targets: list[list[float]], outputs: list[list[float]]) \-> list[int]
 .PP
 Calculate the positives negatives rate.
 .SH METHOD
-.B TestingAnalysis.perform_roc_analysis() \-> dict
+.B TestingAnalysis.perform_roc_analysis() \-> dict[str, list[list[float]] | float]
 .PP
 Perform the roc analysis.
 .SH METHOD
-.B TestingAnalysis.calculate_roc_curve(matrix: list[list[float]], matrix2: list[list[float]]) \-> list[list[float]]
+.B TestingAnalysis.calculate_roc_curve(targets: list[list[float]], outputs: list[list[float]]) \-> list[list[float]]
 .PP
 Calculate the roc curve.
 .SH METHOD
-.B TestingAnalysis.calculate_area_under_curve(matrix: list[list[float]]) \-> float
+.B TestingAnalysis.calculate_area_under_curve(roc_curve: list[list[float]]) \-> float
 .PP
 Calculate the area under curve.
 .SH METHOD
-.B TestingAnalysis.calculate_area_under_curve_confidence_limit(matrix: list[list[float]], matrix2: list[list[float]]) \-> float
+.B TestingAnalysis.calculate_area_under_curve_confidence_limit(targets: list[list[float]], outputs: list[list[float]]) \-> float
 .PP
 Calculate the area under curve confidence limit.
 .SH METHOD
-.B TestingAnalysis.calculate_optimal_threshold(matrix: list[list[float]]) \-> float
+.B TestingAnalysis.calculate_optimal_threshold(roc_curve: list[list[float]]) \-> float
 .PP
 Calculate the optimal threshold.
 .SH METHOD
@@ -4404,11 +4480,11 @@ Calculate the optimal threshold.
 .PP
 Perform the cumulative gain analysis.
 .SH METHOD
-.B TestingAnalysis.calculate_cumulative_gain(matrix: list[list[float]], matrix2: list[list[float]]) \-> list[list[float]]
+.B TestingAnalysis.calculate_cumulative_gain(targets: list[list[float]], outputs: list[list[float]]) \-> list[list[float]]
 .PP
 Calculate the cumulative gain.
 .SH METHOD
-.B TestingAnalysis.calculate_negative_cumulative_gain(matrix: list[list[float]], matrix2: list[list[float]]) \-> list[list[float]]
+.B TestingAnalysis.calculate_negative_cumulative_gain(targets: list[list[float]], outputs: list[list[float]]) \-> list[list[float]]
 .PP
 Calculate the negative cumulative gain.
 .SH METHOD
@@ -4416,39 +4492,39 @@ Calculate the negative cumulative gain.
 .PP
 Perform the lift chart analysis.
 .SH METHOD
-.B TestingAnalysis.calculate_lift_chart(matrix: list[list[float]]) \-> list[list[float]]
+.B TestingAnalysis.calculate_lift_chart(cumulative_gain: list[list[float]]) \-> list[list[float]]
 .PP
 Calculate the lift chart.
 .SH METHOD
-.B TestingAnalysis.perform_kolmogorov_smirnov_analysis() \-> dict
+.B TestingAnalysis.perform_kolmogorov_smirnov_analysis() \-> dict[str, list[list[float]] | list[float]]
 .PP
 Perform the Kolmogorov Smirnov analysis.
 .SH METHOD
-.B TestingAnalysis.calculate_maximum_gain(matrix: list[list[float]], matrix2: list[list[float]]) \-> list[float]
+.B TestingAnalysis.calculate_maximum_gain(targets: list[list[float]], outputs: list[list[float]]) \-> list[float]
 .PP
 Calculate the maximum gain.
 .SH METHOD
-.B TestingAnalysis.calculate_output_histogram(matrix: list[list[float]], n?: int) \-> list
+.B TestingAnalysis.calculate_output_histogram(outputs: list[list[float]], bins?: int) \-> list[dict[str, list[float]]]
 .PP
 Calculate the output histogram.
 .SH METHOD
-.B TestingAnalysis.calculate_binary_classification_rates(value?: float) \-> dict
+.B TestingAnalysis.calculate_binary_classification_rates(threshold?: float) \-> dict[str, list[int]]
 .PP
 Calculate the binary classification rates.
 .SH METHOD
-.B TestingAnalysis.calculate_true_positive_samples(matrix: list[list[float]], matrix2: list[list[float]], indices: list[int], value: float) \-> list[int]
+.B TestingAnalysis.calculate_true_positive_samples(targets: list[list[float]], outputs: list[list[float]], testing_indices: list[int], threshold: float) \-> list[int]
 .PP
 Calculate the true positive samples.
 .SH METHOD
-.B TestingAnalysis.calculate_false_positive_samples(matrix: list[list[float]], matrix2: list[list[float]], indices: list[int], value: float) \-> list[int]
+.B TestingAnalysis.calculate_false_positive_samples(targets: list[list[float]], outputs: list[list[float]], testing_indices: list[int], threshold: float) \-> list[int]
 .PP
 Calculate the false positive samples.
 .SH METHOD
-.B TestingAnalysis.calculate_false_negative_samples(matrix: list[list[float]], matrix2: list[list[float]], indices: list[int], value: float) \-> list[int]
+.B TestingAnalysis.calculate_false_negative_samples(targets: list[list[float]], outputs: list[list[float]], testing_indices: list[int], threshold: float) \-> list[int]
 .PP
 Calculate the false negative samples.
 .SH METHOD
-.B TestingAnalysis.calculate_true_negative_samples(matrix: list[list[float]], matrix2: list[list[float]], indices: list[int], value: float) \-> list[int]
+.B TestingAnalysis.calculate_true_negative_samples(targets: list[list[float]], outputs: list[list[float]], testing_indices: list[int], threshold: float) \-> list[int]
 .PP
 Calculate the true negative samples.
 .SH METHOD
@@ -4460,63 +4536,63 @@ Calculate the multiple classification precision.
 .PP
 Calculate the multiple classification tests.
 .SH METHOD
-.B TestingAnalysis.calculate_multiple_classification_rates(matrix?: list[list[float]], matrix2?: list[list[float]], indices?: list[int]) \-> list
+.B TestingAnalysis.calculate_multiple_classification_rates(targets?: list[list[float]], outputs?: list[list[float]], testing_indices?: list[int]) \-> list[list[list[int]]]
 .PP
 Calculate the multiple classification rates.
 .SH METHOD
-.B TestingAnalysis.calculate_well_classified_samples(matrix: list[list[float]], matrix2: list[list[float]], names: list[str]) \-> list
+.B TestingAnalysis.calculate_well_classified_samples(targets: list[list[float]], outputs: list[list[float]], labels: list[str]) \-> list[list[str]]
 .PP
 Calculate the well classified samples.
 .SH METHOD
-.B TestingAnalysis.calculate_misclassified_samples(matrix: list[list[float]], matrix2: list[list[float]], names: list[str]) \-> list
+.B TestingAnalysis.calculate_misclassified_samples(targets: list[list[float]], outputs: list[list[float]], labels: list[str]) \-> list[list[str]]
 .PP
 Calculate the misclassified samples.
 .SH METHOD
-.B TestingAnalysis.save_confusion(text: str) \-> None
+.B TestingAnalysis.save_confusion(path: str) \-> None
 .PP
 Save the confusion.
 .SH METHOD
-.B TestingAnalysis.save_multiple_classification_tests(text: str) \-> None
+.B TestingAnalysis.save_multiple_classification_tests(path: str) \-> None
 .PP
 Save the multiple classification tests.
 .SH METHOD
-.B TestingAnalysis.save_well_classified_samples(matrix: list[list[float]], matrix2: list[list[float]], names: list[str], text: str) \-> None
+.B TestingAnalysis.save_well_classified_samples(targets: list[list[float]], outputs: list[list[float]], labels: list[str], path: str) \-> None
 .PP
 Save the well classified samples.
 .SH METHOD
-.B TestingAnalysis.save_misclassified_samples(matrix: list[list[float]], matrix2: list[list[float]], names: list[str], text: str) \-> None
+.B TestingAnalysis.save_misclassified_samples(targets: list[list[float]], outputs: list[list[float]], labels: list[str], path: str) \-> None
 .PP
 Save the misclassified samples.
 .SH METHOD
-.B TestingAnalysis.save_well_classified_samples_statistics(matrix: list[list[float]], matrix2: list[list[float]], names: list[str], text: str) \-> None
+.B TestingAnalysis.save_well_classified_samples_statistics(targets: list[list[float]], outputs: list[list[float]], labels: list[str], path: str) \-> None
 .PP
 Save the well classified samples statistics.
 .SH METHOD
-.B TestingAnalysis.save_misclassified_samples_statistics(matrix: list[list[float]], matrix2: list[list[float]], names: list[str], text: str) \-> None
+.B TestingAnalysis.save_misclassified_samples_statistics(targets: list[list[float]], outputs: list[list[float]], labels: list[str], path: str) \-> None
 .PP
 Save the misclassified samples statistics.
 .SH METHOD
-.B TestingAnalysis.save_well_classified_samples_probability_histogram(matrix: list[list[float]] | list, matrix2: list[list[float]] | str, names?: list[str], text?: str) \-> None
+.B TestingAnalysis.save_well_classified_samples_probability_histogram(targets: list[list[float]] | list[list[str]], outputs: list[list[float]] | str, labels?: list[str], path?: str) \-> None
 .PP
 Save the well classified samples probability histogram.
 .SH METHOD
-.B TestingAnalysis.save_misclassified_samples_probability_histogram(matrix: list[list[float]] | list, matrix2: list[list[float]] | str, names?: list[str], text?: str) \-> None
+.B TestingAnalysis.save_misclassified_samples_probability_histogram(targets: list[list[float]] | list[list[str]], outputs: list[list[float]] | str, labels?: list[str], path?: str) \-> None
 .PP
 Save the misclassified samples probability histogram.
 .SH METHOD
-.B TestingAnalysis.calculate_error_autocorrelation(n?: int) \-> list[list[float]]
+.B TestingAnalysis.calculate_error_autocorrelation(maximum_lag?: int) \-> list[list[float]]
 .PP
 Calculate the error autocorrelation.
 .SH METHOD
-.B TestingAnalysis.calculate_inputs_errors_cross_correlation(n?: int) \-> list[list[float]]
+.B TestingAnalysis.calculate_inputs_errors_cross_correlation(maximum_lag?: int) \-> list[list[float]]
 .PP
 Calculate the inputs errors cross correlation.
 .SH METHOD
-.B TestingAnalysis.save(text: str) \-> None
+.B TestingAnalysis.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B TestingAnalysis.load(text: str) \-> None
+.B TestingAnalysis.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH CLASS
@@ -4524,7 +4600,7 @@ Load from an XML file.
 .PP
 Searches for the best number of neurons (neurons selection) and the best inputs (inputs selection). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.ModelSelection(trainingstrategy?: TrainingStrategy) \-> ModelSelection
+.B OpenNN.ModelSelection(training_strategy?: TrainingStrategy) \-> ModelSelection
 .PP
 A new ModelSelection.
 .SH METHOD
@@ -4552,7 +4628,7 @@ The neurons selection.
 .PP
 The inputs selection.
 .SH METHOD
-.B ModelSelection.set(trainingstrategy?: TrainingStrategy) \-> None
+.B ModelSelection.set(training_strategy?: TrainingStrategy) \-> None
 .PP
 Set.
 .SH METHOD
@@ -4560,11 +4636,11 @@ Set.
 .PP
 Set the default.
 .SH METHOD
-.B ModelSelection.set_neurons_selection(neurons_selection_method: NeuronsSelectionMethod) \-> None
+.B ModelSelection.set_neurons_selection(neurons_selection: NeuronsSelectionMethod) \-> None
 .PP
 Set the neurons selection.
 .SH METHOD
-.B ModelSelection.set_inputs_selection(inputs_selection_method: InputsSelectionMethod) \-> None
+.B ModelSelection.set_inputs_selection(inputs_selection: InputsSelectionMethod) \-> None
 .PP
 Set the inputs selection.
 .SH METHOD
@@ -4572,11 +4648,11 @@ Set the inputs selection.
 .PP
 Check.
 .SH METHOD
-.B ModelSelection.perform_neurons_selection() \-> dict
+.B ModelSelection.perform_neurons_selection() \-> dict[str, list[int] | int | list[float] | float | str]
 .PP
 Perform the neurons selection.
 .SH METHOD
-.B ModelSelection.perform_input_selection() \-> dict
+.B ModelSelection.perform_input_selection() \-> dict[str, list[float] | float | list[str] | list[int] | list[bool] | int | str]
 .PP
 Perform the input selection.
 .SH METHOD
@@ -4584,11 +4660,11 @@ Perform the input selection.
 .PP
 Print.
 .SH METHOD
-.B ModelSelection.save(text: str) \-> None
+.B ModelSelection.save(path: str) \-> None
 .PP
 Save to an XML file.
 .SH METHOD
-.B ModelSelection.load(text: str) \-> None
+.B ModelSelection.load(path: str) \-> None
 .PP
 Load from an XML file.
 .SH CLASS
@@ -4596,7 +4672,7 @@ Load from an XML file.
 .PP
 Searches the inputs of a trained network that best satisfy conditions on inputs and outputs (minimize, maximize, keep between bounds). Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.ResponseOptimization(neuralnetwork?: NeuralNetwork) \-> ResponseOptimization
+.B OpenNN.ResponseOptimization(neural_network?: NeuralNetwork) \-> ResponseOptimization
 .PP
 A new ResponseOptimization.
 .SH METHOD
@@ -4608,7 +4684,7 @@ Release the resource now. Safe to call twice.
 .PP
 True once the resource was released.
 .SH METHOD
-.B ResponseOptimization.set(neuralnetwork?: NeuralNetwork) \-> None
+.B ResponseOptimization.set(neural_network?: NeuralNetwork) \-> None
 .PP
 Set.
 .SH METHOD
@@ -4616,7 +4692,7 @@ Set.
 .PP
 Clear conditions.
 .SH METHOD
-.B ResponseOptimization.get_condition(name: str) \-> dict
+.B ResponseOptimization.get_condition(name: str) \-> dict[str, int | float]
 .PP
 The condition.
 .SH METHOD
@@ -4624,7 +4700,7 @@ The condition.
 .PP
 Set the condition.
 .SH METHOD
-.B ResponseOptimization.set_formula_constraint(expression: str | function, op: ConditionType, low?: float, up?: float) \-> None
+.B ResponseOptimization.set_formula_constraint(expression: str | function[(list[float], list[float]) \-> float], op: ConditionType, low?: float, up?: float) \-> None
 .PP
 Set the formula constraint.
 .SH METHOD
@@ -4632,15 +4708,15 @@ Set the formula constraint.
 .PP
 Clear formula constraints.
 .SH METHOD
-.B ResponseOptimization.set_min_feasible_ratio(new_ratio: float) \-> None
+.B ResponseOptimization.set_min_feasible_ratio(ratio: float) \-> None
 .PP
 Set the min feasible ratio.
 .SH METHOD
-.B ResponseOptimization.set_max_oversample_factor(new_factor: int) \-> None
+.B ResponseOptimization.set_max_oversample_factor(factor: int) \-> None
 .PP
 Set the max oversample factor.
 .SH METHOD
-.B ResponseOptimization.set_fixed_history(history: list) \-> None
+.B ResponseOptimization.set_fixed_history(history: list[list[list[float]]]) \-> None
 .PP
 Set the fixed history.
 .SH METHOD
@@ -4648,19 +4724,19 @@ Set the fixed history.
 .PP
 Set the iterations.
 .SH METHOD
-.B ResponseOptimization.set_zoom_factor(new_zoom_factor: float) \-> None
+.B ResponseOptimization.set_zoom_factor(zoom_factor: float) \-> None
 .PP
 Set the zoom factor.
 .SH METHOD
-.B ResponseOptimization.set_evaluations_number(new_evaluations_number: int) \-> None
+.B ResponseOptimization.set_evaluations_number(evaluations_number: int) \-> None
 .PP
 Set the evaluations number.
 .SH METHOD
-.B ResponseOptimization.set_relative_tolerance(new_relative_tolerance: float) \-> None
+.B ResponseOptimization.set_relative_tolerance(relative_tolerance: float) \-> None
 .PP
 Set the relative tolerance.
 .SH METHOD
-.B ResponseOptimization.set_deformation_domain_factor(new_deformation_domain_factor: float) \-> None
+.B ResponseOptimization.set_deformation_domain_factor(deformation_domain_factor: float) \-> None
 .PP
 Set the deformation domain factor.
 .SH METHOD
@@ -4668,11 +4744,11 @@ Set the deformation domain factor.
 .PP
 The deformation domain factor.
 .SH METHOD
-.B ResponseOptimization.get_descriptives(text: str) \-> list
+.B ResponseOptimization.get_descriptives(index: str) \-> list[dict[str, str | float]]
 .PP
 The descriptives.
 .SH METHOD
-.B ResponseOptimization.get_variables_and_descriptives(role: VariableRole) \-> list
+.B ResponseOptimization.get_variables_and_descriptives(role: VariableRole) \-> list[list[dict[str, str | int | list[str]]] | list[dict[str, str | float]]]
 .PP
 The variables and descriptives.
 .SH METHOD
@@ -4680,11 +4756,11 @@ The variables and descriptives.
 .PP
 The utopian point.
 .SH METHOD
-.B ResponseOptimization.get_advised_point(pareto_front: list[list[float]], importance_scale?: list[float]) \-> list
+.B ResponseOptimization.get_advised_point(pareto_front: list[list[float]], importance_scale?: list[float]) \-> list[int | list[float]]
 .PP
 The advised point.
 .SH METHOD
-.B ResponseOptimization.combine_input(present_random_values: list[list[float]]) \-> list
+.B ResponseOptimization.combine_input(present_random_values: list[list[float]]) \-> list[list[list[float]]]
 .PP
 Combine input.
 .SH METHOD
@@ -4692,7 +4768,7 @@ Combine input.
 .PP
 Calculate the outputs.
 .SH METHOD
-.B ResponseOptimization.calculate_pareto(inputs: list[list[float]], outputs: list[list[float]], objective_matrix: list[list[float]]) \-> list
+.B ResponseOptimization.calculate_pareto(inputs: list[list[float]], outputs: list[list[float]], objective_matrix: list[list[float]]) \-> list[list[list[float]]]
 .PP
 Calculate the pareto.
 .SH METHOD
@@ -4716,7 +4792,7 @@ The objectives number.
 .PP
 Writes a trained network as source code in C, Python or JavaScript. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.ModelExpression(neuralnetwork: NeuralNetwork) \-> ModelExpression
+.B OpenNN.ModelExpression(neural_network: NeuralNetwork) \-> ModelExpression
 .PP
 A new ModelExpression.
 .SH METHOD
@@ -4752,7 +4828,7 @@ The selu c, as text.
 .PP
 The softmax c, as text.
 .SH METHOD
-.B ModelExpression.get_expression_c(data: list) \-> str
+.B ModelExpression.get_expression_c(variables: list[dict[str, str | int | list[str]]]) \-> str
 .PP
 The expression c.
 .SH METHOD
@@ -4764,7 +4840,7 @@ The header python, as text.
 .PP
 The subheader python, as text.
 .SH METHOD
-.B ModelExpression.get_expression_python(data: list) \-> str
+.B ModelExpression.get_expression_python(variables: list[dict[str, str | int | list[str]]]) \-> str
 .PP
 The expression python.
 .SH METHOD
@@ -4776,7 +4852,7 @@ The header api, as text.
 .PP
 The subheader api, as text.
 .SH METHOD
-.B ModelExpression.get_expression_api(data: list) \-> str
+.B ModelExpression.get_expression_api(variables: list[dict[str, str | int | list[str]]]) \-> str
 .PP
 The expression api.
 .SH METHOD
@@ -4812,7 +4888,7 @@ Header javascript.
 .PP
 Subheader javascript.
 .SH METHOD
-.B ModelExpression.get_expression_javascript(data: list) \-> str
+.B ModelExpression.get_expression_javascript(variables: list[dict[str, str | int | list[str]]]) \-> str
 .PP
 The expression javascript.
 .SH METHOD
@@ -4832,19 +4908,19 @@ Fix feature names.
 .PP
 Fix output names.
 .SH METHOD
-.B ModelExpression.save_python(text: str, data: list) \-> None
+.B ModelExpression.save_python(path: str, variables: list[dict[str, str | int | list[str]]]) \-> None
 .PP
 Save the python.
 .SH METHOD
-.B ModelExpression.save_c(text: str, data: list) \-> None
+.B ModelExpression.save_c(path: str, variables: list[dict[str, str | int | list[str]]]) \-> None
 .PP
 Save the c.
 .SH METHOD
-.B ModelExpression.save_javascript(text: str, data: list) \-> None
+.B ModelExpression.save_javascript(path: str, variables: list[dict[str, str | int | list[str]]]) \-> None
 .PP
 Save the javascript.
 .SH METHOD
-.B ModelExpression.save_api(text: str, data: list) \-> None
+.B ModelExpression.save_api(path: str, variables: list[dict[str, str | int | list[str]]]) \-> None
 .PP
 Save the api.
 .SH CLASS
@@ -4852,7 +4928,7 @@ Save the api.
 .PP
 K\-means clustering of the rows of a matrix. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B OpenNN.KMeans(clusters?: int, n?: int) \-> KMeans
+.B OpenNN.KMeans(clusters?: int, maximum_iterations?: int) \-> KMeans
 .PP
 A new KMeans.
 .SH METHOD
@@ -4864,11 +4940,11 @@ Release the resource now. Safe to call twice.
 .PP
 True once the resource was released.
 .SH METHOD
-.B KMeans.calculate_outputs(matrix: list[list[float]]) \-> list[int]
+.B KMeans.calculate_outputs(inputs: list[list[float]]) \-> list[int]
 .PP
 Calculate the outputs.
 .SH METHOD
-.B KMeans.elbow_method(matrix: list[list[float]], n?: int) \-> list[float]
+.B KMeans.elbow_method(data: list[list[float]], maximum_clusters?: int) \-> list[float]
 .PP
 Elbow method.
 .SH METHOD
@@ -4892,10 +4968,10 @@ The clusters number.
 .PP
 Fit.
 .SH METHOD
-.B KMeans.set_cluster_number(n: int) \-> None
+.B KMeans.set_cluster_number(cluster_number: int) \-> None
 .PP
 Set the cluster number.
 .SH METHOD
-.B KMeans.set_centers_random(matrix: list[list[float]]) \-> None
+.B KMeans.set_centers_random(data: list[list[float]]) \-> None
 .PP
 Set the centers random.

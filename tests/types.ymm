@@ -1,0 +1,28 @@
+#mode=strict
+~ full types: results of the statistics functions are typed dicts, arguments by name
+import OpenNN
+define function main() -> None: {
+   OpenNN.set_seed(%seed = 42)
+   let const values: list[float] = [1.0, 2.0, 3.0, 4.5, 10.0]
+   let const stats: dict[str, str | float] = OpenNN.vector_descriptives(values)
+   println(stats["minimum"], stats["maximum"], stats["mean"])
+   let const box: dict[str, float] = OpenNN.box_plot(%values = values)
+   println(box["median"], OpenNN.quartiles(values))
+   let const bins: dict[str, list[float]] = OpenNN.histogram(values, %bins = 2)
+   println(bins["frequencies"])
+   let const corr := OpenNN.linear_correlation(%x = values, %y = [2.0, 4.0, 6.0, 9.0, 20.0])
+   println(corr["r"] > 0.99)
+   let const columns: list[dict[str, str | float]] = OpenNN.descriptives([[1.0, 2.0], [3.0, 4.0]])
+   println(length(columns), columns[1]["mean"])
+   let const data := OpenNN.Dataset(%samples_number_or_path = "iris_like.csv", %input_shape_or_separator = ",")
+   data.set_display(%display = false)
+   let const variables: list[dict[str, str | int | list[str]]] = data.get_variables()
+   println(data.get_samples_number(), length(variables))
+   let const first := variables[0]
+   println(first["name"])
+   ~ the result depends on the argument: a list of samples gives a list of rows
+   let const net := OpenNN.ApproximationNetwork([2], [3], [1])
+   let const samples: list[list[float]] = [[0.5, 0.25], [1.0, 2.0]]
+   let const rows: list[list[float]] = net.calculate_outputs(samples)
+   println(length(rows), length(rows[0]))
+}
